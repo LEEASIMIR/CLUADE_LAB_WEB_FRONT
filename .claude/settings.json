@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {
+    "playwright-skill@playwright-skill": true
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -File ./logs/log-mcp-call.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}

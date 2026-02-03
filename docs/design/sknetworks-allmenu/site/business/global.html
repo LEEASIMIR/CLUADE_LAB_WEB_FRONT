@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 글로벌사업 - 아시아, 유럽, 미주 등 전 세계에서 무역 및 사업을 전개합니다.">
+    <title>글로벌사업 - SK Networks</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+    <style>
+        body { background-color: var(--primary-dark); color: var(--white); }
+        .global-header { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .global-header.scrolled { background: rgba(26, 26, 26, 0.95); }
+        .logo { color: var(--white); }
+        .nav-link { color: var(--white); }
+        .nav-link:hover, .nav-link.active { color: var(--sk-red); }
+        .allmenu-trigger { color: var(--white); border-color: rgba(255, 255, 255, 0.3); }
+        :root { --brand-color: #F59E0B; --brand-color-dark: #D97706; }
+
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #3F2A0F 50%, #0A0A0A 100%); z-index: 0; }
+        .hero-pattern { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 30% 40%, rgba(245, 158, 11, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(217, 119, 6, 0.1) 0%, transparent 50%); z-index: 1; }
+        .hero-content { text-align: center; z-index: 2; max-width: 1200px; padding: 0 40px; }
+        .hero-badge { display: inline-block; background: linear-gradient(135deg, #F59E0B, #D97706); color: var(--white); padding: 8px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 24px; opacity: 0; transform: translateY(30px); }
+        .hero-title { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.1; margin-bottom: 24px; opacity: 0; transform: translateY(50px); }
+        .hero-title .highlight { color: #F59E0B; }
+        .hero-description { font-size: clamp(18px, 2vw, 24px); font-weight: 400; color: var(--gray-400); max-width: 700px; margin: 0 auto 48px; line-height: 1.6; opacity: 0; transform: translateY(30px); }
+        .hero-stats { display: flex; justify-content: center; gap: 60px; margin-top: 60px; opacity: 0; transform: translateY(30px); }
+        .hero-stat { text-align: center; }
+        .hero-stat-number { font-size: 48px; font-weight: 700; color: #F59E0B; }
+        .hero-stat-label { font-size: 16px; color: var(--gray-400); margin-top: 8px; }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0; }
+        .scroll-indicator::before { content: ''; display: block; width: 2px; height: 60px; background: linear-gradient(to bottom, #F59E0B, transparent); margin: 0 auto 12px; animation: scroll-down 2s infinite; }
+        @keyframes scroll-down { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(10px); } }
+
+        .section { padding: 160px 80px; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-label { font-size: 14px; font-weight: 600; color: #F59E0B; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px; }
+        .section-title { font-size: 48px; font-weight: 700; margin-bottom: 24px; line-height: 1.2; }
+        .section-subtitle { font-size: 18px; color: var(--gray-400); max-width: 600px; margin: 0 auto; }
+        .services { background-color: #0A0A0A; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 48px 36px; text-align: center; transition: all 0.4s ease; }
+        .service-card:hover { border-color: #F59E0B; transform: translateY(-8px); box-shadow: 0 20px 60px rgba(245, 158, 11, 0.2); }
+        .service-icon { width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #F59E0B, #D97706); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--white); }
+        .service-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+        .service-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; }
+
+        /* Global Network Map */
+        .network-section { background-color: var(--primary-dark); }
+        .network-map { max-width: 1200px; margin: 0 auto; }
+        .region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .region-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 32px; text-align: center; transition: all 0.3s ease; }
+        .region-card:hover { border-color: #F59E0B; }
+        .region-icon { font-size: 36px; margin-bottom: 16px; }
+        .region-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .region-count { font-size: 14px; color: #F59E0B; }
+
+        .cta { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); text-align: center; padding: 120px 80px; }
+        .cta h2 { font-size: 48px; font-weight: 700; margin-bottom: 24px; }
+        .cta p { font-size: 20px; margin-bottom: 48px; opacity: 0.9; }
+        .cta-button { display: inline-block; padding: 20px 60px; background-color: var(--white); color: #F59E0B; text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 50px; transition: all 0.3s ease; }
+        .cta-button:hover { background-color: var(--primary-dark); color: var(--white); transform: scale(1.05); }
+        .global-footer { background-color: #0A0A0A; }
+        @media (max-width: 1024px) { .section { padding: 100px 40px; } .services-grid { grid-template-columns: repeat(2, 1fr); } .region-grid { grid-template-columns: repeat(2, 1fr); } .hero-stats { gap: 40px; } }
+        @media (max-width: 768px) { .section { padding: 80px 24px; } .hero-title { font-size: 42px; } .section-title { font-size: 36px; } .services-grid, .region-grid { grid-template-columns: 1fr; } .hero-stats { flex-direction: column; gap: 24px; } .hero-stat-number { font-size: 36px; } .cta { padding: 80px 24px; } .cta h2 { font-size: 32px; } }
+        @media (max-width: 375px) {
+            .section { padding: 60px 16px; }
+            .hero-content { padding: 0 16px; }
+            .hero-badge { padding: 6px 18px; font-size: 12px; }
+            .hero-title { font-size: 36px; }
+            .hero-description { font-size: 16px; }
+            .hero-stats { gap: 20px; margin-top: 40px; }
+            .hero-stat-number { font-size: 32px; }
+            .hero-stat-label { font-size: 14px; }
+            .section-header { margin-bottom: 48px; }
+            .section-label { font-size: 12px; letter-spacing: 2px; }
+            .section-title { font-size: 32px; }
+            .section-subtitle { font-size: 15px; }
+            .services-grid { gap: 16px; }
+            .service-card { padding: 32px 24px; }
+            .service-icon { width: 64px; height: 64px; font-size: 26px; }
+            .service-card h3 { font-size: 20px; }
+            .service-card p { font-size: 14px; }
+            .region-grid { gap: 12px; }
+            .region-card { padding: 24px 16px; }
+            .region-icon { font-size: 28px; margin-bottom: 12px; }
+            .region-name { font-size: 17px; }
+            .region-count { font-size: 13px; }
+            .cta { padding: 60px 16px; }
+            .cta h2 { font-size: 28px; }
+            .cta p { font-size: 16px; margin-bottom: 32px; }
+            .cta-button { padding: 16px 40px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder" data-dark="true"></div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">SK Networks Business</div>
+            <h1 class="hero-title"><span class="highlight">글로벌</span>사업</h1>
+            <p class="hero-description">전 세계 50개국 이상에서<br>글로벌 무역과 투자를 전개합니다</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-number">50+</div><div class="hero-stat-label">진출 국가</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">23개</div><div class="hero-stat-label">해외 법인</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">5조+</div><div class="hero-stat-label">글로벌 매출</div></div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="section services">
+        <div class="section-header">
+            <div class="section-label">Global Business</div>
+            <h2 class="section-title">글로벌 사업 영역</h2>
+            <p class="section-subtitle">세계 시장을 무대로 다양한 사업을 전개합니다</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-ship"></i></div><h3>국제 무역</h3><p>철강, 화학, 에너지 등 다양한 상품의 글로벌 수출입</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-industry"></i></div><h3>해외 투자</h3><p>성장 시장에 대한 전략적 투자 및 M&A</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-handshake"></i></div><h3>파트너십</h3><p>현지 기업과의 협력을 통한 사업 확장</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-oil-can"></i></div><h3>에너지 트레이딩</h3><p>석유, 가스 등 에너지 자원 글로벌 거래</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-cogs"></i></div><h3>산업재 무역</h3><p>철강, 비철금속, 화학 원료 수출입</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-seedling"></i></div><h3>신사업 개발</h3><p>신흥 시장에서의 새로운 비즈니스 기회 발굴</p></div>
+        </div>
+    </section>
+
+    <section class="section network-section">
+        <div class="section-header">
+            <div class="section-label">Global Network</div>
+            <h2 class="section-title">글로벌 네트워크</h2>
+            <p class="section-subtitle">전 세계에 구축된 SK Networks의 글로벌 거점</p>
+        </div>
+        <div class="network-map">
+            <div class="region-grid">
+                <div class="region-card">
+                    <div class="region-icon">🌏</div>
+                    <div class="region-name">아시아</div>
+                    <div class="region-count">12개국 15개 법인</div>
+                </div>
+                <div class="region-card">
+                    <div class="region-icon">🌍</div>
+                    <div class="region-name">유럽</div>
+                    <div class="region-count">5개국 5개 법인</div>
+                </div>
+                <div class="region-card">
+                    <div class="region-icon">🌎</div>
+                    <div class="region-name">미주</div>
+                    <div class="region-count">3개국 3개 법인</div>
+                </div>
+                <div class="region-card">
+                    <div class="region-icon">🌍</div>
+                    <div class="region-name">중동/아프리카</div>
+                    <div class="region-count">6개국 4개 법인</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>글로벌 파트너십</h2>
+        <p>SK Networks와 함께 세계 시장에 진출하세요</p>
+        <a href="../contact/index.html" class="cta-button">문의하기</a>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        window.addEventListener('load', () => {
+            gsap.timeline({ delay: 0.3 })
+                .to('.hero-badge', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+                .to('.hero-title', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.hero-description', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.hero-stats', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.scroll-indicator', { opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+        });
+        gsap.utils.toArray('.section-header').forEach(h => gsap.fromTo(h, { opacity: 0, y: 40 }, { scrollTrigger: { trigger: h, start: 'top 85%' }, opacity: 1, y: 0, duration: 1, ease: 'power3.out' }));
+        gsap.fromTo('.service-card', { y: 60, opacity: 0 }, { scrollTrigger: { trigger: '.services-grid', start: 'top 85%' }, y: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out' });
+        gsap.fromTo('.region-card', { y: 40, opacity: 0 }, { scrollTrigger: { trigger: '.region-grid', start: 'top 85%' }, y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'power3.out' });
+    </script>
+</body>
+</html>

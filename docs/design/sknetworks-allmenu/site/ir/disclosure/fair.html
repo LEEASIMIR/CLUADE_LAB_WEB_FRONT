@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks Fair Disclosure - Voluntary disclosure for transparent investor communication.">
+    <title>Fair Disclosure - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== FILTER BAR ==================== */
+        .filter-bar {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 14px;
+            color: var(--primary-dark);
+            background: var(--white);
+            cursor: pointer;
+            min-width: 140px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .filter-select:hover,
+        .filter-select:focus {
+            border-color: var(--ir-primary);
+            outline: none;
+        }
+
+        /* ==================== DISCLOSURE CARDS ==================== */
+        .disclosure-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .disclosure-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .disclosure-card:hover {
+            border-color: var(--ir-primary);
+            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-date {
+            font-size: 13px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-badge.business {
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--ir-primary);
+        }
+
+        .card-badge.financial {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .card-badge.governance {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7C3AED;
+        }
+
+        .card-badge.outlook {
+            background: rgba(245, 158, 11, 0.1);
+            color: #D97706;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .card-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s var(--ease-out-quad);
+        }
+
+        .card-title a:hover {
+            color: var(--ir-primary);
+        }
+
+        .card-summary {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .card-link {
+            color: var(--ir-primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .card-link:hover {
+            gap: 10px;
+        }
+
+        .card-attachment {
+            font-size: 13px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ==================== PAGINATION ==================== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover {
+            border-color: var(--ir-primary);
+            color: var(--ir-primary);
+        }
+
+        .page-btn.active {
+            background: var(--ir-primary);
+            border-color: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .page-btn.nav {
+            width: auto;
+            padding: 0 16px;
+        }
+
+        /* ==================== INFO BOX ==================== */
+        .info-box {
+            background: rgba(30, 58, 138, 0.05);
+            border: 1px solid rgba(30, 58, 138, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+        }
+
+        .info-box h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box h4 i {
+            color: var(--ir-primary);
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .disclosure-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../stock.html">IR</a><span>/</span>
+                <span>Fair Disclosure</span>
+            </div>
+            <h1 class="page-title">Fair Disclosure</h1>
+            <p class="page-subtitle">투명한 투자자 소통을 위한 자율공시 정보</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="../stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="../financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="../financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="fair.html" class="side-nav-link active">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="../library/annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="../library/presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="../library/sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="../calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="../contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <select class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="business">Business Update</option>
+                    <option value="financial">Financial Info</option>
+                    <option value="governance">Governance</option>
+                    <option value="outlook">Business Outlook</option>
+                </select>
+                <select class="filter-select">
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+
+            <!-- Disclosure Grid -->
+            <div class="disclosure-grid">
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2026.01.28</span>
+                        <span class="card-badge business">Business</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">2026 Business Strategy and Investment Plan Announcement</a></h3>
+                    <p class="card-summary">SK Networks announces key strategic initiatives for 2026, focusing on digital transformation and sustainable growth across all business sectors.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2026.01.22</span>
+                        <span class="card-badge financial">Financial</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">4Q 2025 Preliminary Earnings Announcement</a></h3>
+                    <p class="card-summary">Preliminary financial results for Q4 2025 showing continued revenue growth and improved operating margins across business segments.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2026.01.15</span>
+                        <span class="card-badge governance">Governance</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">Board of Directors Resolution - ESG Committee Establishment</a></h3>
+                    <p class="card-summary">The Board approved the establishment of a dedicated ESG Committee to strengthen corporate governance and sustainability oversight.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2026.01.08</span>
+                        <span class="card-badge outlook">Outlook</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">2026 Market Outlook and Growth Strategy</a></h3>
+                    <p class="card-summary">Management presents 2026 market outlook with focus on ICT, mobility, and sustainable energy sectors driving future growth.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2025.12.20</span>
+                        <span class="card-badge business">Business</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">Strategic Partnership with Global Tech Company</a></h3>
+                    <p class="card-summary">SK Networks announces strategic partnership to accelerate AI-driven business transformation and expand digital services portfolio.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+
+                <div class="disclosure-card">
+                    <div class="card-header">
+                        <span class="card-date"><i class="far fa-calendar"></i> 2025.12.12</span>
+                        <span class="card-badge financial">Financial</span>
+                    </div>
+                    <h3 class="card-title"><a href="#">Dividend Policy Update for FY2025</a></h3>
+                    <p class="card-summary">Board announces updated dividend policy reflecting commitment to shareholder returns while maintaining investment capacity.</p>
+                    <div class="card-footer">
+                        <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        <span class="card-attachment"><i class="fas fa-paperclip"></i> PDF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn nav"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn nav"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> About Fair Disclosure</h4>
+                <p>
+                    공정공시는 기업이 자율적으로 투자자에게 중요한 정보를 공개하는 제도입니다.
+                    SK Networks는 투명한 경영과 주주가치 제고를 위해 적극적인 공정공시를 실시하고 있습니다.
+                    모든 공시 자료는 한국거래소 KIND 시스템에서도 확인하실 수 있습니다.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.filter-bar', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.disclosure-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.6, ease: 'power3.out' });
+    </script>
+</body>
+</html>

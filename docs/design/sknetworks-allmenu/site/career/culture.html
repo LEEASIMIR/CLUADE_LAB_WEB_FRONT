@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조직문화 - SK Networks</title>
+    <meta name="description" content="SK Networks의 조직문화와 일하는 방식을 소개합니다.">
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ========================================
+           Careers Theme - Yellow Accent (#FFB800)
+        ======================================== */
+        :root {
+            --career-primary: #FFB800;
+            --career-primary-dark: #E5A600;
+            --career-primary-light: #FFF3D0;
+            --border-gray: #E0E0E0;
+            --text-gray: #666666;
+        }
+
+        /* ========================================
+           Page Hero Section
+        ======================================== */
+        .page-hero {
+            margin-top: 80px;
+            height: 500px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 50%, #FFB800 150%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,184,0,0.03) 2px, rgba(255,184,0,0.03) 4px);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 60px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--career-primary);
+        }
+
+        .page-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .page-title span {
+            color: var(--career-primary);
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           Common Section Styles
+        ======================================== */
+        .section-label {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--career-primary-light);
+            color: var(--career-primary-dark);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .section-title span {
+            color: var(--career-primary-dark);
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           Culture Principles Section
+        ======================================== */
+        .principles-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 120px 60px;
+            text-align: center;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .principle-card {
+            background: var(--white);
+            border: 2px solid var(--border-gray);
+            border-radius: 20px;
+            padding: 40px 28px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--career-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .principle-card:hover {
+            border-color: var(--career-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(255, 184, 0, 0.15);
+        }
+
+        .principle-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .principle-number {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 20px;
+            background: var(--career-primary);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .principle-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .principle-desc {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* ========================================
+           Work Style Section
+        ======================================== */
+        .workstyle-section {
+            background: var(--light-gray);
+            padding: 120px 60px;
+        }
+
+        .workstyle-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .workstyle-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .workstyle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .workstyle-item {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            display: flex;
+            gap: 32px;
+            transition: all 0.4s;
+        }
+
+        .workstyle-item:hover {
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .workstyle-icon {
+            width: 72px;
+            height: 72px;
+            min-width: 72px;
+            background: var(--career-primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .workstyle-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .workstyle-content p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .workstyle-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .workstyle-tag {
+            padding: 6px 14px;
+            background: var(--career-primary-light);
+            color: var(--career-primary-dark);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           Communication Section
+        ======================================== */
+        .communication-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 120px 60px;
+        }
+
+        .communication-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .communication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .communication-item {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 16px;
+            transition: all 0.4s;
+        }
+
+        .communication-item:hover {
+            border-color: var(--career-primary);
+            box-shadow: 0 8px 32px rgba(255, 184, 0, 0.1);
+        }
+
+        .comm-icon {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: linear-gradient(135deg, var(--career-primary) 0%, var(--career-primary-dark) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comm-content {
+            flex: 1;
+        }
+
+        .comm-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .comm-content p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .comm-badge {
+            padding: 8px 20px;
+            background: var(--career-primary-light);
+            color: var(--career-primary-dark);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ========================================
+           Stats Section
+        ======================================== */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2A2A2A 100%);
+            padding: 100px 60px;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .stats-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .stats-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--career-primary);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-number span {
+            font-size: 32px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ========================================
+           CTA Section
+        ======================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--career-primary) 0%, var(--career-primary-dark) 100%);
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            font-size: 18px;
+            color: rgba(26, 26, 26, 0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .cta-btn-primary {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .cta-btn-primary:hover {
+            background: #2A2A2A;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn-outline {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-dark);
+        }
+
+        .cta-btn-outline:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* ========================================
+           Responsive
+        ======================================== */
+        @media (max-width: 1200px) {
+            .principles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: auto;
+                padding: 80px 0;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+
+            .page-subtitle {
+                font-size: 16px;
+            }
+
+            .principles-section,
+            .workstyle-section,
+            .communication-section,
+            .stats-section,
+            .cta-section {
+                padding: 80px 24px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workstyle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workstyle-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .communication-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number {
+                font-size: 40px;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* 320px 이하 초소형 모바일 지원 */
+        @media (max-width: 320px) {
+            .page-hero {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                padding: 0 12px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .page-subtitle {
+                font-size: 14px;
+            }
+
+            .principles-section,
+            .workstyle-section,
+            .communication-section,
+            .stats-section,
+            .cta-section {
+                padding: 60px 12px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .section-desc {
+                font-size: 15px;
+            }
+
+            .principle-card {
+                padding: 28px 16px;
+            }
+
+            .principle-title {
+                font-size: 18px;
+            }
+
+            .workstyle-item {
+                padding: 28px 16px;
+                gap: 20px;
+            }
+
+            .workstyle-content h3 {
+                font-size: 20px;
+            }
+
+            .communication-item {
+                padding: 24px 16px;
+                gap: 16px;
+            }
+
+            .comm-content h3 {
+                font-size: 18px;
+            }
+
+            .stats-grid {
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .cta-title {
+                font-size: 24px;
+            }
+
+            .cta-desc {
+                font-size: 15px;
+            }
+
+            .cta-btn {
+                padding: 14px 24px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="hero-content">
+                <div class="breadcrumb">
+                    <a href="../index.html">홈</a>
+                    <span>></span>
+                    <a href="jobs.html">채용</a>
+                    <span>></span>
+                    <span>조직문화</span>
+                </div>
+                <h1 class="page-title"><span>함께</span> 성장하는 문화</h1>
+                <p class="page-subtitle">
+                    SK Networks는 구성원 모두가 주인의식을 가지고
+                    자율과 책임 속에서 일하는 문화를 만들어갑니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Culture Principles Section -->
+        <section class="principles-section">
+            <span class="section-label">Our Culture</span>
+            <h2 class="section-title">SK Networks의 <span>문화 원칙</span></h2>
+            <p class="section-desc">
+                우리가 일하는 방식을 정의하는 4가지 핵심 원칙입니다
+            </p>
+
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-number">1</div>
+                    <h3 class="principle-title">자율과 책임</h3>
+                    <p class="principle-desc">
+                        스스로 목표를 설정하고 실행합니다.
+                        자유롭게 일하되, 결과에 책임지는 문화입니다.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">2</div>
+                    <h3 class="principle-title">수평적 소통</h3>
+                    <p class="principle-desc">
+                        직급에 관계없이 누구나 의견을 말합니다.
+                        열린 대화와 건설적 피드백이 일상입니다.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">3</div>
+                    <h3 class="principle-title">실패 용인</h3>
+                    <p class="principle-desc">
+                        도전에는 실패가 따릅니다.
+                        실패에서 배우고 다시 도전하는 것을 응원합니다.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">4</div>
+                    <h3 class="principle-title">동반 성장</h3>
+                    <p class="principle-desc">
+                        개인의 성장이 조직의 성장입니다.
+                        함께 배우고 함께 발전합니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Style Section -->
+        <section class="workstyle-section">
+            <div class="workstyle-container">
+                <div class="workstyle-header">
+                    <span class="section-label">How We Work</span>
+                    <h2 class="section-title">우리의 <span>일하는 방식</span></h2>
+                    <p class="section-desc">
+                        효율적이고 의미있는 일을 위한 SK Networks의 워크스타일
+                    </p>
+                </div>
+
+                <div class="workstyle-grid">
+                    <div class="workstyle-item">
+                        <div class="workstyle-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="유연근무제 아이콘">
+                                <rect x="4" y="8" width="24" height="16" rx="2" stroke="#FFB800" stroke-width="2"/>
+                                <path d="M10 18H22M10 14H16" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="workstyle-content">
+                            <h3>유연근무제</h3>
+                            <p>
+                                출퇴근 시간을 자율적으로 조정할 수 있습니다.
+                                개인의 라이프스타일에 맞춰 효율적으로 일합니다.
+                            </p>
+                            <div class="workstyle-tags">
+                                <span class="workstyle-tag">시차출퇴근</span>
+                                <span class="workstyle-tag">선택적 근로시간</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workstyle-item">
+                        <div class="workstyle-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="결과 중심 평가 아이콘">
+                                <path d="M8 16L14 22L24 10" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="16" cy="16" r="12" stroke="#FFB800" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="workstyle-content">
+                            <h3>결과 중심 평가</h3>
+                            <p>
+                                근무 시간이 아닌 성과로 평가합니다.
+                                공정하고 투명한 성과 관리 시스템을 운영합니다.
+                            </p>
+                            <div class="workstyle-tags">
+                                <span class="workstyle-tag">OKR</span>
+                                <span class="workstyle-tag">360도 피드백</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workstyle-item">
+                        <div class="workstyle-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="수평적 호칭 아이콘">
+                                <circle cx="16" cy="12" r="5" stroke="#FFB800" stroke-width="2"/>
+                                <path d="M6 26C6 21.5817 10.4772 18 16 18C21.5228 18 26 21.5817 26 26" stroke="#FFB800" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="workstyle-content">
+                            <h3>수평적 호칭</h3>
+                            <p>
+                                '님' 호칭을 사용합니다.
+                                직급이 아닌 역할과 전문성으로 존중합니다.
+                            </p>
+                            <div class="workstyle-tags">
+                                <span class="workstyle-tag">-님 호칭</span>
+                                <span class="workstyle-tag">역할 중심</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workstyle-item">
+                        <div class="workstyle-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="애자일 방식 아이콘">
+                                <rect x="6" y="6" width="8" height="8" rx="1" stroke="#FFB800" stroke-width="2"/>
+                                <rect x="18" y="6" width="8" height="8" rx="1" stroke="#FFB800" stroke-width="2"/>
+                                <rect x="6" y="18" width="8" height="8" rx="1" stroke="#FFB800" stroke-width="2"/>
+                                <rect x="18" y="18" width="8" height="8" rx="1" stroke="#FFB800" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="workstyle-content">
+                            <h3>애자일 방식</h3>
+                            <p>
+                                빠른 실행과 반복 개선을 추구합니다.
+                                스프린트 단위로 목표를 달성해 나갑니다.
+                            </p>
+                            <div class="workstyle-tags">
+                                <span class="workstyle-tag">스프린트</span>
+                                <span class="workstyle-tag">데일리 스크럼</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Section -->
+        <section class="communication-section">
+            <div class="communication-header">
+                <span class="section-label">Communication</span>
+                <h2 class="section-title">소통하는 <span>문화</span></h2>
+                <p class="section-desc">
+                    열린 소통을 위한 다양한 채널과 프로그램을 운영합니다
+                </p>
+            </div>
+
+            <div class="communication-list">
+                <div class="communication-item">
+                    <div class="comm-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="타운홀 미팅 아이콘">
+                            <path d="M6 28V8C6 6.9 6.9 6 8 6H28C29.1 6 30 6.9 30 8V24C30 25.1 29.1 26 28 26H12L6 28Z" stroke="#1A1A1A" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="comm-content">
+                        <h3>Town Hall Meeting</h3>
+                        <p>분기별 전사 타운홀 미팅을 통해 경영진과 구성원이 직접 소통합니다. 회사의 비전과 전략을 공유하고 질문을 주고받습니다.</p>
+                    </div>
+                    <span class="comm-badge">분기 1회</span>
+                </div>
+
+                <div class="communication-item">
+                    <div class="comm-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="CEO 오피스 아워 아이콘">
+                            <circle cx="18" cy="14" r="6" stroke="#1A1A1A" stroke-width="2.5"/>
+                            <path d="M8 30C8 24.5 12.5 20 18 20C23.5 20 28 24.5 28 30" stroke="#1A1A1A" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="comm-content">
+                        <h3>CEO Office Hour</h3>
+                        <p>CEO와 직접 대화하는 시간입니다. 누구나 신청하여 아이디어를 제안하거나 의견을 나눌 수 있습니다.</p>
+                    </div>
+                    <span class="comm-badge">월 2회</span>
+                </div>
+
+                <div class="communication-item">
+                    <div class="comm-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="익명 제안 채널 아이콘">
+                            <rect x="6" y="10" width="24" height="18" rx="2" stroke="#1A1A1A" stroke-width="2.5"/>
+                            <path d="M6 14L18 22L30 14" stroke="#1A1A1A" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="comm-content">
+                        <h3>익명 제안 채널</h3>
+                        <p>익명으로 의견을 제안할 수 있는 온라인 채널을 운영합니다. 모든 제안은 검토 후 피드백을 제공합니다.</p>
+                    </div>
+                    <span class="comm-badge">상시 운영</span>
+                </div>
+
+                <div class="communication-item">
+                    <div class="comm-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="크로스펑셔널 미팅 아이콘">
+                            <circle cx="12" cy="12" r="4" stroke="#1A1A1A" stroke-width="2"/>
+                            <circle cx="24" cy="12" r="4" stroke="#1A1A1A" stroke-width="2"/>
+                            <circle cx="12" cy="24" r="4" stroke="#1A1A1A" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="4" stroke="#1A1A1A" stroke-width="2"/>
+                            <path d="M16 12H20M12 16V20M24 16V20M16 24H20" stroke="#1A1A1A" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="comm-content">
+                        <h3>크로스펑셔널 미팅</h3>
+                        <p>부서 간 경계를 넘어 협업하는 프로젝트 미팅입니다. 다양한 관점에서 문제를 해결합니다.</p>
+                    </div>
+                    <span class="comm-badge">프로젝트별</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stats-header">
+                    <h2>숫자로 보는 SK Networks 문화</h2>
+                    <p>2025년 기준 임직원 만족도 조사 결과</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">92<span>%</span></div>
+                        <div class="stat-label">근무 환경 만족도</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">88<span>%</span></div>
+                        <div class="stat-label">소통 문화 만족도</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.5<span>/5</span></div>
+                        <div class="stat-label">조직문화 평점</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">85<span>%</span></div>
+                        <div class="stat-label">재직 의향</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">SK Networks 문화에 공감하시나요?</h2>
+                <p class="cta-desc">
+                    함께 성장하고 함께 도전하는 여정에 동참하세요
+                </p>
+                <div class="cta-buttons">
+                    <a href="jobs.html" class="cta-btn cta-btn-primary">
+                        채용공고 보기
+                        <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+                            <path d="M12 1L19 8M19 8L12 15M19 8H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                    <a href="benefits.html" class="cta-btn cta-btn-outline">
+                        복리후생 보기
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 50 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Principle Cards Animation
+        gsap.fromTo('.principle-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.principles-grid',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Workstyle Items Animation
+        gsap.fromTo('.workstyle-item',
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.7,
+                stagger: 0.15,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.workstyle-grid',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Communication Items Animation
+        gsap.fromTo('.communication-item',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.12,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.communication-list',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Stats Animation with Counter
+        const statNumbers = document.querySelectorAll('.stat-number');
+
+        ScrollTrigger.create({
+            trigger: '.stats-section',
+            start: 'top 80%',
+            onEnter: () => {
+                statNumbers.forEach(stat => {
+                    const text = stat.textContent;
+                    const number = parseFloat(text);
+                    const suffix = text.replace(/[\d.]/g, '');
+
+                    gsap.fromTo(stat,
+                        { opacity: 0, y: 20 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.5,
+                            onComplete: () => {
+                                gsap.to({ val: 0 }, {
+                                    val: number,
+                                    duration: 1.5,
+                                    ease: 'power2.out',
+                                    onUpdate: function() {
+                                        const current = this.targets()[0].val;
+                                        if (Number.isInteger(number)) {
+                                            stat.innerHTML = Math.round(current) + `<span>${suffix}</span>`;
+                                        } else {
+                                            stat.innerHTML = current.toFixed(1) + `<span>${suffix}</span>`;
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    );
+                });
+            },
+            once: true
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인재상 - SK Networks</title>
+    <meta name="description" content="SK Networks가 추구하는 인재상과 핵심 가치를 소개합니다.">
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ========================================
+           Careers Theme - Yellow Accent (#FFB800)
+        ======================================== */
+        :root {
+            --career-primary: #FFB800;
+            --career-primary-dark: #E5A600;
+            --career-primary-light: #FFF3D0;
+            --border-gray: #E0E0E0;
+            --text-gray: #666666;
+        }
+
+        /* ========================================
+           Page Hero Section
+        ======================================== */
+        .page-hero {
+            margin-top: 80px;
+            height: 500px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 50%, #FFB800 150%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,184,0,0.03) 2px, rgba(255,184,0,0.03) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,184,0,0.03) 2px, rgba(255,184,0,0.03) 4px);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 60px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--career-primary);
+        }
+
+        .page-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .page-title span {
+            color: var(--career-primary);
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           Vision Section
+        ======================================== */
+        .vision-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 120px 60px;
+            text-align: center;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--career-primary-light);
+            color: var(--career-primary-dark);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .section-title span {
+            color: var(--career-primary-dark);
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        .vision-quote {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2A2A2A 100%);
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .vision-quote::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: 120px;
+            color: var(--career-primary);
+            font-family: Georgia, serif;
+            line-height: 1;
+            opacity: 0.3;
+        }
+
+        .vision-quote p {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-quote p span {
+            color: var(--career-primary);
+        }
+
+        /* ========================================
+           Core Values Section
+        ======================================== */
+        .values-section {
+            background: var(--light-gray);
+            padding: 120px 60px;
+        }
+
+        .values-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px 40px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--career-primary) 0%, var(--career-primary-dark) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 64px rgba(255, 184, 0, 0.25);
+        }
+
+        .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .value-card:hover .value-icon,
+        .value-card:hover .value-title,
+        .value-card:hover .value-desc,
+        .value-card:hover .value-keywords span {
+            color: var(--primary-dark);
+        }
+
+        .value-card:hover .value-icon {
+            background: rgba(26, 26, 26, 0.1);
+        }
+
+        .value-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: var(--career-primary-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            transition: all 0.4s;
+        }
+
+        .value-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--career-primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .value-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            transition: color 0.4s;
+        }
+
+        .value-subtitle {
+            font-size: 16px;
+            color: var(--career-primary-dark);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .value-desc {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            transition: color 0.4s;
+        }
+
+        .value-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .value-keywords span {
+            padding: 6px 14px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-gray);
+            transition: all 0.4s;
+        }
+
+        .value-card:hover .value-keywords span {
+            background: rgba(26, 26, 26, 0.15);
+        }
+
+        /* ========================================
+           Competencies Section
+        ======================================== */
+        .competencies-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 120px 60px;
+        }
+
+        .competencies-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .competency-card {
+            background: var(--white);
+            border: 2px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .competency-card:hover {
+            border-color: var(--career-primary);
+            box-shadow: 0 8px 32px rgba(255, 184, 0, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .competency-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            background: var(--career-primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .competency-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .competency-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           CTA Section
+        ======================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--career-primary) 0%, var(--career-primary-dark) 100%);
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            font-size: 18px;
+            color: rgba(26, 26, 26, 0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 48px;
+            background: var(--primary-dark);
+            color: var(--white);
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(26, 26, 26, 0.2);
+        }
+
+        .cta-btn:hover {
+            background: #2A2A2A;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(26, 26, 26, 0.3);
+        }
+
+        .cta-btn svg {
+            transition: transform 0.3s;
+        }
+
+        .cta-btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ========================================
+           Responsive
+        ======================================== */
+        @media (max-width: 1200px) {
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .competencies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: auto;
+                padding: 80px 0;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+
+            .page-subtitle {
+                font-size: 16px;
+            }
+
+            .vision-section,
+            .values-section,
+            .competencies-section,
+            .cta-section {
+                padding: 80px 24px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .vision-quote {
+                padding: 32px 24px;
+            }
+
+            .vision-quote p {
+                font-size: 20px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .competencies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+        }
+
+        /* 320px 이하 초소형 모바일 지원 */
+        @media (max-width: 320px) {
+            .page-hero {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                padding: 0 12px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .page-subtitle {
+                font-size: 14px;
+            }
+
+            .vision-section,
+            .values-section,
+            .competencies-section,
+            .cta-section {
+                padding: 60px 12px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .section-desc {
+                font-size: 15px;
+            }
+
+            .vision-quote {
+                padding: 24px 16px;
+            }
+
+            .vision-quote p {
+                font-size: 16px;
+            }
+
+            .vision-quote::before {
+                font-size: 60px;
+                left: 16px;
+            }
+
+            .value-card {
+                padding: 32px 20px;
+            }
+
+            .value-title {
+                font-size: 22px;
+            }
+
+            .competency-card {
+                padding: 24px 16px;
+            }
+
+            .competency-title {
+                font-size: 16px;
+            }
+
+            .cta-title {
+                font-size: 24px;
+            }
+
+            .cta-desc {
+                font-size: 15px;
+            }
+
+            .cta-btn {
+                padding: 16px 32px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="hero-content">
+                <div class="breadcrumb">
+                    <a href="../index.html">홈</a>
+                    <span>></span>
+                    <a href="jobs.html">채용</a>
+                    <span>></span>
+                    <span>인재상</span>
+                </div>
+                <h1 class="page-title">SK Networks <span>인재상</span></h1>
+                <p class="page-subtitle">
+                    우리는 변화를 두려워하지 않고, 새로운 가치를 만들어가는 인재를 찾습니다.
+                    함께 성장하고, 함께 도전하는 여정에 동참하세요.
+                </p>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="vision-section">
+            <span class="section-label">Our Vision</span>
+            <h2 class="section-title">
+                <span>SUPEX</span>를 추구하는 인재
+            </h2>
+            <p class="section-desc">
+                SK Networks는 인간의 능력으로 도달할 수 있는 최고 수준,
+                Super Excellent를 추구합니다. 끊임없는 성장과 혁신을 통해
+                최고의 가치를 창출하는 인재와 함께합니다.
+            </p>
+            <div class="vision-quote">
+                <p>
+                    "패기있게 도전하고, <span>VWBE</span>를 실천하며,<br>
+                    자기 주도적으로 성장하는 사람"
+                </p>
+            </div>
+        </section>
+
+        <!-- Core Values Section -->
+        <section class="values-section">
+            <div class="values-container">
+                <div class="values-header">
+                    <span class="section-label">Core Values</span>
+                    <h2 class="section-title">SK Networks의 <span>핵심 가치</span></h2>
+                    <p class="section-desc">
+                        3가지 핵심 가치를 바탕으로 모든 구성원이 함께 성장합니다
+                    </p>
+                </div>
+
+                <div class="values-grid">
+                    <!-- Value 1 -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="패기 아이콘">
+                                <path d="M18 3L22.5 13.5L33 18L22.5 22.5L18 33L13.5 22.5L3 18L13.5 13.5L18 3Z" stroke="#FFB800" stroke-width="2.5" fill="none"/>
+                            </svg>
+                        </div>
+                        <span class="value-number">01</span>
+                        <h3 class="value-title">패기</h3>
+                        <p class="value-subtitle">Passion & Challenge</p>
+                        <p class="value-desc">
+                            실패를 두려워하지 않고 끊임없이 도전합니다.
+                            높은 목표를 설정하고 반드시 달성하는 강한 의지로
+                            불가능을 가능으로 만들어갑니다.
+                        </p>
+                        <div class="value-keywords">
+                            <span>도전정신</span>
+                            <span>목표지향</span>
+                            <span>긍정적 사고</span>
+                        </div>
+                    </div>
+
+                    <!-- Value 2 -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="VWBE 아이콘">
+                                <circle cx="18" cy="18" r="12" stroke="#FFB800" stroke-width="2.5" fill="none"/>
+                                <path d="M12 18L16 22L24 14" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="value-number">02</span>
+                        <h3 class="value-title">VWBE</h3>
+                        <p class="value-subtitle">Voluntarily, Willingly, Brain Engagement</p>
+                        <p class="value-desc">
+                            자발적이고 의욕적으로 두뇌를 활용하여 일합니다.
+                            주어진 일만 하는 것이 아니라, 스스로 문제를 찾고
+                            창의적인 해결책을 제시합니다.
+                        </p>
+                        <div class="value-keywords">
+                            <span>자발적 참여</span>
+                            <span>창의적 사고</span>
+                            <span>몰입</span>
+                        </div>
+                    </div>
+
+                    <!-- Value 3 -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="성장 아이콘">
+                                <path d="M18 6V30M6 18H30" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M10 10L26 26M26 10L10 26" stroke="#FFB800" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <span class="value-number">03</span>
+                        <h3 class="value-title">성장</h3>
+                        <p class="value-subtitle">Continuous Growth</p>
+                        <p class="value-desc">
+                            지속적인 학습과 자기 개발로 성장합니다.
+                            변화하는 환경에 민첩하게 대응하며,
+                            개인과 조직이 함께 성장하는 문화를 만들어갑니다.
+                        </p>
+                        <div class="value-keywords">
+                            <span>자기개발</span>
+                            <span>학습민첩성</span>
+                            <span>동반성장</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competencies Section -->
+        <section class="competencies-section">
+            <div class="competencies-header">
+                <span class="section-label">Key Competencies</span>
+                <h2 class="section-title">우리가 원하는 <span>역량</span></h2>
+                <p class="section-desc">
+                    SK Networks 구성원에게 필요한 핵심 역량입니다
+                </p>
+            </div>
+
+            <div class="competencies-grid">
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" stroke="#FFB800" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">전략적 사고</h4>
+                    <p class="competency-desc">비즈니스 본질을 파악하고 장기적 관점에서 의사결정</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M12 7V12L15 15" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">실행력</h4>
+                    <p class="competency-desc">계획을 신속하고 정확하게 실행하여 성과 창출</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M17 21V19C17 17 15 15 12 15C9 15 7 17 7 19V21" stroke="#FFB800" stroke-width="2"/>
+                            <circle cx="12" cy="9" r="4" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M23 21V19C23 17.5 22 16.5 20 16" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M1 21V19C1 17.5 2 16.5 4 16" stroke="#FFB800" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">협업</h4>
+                    <p class="competency-desc">다양한 이해관계자와 효과적으로 소통하고 협력</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 3C7 3 3 7 3 12C3 17 7 21 12 21" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M21 12C21 7 17 3 12 3" stroke="#FFB800" stroke-width="2" stroke-dasharray="4 2"/>
+                            <path d="M12 8V12L15 14" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">변화 대응</h4>
+                    <p class="competency-desc">불확실한 환경에서 민첩하게 적응하고 기회 포착</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1" stroke="#FFB800" stroke-width="2"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1" stroke="#FFB800" stroke-width="2"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1" stroke="#FFB800" stroke-width="2"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1" stroke="#FFB800" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">창의성</h4>
+                    <p class="competency-desc">기존 방식에 안주하지 않고 새로운 아이디어 제시</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M9 12L11 14L15 10" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M4 14L4 6C4 5 5 4 6 4L18 4C19 4 20 5 20 6V14" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M2 14H22V18C22 19 21 20 20 20H4C3 20 2 19 2 18V14Z" stroke="#FFB800" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">전문성</h4>
+                    <p class="competency-desc">맡은 분야에서 최고 수준의 지식과 기술 보유</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="#FFB800" stroke-width="2"/>
+                            <path d="M12 8V12" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M12 16H12.01" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">책임감</h4>
+                    <p class="competency-desc">맡은 업무에 대한 주인의식과 끝까지 완수하는 태도</p>
+                </div>
+
+                <div class="competency-card">
+                    <div class="competency-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7 17L17 7" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M7 7H17V17" stroke="#FFB800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="competency-title">성장 마인드셋</h4>
+                    <p class="competency-desc">지속적인 학습과 피드백을 통한 자기 발전 추구</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">SK Networks와 함께 성장할 준비가 되셨나요?</h2>
+                <p class="cta-desc">
+                    새로운 도전을 두려워하지 않는 당신을 기다립니다.<br>
+                    지금 바로 채용공고를 확인하세요.
+                </p>
+                <a href="jobs.html" class="cta-btn">
+                    채용공고 보기
+                    <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+                        <path d="M12 1L19 8M19 8L12 15M19 8H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 50 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Vision Quote Animation
+        gsap.fromTo('.vision-quote',
+            { opacity: 0, scale: 0.95 },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 0.8,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.vision-quote',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Value Cards Animation
+        gsap.fromTo('.value-card',
+            { opacity: 0, y: 60 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.values-grid',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Competency Cards Animation
+        gsap.fromTo('.competency-card',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.competencies-grid',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // CTA Animation
+        gsap.fromTo('.cta-section',
+            { opacity: 0 },
+            {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.cta-section',
+                    start: 'top 90%'
+                }
+            }
+        );
+    </script>
+</body>
+</html>

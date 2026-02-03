@@ -1,0 +1,827 @@
+{
+  "url": "https://www.sknetworks.co.kr/",
+  "analyzedAt": "2026-02-01T05:40:51.366Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "headerInfo": {
+    "links": [
+      {
+        "text": "SK 네트웍스 로고",
+        "href": "https://www.sknetworks.co.kr/",
+        "className": "site-name",
+        "visible": true
+      },
+      {
+        "text": "Company",
+        "href": "https://www.sknetworks.co.kr/company/summary",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "기업 개요",
+        "href": "https://www.sknetworks.co.kr/company/summary",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "CEO인사말",
+        "href": "https://www.sknetworks.co.kr/company/ceo",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "연혁",
+        "href": "https://www.sknetworks.co.kr/company/history",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "글로벌 네트워크",
+        "href": "https://www.sknetworks.co.kr/company/global-network",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "Business",
+        "href": "https://www.sknetworks.co.kr/business/summary",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "사업 개요",
+        "href": "https://www.sknetworks.co.kr/business/summary",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "글로벌 투자",
+        "href": "https://www.sknetworks.co.kr/business/global-investment",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "정보통신",
+        "href": "https://www.sknetworks.co.kr/business/information-communication",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "워커힐 호텔앤리조트",
+        "href": "https://www.sknetworks.co.kr/business/hotel-and-resort",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "SK인텔릭스",
+        "href": "https://www.sknetworks.co.kr/business/sk-intellix",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "SK스피드메이트",
+        "href": "https://www.sknetworks.co.kr/business/skspeedmate",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "인크로스",
+        "href": "https://www.sknetworks.co.kr/business/incross",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "글로와이드",
+        "href": "https://www.sknetworks.co.kr/business/glowide",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "민팃",
+        "href": "https://www.sknetworks.co.kr/business/mintit",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "엔코아",
+        "href": "https://www.sknetworks.co.kr/business/en-core",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "피닉스랩",
+        "href": "https://www.sknetworks.co.kr/business/phnyx-lab",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "Sustainability",
+        "href": "https://www.sknetworks.co.kr/sustainability/summary",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "Sustainability개요",
+        "href": "https://www.sknetworks.co.kr/sustainability/summary",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "사회적 가치",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/double-botoom-line",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "Double Bottom Line",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/double-botoom-line",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "사회적 가치 성과",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/result",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "환경",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/management",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "환경경영",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/management",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "기후변화",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/climate-change",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "사회",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/member-happiness",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "구성원 행복",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/member-happiness",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "안전보건",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/safety-and-health",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "이해관계자 행복",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/stake-holder-happiness",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "정보보호 및 보안",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/information-protection-and-security",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "거버넌스",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/structure",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "지배구조",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/structure",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "윤리경영",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/ethical-management",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "투자관리",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/investment-management",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "자료실",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/reports-and-policies",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "보고서 및 정책",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/reports-and-policies",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "인증",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/awards-and-certifications",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "IR",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "주식정보",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "주가정보",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "주주환원",
+        "href": "https://www.sknetworks.co.kr/ir/stock/shareholder-return",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "배당조회",
+        "href": "https://sknetworks.dividend.im/",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "재무정보",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/key-financial-facts",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "주요재무현황",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/key-financial-facts",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "감사보고서",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/audit-report",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "신용등급",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/credit-rating",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "IR정보",
+        "href": "https://www.sknetworks.co.kr/ir/ir-schedule",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "IR일정",
+        "href": "https://www.sknetworks.co.kr/ir/ir-schedule",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "IR자료",
+        "href": "https://www.sknetworks.co.kr/ir/ir-data",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "공시정보",
+        "href": "https://www.sknetworks.co.kr/ir/disclosure",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "전자공시",
+        "href": "https://www.sknetworks.co.kr/ir/disclosure",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "전자공고",
+        "href": "https://www.sknetworks.co.kr/ir/announcement",
+        "className": "depth3",
+        "visible": true
+      },
+      {
+        "text": "PR",
+        "href": "https://www.sknetworks.co.kr/pr/news-room",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "뉴스룸",
+        "href": "https://www.sknetworks.co.kr/pr/news-room",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "브랜드",
+        "href": "https://www.sknetworks.co.kr/pr/brand",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "Career",
+        "href": "https://www.sknetworks.co.kr/career/corporate-culture",
+        "className": "depth1",
+        "visible": true
+      },
+      {
+        "text": "기업문화",
+        "href": "https://www.sknetworks.co.kr/career/corporate-culture",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "인재육성",
+        "href": "https://www.sknetworks.co.kr/career/personnel-training",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "평가/보상",
+        "href": "https://www.sknetworks.co.kr/career/evaluation-reward",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "채용정보",
+        "href": "https://www.sknetworks.co.kr/career/job-introduction",
+        "className": "depth2",
+        "visible": true
+      },
+      {
+        "text": "문의·제안",
+        "href": "https://www.sknetworks.co.kr/global/inquiry-form",
+        "className": "btn text design1 case2 color1 contact",
+        "visible": true
+      },
+      {
+        "text": "KR",
+        "href": "https://www.sknetworks.co.kr/",
+        "className": "option active",
+        "visible": true
+      },
+      {
+        "text": "EN",
+        "href": "https://www.sknetworks.co.kr/en",
+        "className": "option",
+        "visible": true
+      }
+    ],
+    "buttons": [
+      {
+        "text": "KR",
+        "className": "selected",
+        "visible": true
+      },
+      {
+        "text": "메뉴 열기",
+        "className": "btn icon case2 menu-header",
+        "visible": false
+      }
+    ]
+  },
+  "gnbStructure": {
+    "method": "gnb-container",
+    "containerClass": "depth1-list",
+    "items": [
+      {
+        "text": "Company",
+        "href": "https://www.sknetworks.co.kr/company/summary",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "기업 개요",
+        "href": "https://www.sknetworks.co.kr/company/summary",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "CEO인사말",
+        "href": "https://www.sknetworks.co.kr/company/ceo",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "연혁",
+        "href": "https://www.sknetworks.co.kr/company/history",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "글로벌 네트워크",
+        "href": "https://www.sknetworks.co.kr/company/global-network",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "Business",
+        "href": "https://www.sknetworks.co.kr/business/summary",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "사업 개요",
+        "href": "https://www.sknetworks.co.kr/business/summary",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "글로벌 투자",
+        "href": "https://www.sknetworks.co.kr/business/global-investment",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "정보통신",
+        "href": "https://www.sknetworks.co.kr/business/information-communication",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "워커힐 호텔앤리조트",
+        "href": "https://www.sknetworks.co.kr/business/hotel-and-resort",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "SK인텔릭스",
+        "href": "https://www.sknetworks.co.kr/business/sk-intellix",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "SK스피드메이트",
+        "href": "https://www.sknetworks.co.kr/business/skspeedmate",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "인크로스",
+        "href": "https://www.sknetworks.co.kr/business/incross",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "글로와이드",
+        "href": "https://www.sknetworks.co.kr/business/glowide",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "민팃",
+        "href": "https://www.sknetworks.co.kr/business/mintit",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "엔코아",
+        "href": "https://www.sknetworks.co.kr/business/en-core",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "피닉스랩",
+        "href": "https://www.sknetworks.co.kr/business/phnyx-lab",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "Sustainability",
+        "href": "https://www.sknetworks.co.kr/sustainability/summary",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "Sustainability개요",
+        "href": "https://www.sknetworks.co.kr/sustainability/summary",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "사회적 가치",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/double-botoom-line",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "Double Bottom Line",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/double-botoom-line",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "사회적 가치 성과",
+        "href": "https://www.sknetworks.co.kr/sustainability/social-value/result",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "환경",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/management",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "환경경영",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/management",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "기후변화",
+        "href": "https://www.sknetworks.co.kr/sustainability/environment/climate-change",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "사회",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/member-happiness",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "구성원 행복",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/member-happiness",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "안전보건",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/safety-and-health",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "이해관계자 행복",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/stake-holder-happiness",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "정보보호 및 보안",
+        "href": "https://www.sknetworks.co.kr/sustainability/society/information-protection-and-security",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "거버넌스",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/structure",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "지배구조",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/structure",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "윤리경영",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/ethical-management",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "투자관리",
+        "href": "https://www.sknetworks.co.kr/sustainability/governance/investment-management",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "자료실",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/reports-and-policies",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "보고서 및 정책",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/reports-and-policies",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "인증",
+        "href": "https://www.sknetworks.co.kr/sustainability/reference-room/awards-and-certifications",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "IR",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "주식정보",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "주가정보",
+        "href": "https://www.sknetworks.co.kr/ir/stock/stock-price-information",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "주주환원",
+        "href": "https://www.sknetworks.co.kr/ir/stock/shareholder-return",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "배당조회",
+        "href": "https://sknetworks.dividend.im/",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "재무정보",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/key-financial-facts",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "주요재무현황",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/key-financial-facts",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "감사보고서",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/audit-report",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "신용등급",
+        "href": "https://www.sknetworks.co.kr/ir/financial-information/credit-rating",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "IR정보",
+        "href": "https://www.sknetworks.co.kr/ir/ir-schedule",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "IR일정",
+        "href": "https://www.sknetworks.co.kr/ir/ir-schedule",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "IR자료",
+        "href": "https://www.sknetworks.co.kr/ir/ir-data",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "공시정보",
+        "href": "https://www.sknetworks.co.kr/ir/disclosure",
+        "className": "depth2",
+        "hasSubMenu": true
+      },
+      {
+        "text": "전자공시",
+        "href": "https://www.sknetworks.co.kr/ir/disclosure",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "전자공고",
+        "href": "https://www.sknetworks.co.kr/ir/announcement",
+        "className": "depth3",
+        "hasSubMenu": false
+      },
+      {
+        "text": "PR",
+        "href": "https://www.sknetworks.co.kr/pr/news-room",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "뉴스룸",
+        "href": "https://www.sknetworks.co.kr/pr/news-room",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "브랜드",
+        "href": "https://www.sknetworks.co.kr/pr/brand",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "Career",
+        "href": "https://www.sknetworks.co.kr/career/corporate-culture",
+        "className": "depth1",
+        "hasSubMenu": true
+      },
+      {
+        "text": "기업문화",
+        "href": "https://www.sknetworks.co.kr/career/corporate-culture",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "인재육성",
+        "href": "https://www.sknetworks.co.kr/career/personnel-training",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "평가/보상",
+        "href": "https://www.sknetworks.co.kr/career/evaluation-reward",
+        "className": "depth2",
+        "hasSubMenu": false
+      },
+      {
+        "text": "채용정보",
+        "href": "https://www.sknetworks.co.kr/career/job-introduction",
+        "className": "depth2",
+        "hasSubMenu": false
+      }
+    ]
+  },
+  "submenuStructure": [
+    {
+      "mainMenu": "Company\n                \n                    \n                        \n                            기업 개요\n                        \n                        \n                            CEO인사말\n                        \n                        \n                            연혁\n                        \n                        \n                            글로벌 네트워크",
+      "subMenuItems": [
+        "Business",
+        "사업 개요",
+        "글로벌 투자",
+        "정보통신",
+        "워커힐 호텔앤리조트",
+        "SK인텔릭스",
+        "SK스피드메이트",
+        "인크로스",
+        "글로와이드",
+        "민팃",
+        "엔코아",
+        "피닉스랩"
+      ]
+    },
+    {
+      "mainMenu": "Company",
+      "subMenuItems": [
+        "기업 개요",
+        "CEO인사말",
+        "연혁",
+        "글로벌 네트워크"
+      ]
+    }
+  ],
+  "design": {
+    "header": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "height": "72px",
+      "position": "fixed",
+      "zIndex": "999",
+      "boxShadow": "none",
+      "borderBottom": "0px none rgb(0, 0, 0)"
+    },
+    "menuLink": {
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "20px",
+      "fontFamily": "SUIT, sans-serif",
+      "fontWeight": "700",
+      "textDecoration": "none",
+      "padding": "0px",
+      "transition": "all"
+    }
+  },
+  "screenshots": [
+    "sknetworks-01-initial.png",
+    "sknetworks-02-header.png",
+    "sknetworks-03-submenu-hover.png",
+    "sknetworks-04-fullpage.png"
+  ]
+}

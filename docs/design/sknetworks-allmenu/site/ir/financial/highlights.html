@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks Financial Highlights - Key financial metrics and performance indicators.">
+    <title>Financial Highlights - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== IR COLOR SCHEME ==================== */
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+            --ir-accent: #60A5FA;
+            --ir-positive: #10B981;
+            --ir-negative: #EF4444;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== HIGHLIGHT CARDS ==================== */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--white) 0%, rgba(30, 58, 138, 0.01) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.08);
+            border: 1px solid rgba(30, 58, 138, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .highlight-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(30, 58, 138, 0.15);
+            border-color: var(--ir-primary-light);
+        }
+
+        .highlight-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .highlight-card:hover::after {
+            opacity: 1;
+        }
+
+        .highlight-label {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .highlight-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .highlight-value .unit {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        .highlight-change {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .highlight-change.positive {
+            color: var(--ir-positive);
+        }
+
+        .highlight-change.negative {
+            color: var(--ir-negative);
+        }
+
+        /* ==================== CHART SECTION ==================== */
+        .chart-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.revenue {
+            background: var(--ir-primary);
+        }
+
+        .legend-dot.profit {
+            background: var(--ir-positive);
+        }
+
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 300px;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .bar-group {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .bar {
+            width: 40px;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.3s var(--ease-out-quad);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .bar:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .bar.revenue {
+            background: linear-gradient(180deg, var(--ir-primary-light) 0%, var(--ir-primary) 100%);
+        }
+
+        .bar.profit {
+            background: linear-gradient(180deg, #34C759 0%, #2AA84A 100%);
+        }
+
+        .bar-label {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* ==================== DATA TABLE ==================== */
+        .table-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .table-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .table-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .data-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .data-table th:last-child {
+            border-radius: 0 8px 0 0;
+            text-align: right;
+        }
+
+        .data-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .data-table .number {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        .data-table .positive {
+            color: var(--ir-positive);
+        }
+
+        .data-table .negative {
+            color: var(--ir-negative);
+        }
+
+        .data-table .row-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .data-table .highlight-row {
+            background: rgba(30, 58, 138, 0.05);
+        }
+
+        .table-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* ==================== SIDE NAV OVERRIDE ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-value {
+                font-size: 28px;
+            }
+
+            .bar-chart {
+                height: 200px;
+            }
+
+            .bar {
+                width: 24px;
+            }
+
+            .chart-legend {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 12px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* 이 페이지 전용 스타일만 (공통은 common.css?v=2) */
+            .highlight-value {
+                font-size: 24px;
+            }
+
+            .highlight-value .unit {
+                font-size: 12px;
+            }
+
+            .data-table {
+                min-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <a href="../stock.html">IR</a>
+                <span>/</span>
+                <span>Financial Highlights</span>
+            </div>
+            <h1 class="page-title">Financial Highlights</h1>
+            <p class="page-subtitle">SK Networks의 주요 재무 성과를 한눈에 확인하세요</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="../stock.html" class="side-nav-link">Stock Info</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="highlights.html" class="side-nav-link active">Financial Highlights</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="statements.html" class="side-nav-link">Financial Statements</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../disclosure/dart.html" class="side-nav-link">DART Disclosure</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../disclosure/fair.html" class="side-nav-link">Fair Disclosure</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../library/annual.html" class="side-nav-link">Annual Reports</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../library/presentation.html" class="side-nav-link">IR Presentations</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../library/sustainability.html" class="side-nav-link">Sustainability Reports</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../calendar.html" class="side-nav-link">IR Calendar</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="../contact.html" class="side-nav-link">IR Contact</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Highlights Grid -->
+            <section class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-label">Revenue</div>
+                    <div class="highlight-value">8.45 <span class="unit">T KRW</span></div>
+                    <div class="highlight-change positive">
+                        <i class="fas fa-arrow-up"></i> +4.0% YoY
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-label">Operating Profit</div>
+                    <div class="highlight-value">542 <span class="unit">B KRW</span></div>
+                    <div class="highlight-change positive">
+                        <i class="fas fa-arrow-up"></i> +8.8% YoY
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-label">Net Income</div>
+                    <div class="highlight-value">387 <span class="unit">B KRW</span></div>
+                    <div class="highlight-change positive">
+                        <i class="fas fa-arrow-up"></i> +9.3% YoY
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-label">EBITDA</div>
+                    <div class="highlight-value">724 <span class="unit">B KRW</span></div>
+                    <div class="highlight-change positive">
+                        <i class="fas fa-arrow-up"></i> +6.2% YoY
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bar Chart Section -->
+            <section class="chart-section">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Revenue & Operating Profit Trend</h2>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot revenue"></span>
+                            <span>Revenue (T KRW)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot profit"></span>
+                            <span>Operating Profit (100B KRW)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bar-chart">
+                    <div>
+                        <div class="bar-group">
+                            <div class="bar revenue" style="height: 200px;" data-value="7.54"></div>
+                            <div class="bar profit" style="height: 140px;" data-value="423"></div>
+                        </div>
+                        <div class="bar-label">2022</div>
+                    </div>
+                    <div>
+                        <div class="bar-group">
+                            <div class="bar revenue" style="height: 220px;" data-value="7.86"></div>
+                            <div class="bar profit" style="height: 152px;" data-value="456"></div>
+                        </div>
+                        <div class="bar-label">2023</div>
+                    </div>
+                    <div>
+                        <div class="bar-group">
+                            <div class="bar revenue" style="height: 240px;" data-value="8.12"></div>
+                            <div class="bar profit" style="height: 166px;" data-value="498"></div>
+                        </div>
+                        <div class="bar-label">2024</div>
+                    </div>
+                    <div>
+                        <div class="bar-group">
+                            <div class="bar revenue" style="height: 260px;" data-value="8.45"></div>
+                            <div class="bar profit" style="height: 180px;" data-value="542"></div>
+                        </div>
+                        <div class="bar-label">2025E</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table Section -->
+            <section class="table-section">
+                <div class="table-header">
+                    <div>
+                        <h2 class="table-title">Consolidated Financial Summary</h2>
+                        <p class="table-subtitle">Unit: Billion KRW (except ratios)</p>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th class="number">2025E</th>
+                            <th class="number">2024</th>
+                            <th class="number">2023</th>
+                            <th class="number">2022</th>
+                            <th class="number">YoY Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-label">Revenue</td>
+                            <td class="number">8,450</td>
+                            <td class="number">8,124</td>
+                            <td class="number">7,856</td>
+                            <td class="number">7,542</td>
+                            <td class="number positive">+4.0%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Operating Profit</td>
+                            <td class="number">542</td>
+                            <td class="number">498</td>
+                            <td class="number">456</td>
+                            <td class="number">423</td>
+                            <td class="number positive">+8.8%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Operating Margin</td>
+                            <td class="number">6.4%</td>
+                            <td class="number">6.1%</td>
+                            <td class="number">5.8%</td>
+                            <td class="number">5.6%</td>
+                            <td class="number positive">+0.3%p</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Net Income</td>
+                            <td class="number">387</td>
+                            <td class="number">354</td>
+                            <td class="number">328</td>
+                            <td class="number">305</td>
+                            <td class="number positive">+9.3%</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td class="row-label">EBITDA</td>
+                            <td class="number">724</td>
+                            <td class="number">682</td>
+                            <td class="number">645</td>
+                            <td class="number">612</td>
+                            <td class="number positive">+6.2%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Total Assets</td>
+                            <td class="number">12,456</td>
+                            <td class="number">11,987</td>
+                            <td class="number">11,542</td>
+                            <td class="number">11,123</td>
+                            <td class="number positive">+3.9%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Total Liabilities</td>
+                            <td class="number">6,842</td>
+                            <td class="number">6,654</td>
+                            <td class="number">6,487</td>
+                            <td class="number">6,321</td>
+                            <td class="number positive">+2.8%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Total Equity</td>
+                            <td class="number">5,614</td>
+                            <td class="number">5,333</td>
+                            <td class="number">5,055</td>
+                            <td class="number">4,802</td>
+                            <td class="number positive">+5.3%</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Debt Ratio</td>
+                            <td class="number">121.9%</td>
+                            <td class="number">124.8%</td>
+                            <td class="number">128.3%</td>
+                            <td class="number">131.6%</td>
+                            <td class="number negative">-2.9%p</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">ROE</td>
+                            <td class="number">7.2%</td>
+                            <td class="number">6.9%</td>
+                            <td class="number">6.6%</td>
+                            <td class="number">6.4%</td>
+                            <td class="number positive">+0.3%p</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-note">* 2025 figures are estimates. Data as of 2026.01.31</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page animations
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+
+        // Side nav
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+
+        // Highlight cards
+        gsap.fromTo('.highlight-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.5, ease: 'power3.out' });
+
+        // Bar chart animation
+        gsap.fromTo('.bar', { scaleY: 0 }, {
+            scaleY: 1,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power3.out',
+            transformOrigin: 'bottom',
+            scrollTrigger: { trigger: '.bar-chart', start: 'top 80%' }
+        });
+
+        // Table section
+        gsap.fromTo('.table-section', { opacity: 0, y: 40 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: '.table-section', start: 'top 80%' }
+        });
+    </script>
+</body>
+</html>

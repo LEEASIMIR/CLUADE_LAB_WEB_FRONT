@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 기업개요 - 1953년 설립 이래 70년간 대한민국 경제 발전과 함께 성장해온 글로벌 기업입니다.">
+    <title>기업개요 - SK Networks</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== CONTENT SECTION ==================== */
+        .content-section {
+            margin-bottom: 80px;
+        }
+
+        .content-section h1 {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 32px;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .content-section h2 {
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 80px 0 24px;
+            color: var(--primary-dark);
+            letter-spacing: -0.01em;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--sk-red);
+        }
+
+        .content-section h3 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 48px 0 20px;
+            color: var(--primary-dark);
+        }
+
+        .content-section h4 {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 36px 0 16px;
+            color: var(--primary-dark);
+        }
+
+        .content-section p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+
+        .content-section p.lead {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--primary-dark);
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .content-section ul,
+        .content-section ol {
+            margin: 32px 0;
+            padding-left: 28px;
+        }
+
+        .content-section li {
+            font-size: 17px;
+            line-height: 2;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .content-section li strong {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .content-section ul li::marker {
+            color: var(--sk-red);
+            font-size: 0.8em;
+        }
+
+        .content-section ol li::marker {
+            color: var(--sk-red);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(234, 0, 44, 0.05) 0%, rgba(234, 0, 44, 0.02) 100%);
+            border-left: 5px solid var(--sk-red);
+            padding: 32px 36px;
+            margin: 48px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(234, 0, 44, 0.08);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 18px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .highlight-box strong {
+            color: var(--sk-red);
+            font-weight: 700;
+        }
+
+        /* ==================== RELATED CONTENT ==================== */
+        .related-content {
+            background: var(--light-gray);
+            padding: 100px 60px;
+        }
+
+        .related-content .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .related-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .related-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .related-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.4s var(--ease-out-quart);
+        }
+
+        .related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #3A3A3A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .related-card-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .related-card:hover .related-card-image::before {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .related-card-content {
+            padding: 28px;
+        }
+
+        .related-card-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sk-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .related-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .related-card-description {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .related-content {
+                padding: 80px 40px;
+            }
+
+            .related-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-section h1 {
+                font-size: 32px;
+            }
+
+            .content-section h2 {
+                font-size: 26px;
+            }
+
+            .related-content {
+                padding: 60px 24px;
+            }
+
+            .related-cards {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .content-section h1 {
+                font-size: 28px;
+                margin-bottom: 24px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+                margin: 48px 0 20px;
+            }
+
+            .content-section h3 {
+                font-size: 20px;
+                margin: 32px 0 16px;
+            }
+
+            .content-section p {
+                font-size: 15px;
+                line-height: 1.8;
+            }
+
+            .content-section p.lead {
+                font-size: 17px;
+            }
+
+            .content-section li {
+                font-size: 15px;
+            }
+
+            .highlight-box {
+                padding: 24px 20px;
+                margin: 32px 0;
+            }
+
+            .highlight-box p {
+                font-size: 16px;
+            }
+
+            .related-content {
+                padding: 48px 16px;
+            }
+
+            .related-title {
+                font-size: 26px;
+                margin-bottom: 32px;
+            }
+
+            .related-card-content {
+                padding: 20px;
+            }
+
+            .related-card-title {
+                font-size: 17px;
+            }
+
+            .related-card-description {
+                font-size: 13px;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="about.html">회사소개</a>
+                <span>/</span>
+                <span>기업개요</span>
+            </div>
+            <h1 class="page-title">기업개요</h1>
+            <p class="page-subtitle">SK Networks의 비전과 핵심가치를 소개합니다</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">회사소개</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="about.html" class="side-nav-link active">기업개요</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="ceo.html" class="side-nav-link">CEO인사말</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="history.html" class="side-nav-link">연혁</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="global.html" class="side-nav-link">글로벌 네트워크</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <article class="content-section">
+                <h1>AI를 통해 미래의 가치를 만들어 나가는<br>Global AI Company</h1>
+                <p class="lead">
+                    SK Networks는 1953년 설립 이래 70년간 대한민국 경제 발전과 함께 성장해온 글로벌 기업입니다.
+                    이제 우리는 AI Company로의 혁신적 전환을 통해 새로운 미래를 열어가고 있습니다.
+                </p>
+                <p>
+                    유통, ICT, 무역 등 다양한 사업 영역에서 AI 기술을 접목하여 고객에게 차별화된 가치를 제공하며,
+                    2026년 영업이익 7,000억 원 달성을 목표로 혁신적인 성장을 추진하고 있습니다.
+                </p>
+
+                <div class="highlight-box">
+                    <p>
+                        <strong>Double Bottom Line 경영</strong><br>
+                        경제적 가치와 사회적 가치를 함께 추구하여 모든 이해관계자의 행복에 기여합니다.
+                    </p>
+                </div>
+
+                <h2>AI 기반 핵심 사업 영역</h2>
+                <p class="lead">
+                    SK Networks는 AI 기술을 접목한 혁신적 사업 포트폴리오를 통해 고객 가치를 창출하고 있습니다.
+                </p>
+                <p>
+                    각 사업은 독립적이면서도 AI 기술로 유기적으로 연결되어 시너지를 창출합니다.
+                </p>
+
+                <h3>SK스피드메이트</h3>
+                <p>
+                    AI 기반 차량 관리로 안전하고 편리한 모빌리티 라이프를 제공합니다.
+                    예측 정비, 고장 진단 AI, 재고 최적화를 통해 고객 만족도를 극대화합니다.
+                </p>
+                <ul>
+                    <li>전국 네트워크 차량 정비 및 관리 서비스</li>
+                    <li>AI 예측 정비 시스템</li>
+                    <li>정기점검, 긴급출동, 타이어/배터리 교체</li>
+                </ul>
+
+                <h3>민팃 (Mintit)</h3>
+                <p>
+                    AI가 만드는 투명하고 공정한 중고폰 거래 플랫폼입니다.
+                    AI 가격 산정, 품질 등급 자동화, 수요 예측으로 순환경제에 기여합니다.
+                </p>
+                <ul>
+                    <li>AI 기반 가격 산정 시스템</li>
+                    <li>품질 등급 자동 인증</li>
+                    <li>전자폐기물 감소를 통한 ESG 가치 실현</li>
+                </ul>
+
+                <h3>나무엑스 (NAMUX)</h3>
+                <p>
+                    기업의 AI 전환을 가속화하는 ICT/AI 솔루션 파트너입니다.
+                    맞춤형 AI 모델, 데이터 플랫폼, 클라우드 인프라를 제공합니다.
+                </p>
+
+                <h3>엔티젠 (NTgen)</h3>
+                <p>
+                    차세대 AI 기술로 산업의 미래를 설계합니다.
+                    머신러닝, 딥러닝, 생성형 AI 연구개발 및 산업 적용을 선도합니다.
+                </p>
+
+                <h3>SK 원트럭</h3>
+                <p>
+                    AI로 연결하는 스마트 화물 운송 플랫폼으로 최적 경로, 수요 예측, 동적 가격을 제공합니다.
+                </p>
+
+                <div class="highlight-box">
+                    <p>
+                        <strong>글로벌 네트워크</strong><br>
+                        23개국 해외 법인 운영, 전 세계를 연결하는 AI 기반 글로벌 투자 플랫폼
+                    </p>
+                </div>
+
+                <h2>ESG 경영과 2040 넷제로</h2>
+                <p class="lead">
+                    SK Networks는 AI Company로서 경제적 가치와 사회적 가치를 함께 추구합니다.
+                </p>
+                <p>
+                    CDP A등급을 획득하며 ESG 경영의 리더십을 인정받고 있습니다.
+                </p>
+                <ul>
+                    <li><strong>2040 넷제로 달성</strong> - 2030년 온실가스 25% 감축</li>
+                    <li><strong>순환경제</strong> - 민팃 중고폰 순환으로 전자폐기물 감소</li>
+                    <li><strong>친환경 제품</strong> - 에너지 효율 제품 및 재생에너지 전환</li>
+                    <li><strong>투명한 지배구조</strong> - 독립적 이사회와 ESG 위원회 운영</li>
+                </ul>
+
+                <h2>AI 인재와 글로벌 역량</h2>
+                <p class="lead">
+                    AI Company로의 전환을 위해 글로벌 AI 인재를 영입하고 혁신 문화를 만들어갑니다.
+                </p>
+                <p>
+                    임직원 모두가 자율과 책임의 균형 속에서 도전과 혁신을 주도하는 조직을 구축하고 있습니다.
+                </p>
+
+                <h3>핵심 가치: VWBE</h3>
+                <ul>
+                    <li><strong>Voluntarism</strong> - 자율과 책임</li>
+                    <li><strong>Willingness</strong> - 도전과 혁신</li>
+                    <li><strong>Brain</strong> - AI 역량과 전문성</li>
+                    <li><strong>Execution</strong> - 실행력과 성과</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p>
+                        <strong>2026년 목표: 영업이익 7,000억 원</strong><br>
+                        AI 중심 사업 재편과 주주환원 강화로 지속가능한 성장을 실현합니다.
+                    </p>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- Related Content -->
+    <section class="related-content">
+        <div class="container">
+            <h2 class="related-title">관련 콘텐츠</h2>
+            <div class="related-cards">
+                <a href="ceo.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">CEO</div>
+                        <h3 class="related-card-title">CEO 인사말</h3>
+                        <p class="related-card-description">
+                            SK Networks CEO의 비전과 미래를 향한 메시지를 확인하세요.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="history.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">History</div>
+                        <h3 class="related-card-title">연혁</h3>
+                        <p class="related-card-description">
+                            1953년 설립부터 현재까지, 70년 역사의
+                            주요 이정표를 살펴보세요.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="../sustainability/overview.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">Sustainability</div>
+                        <h3 class="related-card-title">지속가능경영</h3>
+                        <p class="related-card-description">
+                            ESG 경영과 사회적 가치 창출을 위한
+                            SK Networks의 노력을 소개합니다.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Hero Animation
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Side nav animation
+        gsap.fromTo('.side-nav',
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.side-nav',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Main content animation
+        gsap.fromTo('.main-content',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.5,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.main-content',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Content sections
+        const contentSections = document.querySelectorAll('.content-section h2, .content-section h3, .highlight-box');
+        contentSections.forEach(section => {
+            gsap.fromTo(section,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                }
+            );
+        });
+
+        // Related cards
+        gsap.fromTo('.related-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.related-cards',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+    </script>
+</body>
+</html>

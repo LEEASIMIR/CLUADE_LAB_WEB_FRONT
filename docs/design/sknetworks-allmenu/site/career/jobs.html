@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>채용공고 - SK Networks</title>
+    <meta name="description" content="SK Networks의 채용공고를 확인하세요. 함께 성장할 인재를 기다립니다.">
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ========================================
+           Careers Theme - Yellow Accent (#FFB800)
+        ======================================== */
+        :root {
+            --career-primary: #FFB800;
+            --career-primary-dark: #E5A600;
+            --career-primary-light: #FFF3D0;
+            --border-gray: #E0E0E0;
+            --text-gray: #666666;
+        }
+
+        /* ========================================
+           Page Title Section
+        ======================================== */
+        .page-title-section {
+            background: var(--light-gray);
+            padding: 80px 60px 60px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .page-title-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--career-primary);
+        }
+
+        .breadcrumb span {
+            color: var(--border-gray);
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 32px;
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--career-primary);
+            color: var(--career-primary-dark);
+        }
+
+        .tab-btn.active {
+            background: var(--career-primary);
+            border-color: var(--career-primary);
+            color: var(--primary-dark);
+        }
+
+        /* ========================================
+           Search & Filter Section
+        ======================================== */
+        .search-filter-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .search-filter-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 48px 14px 20px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--career-primary);
+            box-shadow: 0 0 0 4px rgba(255, 184, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .select-box {
+            padding: 14px 40px 14px 20px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            background: var(--white);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%231A1A1A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            min-width: 160px;
+        }
+
+        .select-box:focus {
+            outline: none;
+            border-color: var(--career-primary);
+            box-shadow: 0 0 0 4px rgba(255, 184, 0, 0.1);
+        }
+
+        /* ========================================
+           Jobs Grid Section
+        ======================================== */
+        .list-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 60px 60px 120px;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .result-count {
+            font-size: 15px;
+            color: var(--text-gray);
+        }
+
+        .result-count strong {
+            color: var(--career-primary-dark);
+            font-weight: 600;
+        }
+
+        /* Job Cards Grid */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .job-card {
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--career-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(255, 184, 0, 0.2);
+            border-color: var(--career-primary);
+        }
+
+        .job-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .job-badge {
+            display: inline-flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: var(--career-primary);
+            color: var(--primary-dark);
+        }
+
+        .badge-urgent {
+            background: #EF4444;
+            color: var(--white);
+        }
+
+        .badge-type {
+            background: var(--light-gray);
+            color: var(--text-gray);
+        }
+
+        .job-company {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .job-meta-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .job-tag {
+            padding: 4px 10px;
+            background: var(--career-primary-light);
+            color: var(--career-primary-dark);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .job-deadline {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .job-deadline strong {
+            color: #EF4444;
+        }
+
+        .job-apply-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--career-primary);
+            color: var(--primary-dark);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 184, 0, 0.15);
+        }
+
+        .job-apply-btn:hover {
+            background: var(--career-primary-dark);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(255, 184, 0, 0.25);
+        }
+
+        .job-apply-btn svg {
+            transition: transform 0.3s;
+        }
+
+        .job-card:hover .job-apply-btn svg {
+            transform: translateX(4px);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 60px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--primary-dark);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .page-btn:hover {
+            border-color: var(--career-primary);
+            color: var(--career-primary-dark);
+            background: var(--career-primary-light);
+        }
+
+        .page-btn.active {
+            background: var(--career-primary);
+            border-color: var(--career-primary);
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(255, 184, 0, 0.2);
+        }
+
+        .page-btn.arrow {
+            width: 36px;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ========================================
+           Responsive
+        ======================================== */
+        @media (max-width: 1200px) {
+            .jobs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title-section {
+                padding: 60px 24px 40px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+
+            .category-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                flex-wrap: nowrap;
+                padding-bottom: 8px;
+            }
+
+            .tab-btn {
+                white-space: nowrap;
+            }
+
+            .search-filter-section {
+                padding: 24px;
+            }
+
+            .search-filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .list-section {
+                padding: 40px 24px 80px;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .list-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main style="margin-top: 80px;">
+        <!-- Page Title Section -->
+        <section class="page-title-section">
+            <div class="page-title-container">
+                <div class="breadcrumb">
+                    <a href="../index.html">홈</a>
+                    <span>></span>
+                    <a href="jobs.html">채용</a>
+                    <span>></span>
+                    <span style="color: var(--primary-dark);">채용공고</span>
+                </div>
+
+                <h1 class="page-title">채용공고</h1>
+                <p class="page-subtitle">SK Networks와 함께 성장할 인재를 기다립니다</p>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">전체</button>
+                    <button class="tab-btn" data-category="new">신입</button>
+                    <button class="tab-btn" data-category="experienced">경력</button>
+                    <button class="tab-btn" data-category="intern">인턴</button>
+                    <button class="tab-btn" data-category="contract">계약직</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="search-filter-section">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="직무, 키워드로 검색하세요">
+                    <svg class="search-icon" viewBox="0 0 20 20" fill="none" role="img" aria-label="검색">
+                        <circle cx="8" cy="8" r="6" stroke="#1A1A1A" stroke-width="2"/>
+                        <path d="M13 13L18 18" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="filter-group">
+                    <select class="select-box">
+                        <option>직군 전체</option>
+                        <option>경영기획</option>
+                        <option>마케팅</option>
+                        <option>영업</option>
+                        <option>IT/개발</option>
+                        <option>인사/총무</option>
+                    </select>
+                    <select class="select-box">
+                        <option>지역 전체</option>
+                        <option>서울</option>
+                        <option>경기</option>
+                        <option>부산</option>
+                        <option>해외</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Grid Section -->
+        <section class="list-section">
+            <div class="list-header">
+                <p class="result-count">총 <strong>24</strong>개의 채용공고가 있습니다.</p>
+            </div>
+
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Job Card 1 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-new">NEW</span>
+                        <span class="badge badge-type">정규직</span>
+                    </div>
+                    <p class="job-company">SK Networks</p>
+                    <h3 class="job-title">AI/ML 엔지니어 (신입/경력)</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            서울 중구
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            경력 3년 이상
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">Python</span>
+                        <span class="job-tag">TensorFlow</span>
+                        <span class="job-tag">MLOps</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-7</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 2 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-urgent">마감임박</span>
+                        <span class="badge badge-type">정규직</span>
+                    </div>
+                    <p class="job-company">SK렌터카</p>
+                    <h3 class="job-title">서비스 기획자</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            서울 강남
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            경력 5년 이상
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">UX기획</span>
+                        <span class="job-tag">모빌리티</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-3</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 3 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-new">NEW</span>
+                        <span class="badge badge-type">신입</span>
+                    </div>
+                    <p class="job-company">SK매직</p>
+                    <h3 class="job-title">마케팅 매니저 (신입)</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            성남 분당
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            신입/경력
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">디지털마케팅</span>
+                        <span class="job-tag">SNS</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-14</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 4 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-type">정규직</span>
+                    </div>
+                    <p class="job-company">워커힐</p>
+                    <h3 class="job-title">호텔 프론트 매니저</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            서울 광진구
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            경력 2년 이상
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">호텔</span>
+                        <span class="job-tag">고객응대</span>
+                        <span class="job-tag">외국어</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-21</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 5 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-type">인턴</span>
+                    </div>
+                    <p class="job-company">SK Networks</p>
+                    <h3 class="job-title">2026 하계 인턴십</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            서울 중구
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            대학교 재학/휴학
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">경영</span>
+                        <span class="job-tag">IT</span>
+                        <span class="job-tag">마케팅</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-30</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 6 -->
+                <a href="#" class="job-card">
+                    <div class="job-badge">
+                        <span class="badge badge-type">정규직</span>
+                    </div>
+                    <p class="job-company">민팃</p>
+                    <h3 class="job-title">백엔드 개발자 (Java/Spring)</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 8.5C9.1 8.5 10 7.6 10 6.5S9.1 4.5 8 4.5 6 5.4 6 6.5 6.9 8.5 8 8.5ZM8 2C10.5 2 12.5 4 12.5 6.5C12.5 9.8 8 14 8 14S3.5 9.8 3.5 6.5C3.5 4 5.5 2 8 2Z" fill="currentColor"/>
+                            </svg>
+                            서울 성동구
+                        </span>
+                        <span class="job-meta-item">
+                            <svg class="job-meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 1V4M11 1V4M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            경력 4년 이상
+                        </span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">Java</span>
+                        <span class="job-tag">Spring</span>
+                        <span class="job-tag">AWS</span>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-deadline">마감 <strong>D-10</strong></span>
+                        <span class="job-apply-btn">
+                            지원하기
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn arrow" disabled aria-label="이전 페이지">
+                    <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                        <path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn arrow" aria-label="다음 페이지">
+                    <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                        <path d="M2 1L7 6L2 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Title Animation
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.6, delay: 0.3, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.tab-btn',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Job Cards Animation on Scroll
+        gsap.fromTo('.job-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.jobs-grid',
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+
+        // Category Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                console.log('Selected category:', btn.dataset.category);
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchIcon = document.querySelector('.search-icon');
+
+        searchIcon.addEventListener('click', () => {
+            if (searchInput.value) {
+                console.log('Searching for:', searchInput.value);
+            }
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchIcon.click();
+        });
+
+        // Pagination
+        const pageBtns = document.querySelectorAll('.page-btn:not(.arrow)');
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pageBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

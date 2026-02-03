@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks Sustainability Reports - ESG and sustainability management reports.">
+    <title>Sustainability Reports - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+            --esg-green: #10B981;
+            --esg-green-dark: #059669;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== FEATURED REPORT ==================== */
+        .featured-report {
+            background: linear-gradient(135deg, var(--esg-green) 0%, var(--esg-green-dark) 100%);
+            border-radius: 24px;
+            padding: 60px;
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-report::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .featured-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .featured-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .featured-meta span {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .featured-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--esg-green-dark);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .featured-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .featured-cover {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-image {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        .cover-image-inner {
+            aspect-ratio: 3/4;
+            background: linear-gradient(180deg, var(--esg-green) 0%, var(--esg-green-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .cover-year {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .cover-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        /* ==================== REPORT GRID ==================== */
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 32px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .report-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            transition: all 0.4s var(--ease-out-quad);
+        }
+
+        .report-card:hover {
+            border-color: var(--esg-green);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .report-card-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--esg-green) 0%, var(--esg-green-dark) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .report-card-cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+        }
+
+        .report-card-year {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-card-type {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-card-content {
+            padding: 24px;
+        }
+
+        .report-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .report-card-meta {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .report-card-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: var(--esg-green);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .report-card-btn:hover {
+            background: var(--esg-green-dark);
+        }
+
+        /* ==================== INFO SECTION ==================== */
+        .info-section {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .info-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .featured-report {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .featured-cover {
+                order: -1;
+            }
+
+            .cover-image {
+                max-width: 200px;
+            }
+
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .featured-report {
+                padding: 32px;
+            }
+
+            .featured-title {
+                font-size: 28px;
+            }
+
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../stock.html">IR</a><span>/</span>
+                <span>Sustainability Reports</span>
+            </div>
+            <h1 class="page-title">Sustainability Reports</h1>
+            <p class="page-subtitle">SK Networks ESG 경영 및 지속가능경영 보고서</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="../stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="../financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="../financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="../disclosure/dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="../disclosure/fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="sustainability.html" class="side-nav-link active">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="../calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="../contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Featured Report -->
+            <section class="featured-report">
+                <div class="featured-content">
+                    <span class="featured-badge">Latest Release</span>
+                    <h2 class="featured-title">2025 Sustainability Report</h2>
+                    <p class="featured-description">
+                        SK Networks의 ESG 경영 성과와 지속가능한 미래를 향한 여정을 담은
+                        2025년 지속가능경영 보고서입니다. 환경, 사회, 지배구조 전 영역에서의
+                        성과와 목표를 투명하게 공개합니다.
+                    </p>
+                    <div class="featured-meta">
+                        <span><i class="far fa-calendar"></i> Published 2026.06</span>
+                        <span><i class="far fa-file"></i> PDF 15.8 MB</span>
+                        <span><i class="fas fa-language"></i> KOR / ENG</span>
+                    </div>
+                    <a href="#" class="featured-btn">
+                        <i class="fas fa-download"></i>
+                        Download Report
+                    </a>
+                </div>
+                <div class="featured-cover">
+                    <div class="cover-image">
+                        <div class="cover-image-inner">
+                            <span class="cover-year">2025</span>
+                            <span class="cover-label">Sustainability Report</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Previous Reports -->
+            <h2 class="section-title">Previous Reports</h2>
+            <div class="report-grid">
+                <div class="report-card">
+                    <div class="report-card-cover">
+                        <span class="report-card-year">2024</span>
+                        <span class="report-card-type">Sustainability Report</span>
+                    </div>
+                    <div class="report-card-content">
+                        <h3 class="report-card-title">2024 Sustainability Report</h3>
+                        <div class="report-card-meta">
+                            <span><i class="far fa-calendar"></i> 2025.06</span>
+                            <span><i class="far fa-file"></i> 14.2 MB</span>
+                        </div>
+                        <a href="#" class="report-card-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-card-cover">
+                        <span class="report-card-year">2023</span>
+                        <span class="report-card-type">Sustainability Report</span>
+                    </div>
+                    <div class="report-card-content">
+                        <h3 class="report-card-title">2023 Sustainability Report</h3>
+                        <div class="report-card-meta">
+                            <span><i class="far fa-calendar"></i> 2024.06</span>
+                            <span><i class="far fa-file"></i> 12.8 MB</span>
+                        </div>
+                        <a href="#" class="report-card-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-card-cover">
+                        <span class="report-card-year">2022</span>
+                        <span class="report-card-type">Sustainability Report</span>
+                    </div>
+                    <div class="report-card-content">
+                        <h3 class="report-card-title">2022 Sustainability Report</h3>
+                        <div class="report-card-meta">
+                            <span><i class="far fa-calendar"></i> 2023.06</span>
+                            <span><i class="far fa-file"></i> 11.5 MB</span>
+                        </div>
+                        <a href="#" class="report-card-btn">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="info-title">Environmental</h3>
+                    <p class="info-text">탄소중립 목표 달성을 위한 친환경 경영과 기후변화 대응 전략</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="info-title">Social</h3>
+                    <p class="info-text">안전한 일터, 인권 존중, 지역사회 공헌 활동</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="info-title">Governance</h3>
+                    <p class="info-text">투명한 지배구조와 윤리경영 체계</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+
+        gsap.fromTo('.featured-content', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 1, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.cover-image', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, delay: 0.7, ease: 'power3.out' });
+
+        gsap.fromTo('.report-card', { opacity: 0, y: 40 }, {
+            opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out',
+            scrollTrigger: { trigger: '.report-grid', start: 'top 80%' }
+        });
+
+        gsap.fromTo('.info-item', { opacity: 0, y: 30 }, {
+            opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.info-section', start: 'top 80%' }
+        });
+    </script>
+</body>
+</html>

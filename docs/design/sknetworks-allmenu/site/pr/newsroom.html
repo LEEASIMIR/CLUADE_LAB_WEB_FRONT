@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스룸 - SK Networks</title>
+    <meta name="description" content="SK Networks의 최신 뉴스와 보도자료를 확인하세요.">
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ========================================
+           Page Title Section
+        ======================================== */
+        .page-title-section {
+            margin-top: 80px;
+            background: var(--light-gray);
+            padding: 80px 60px 60px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .page-title-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--sk-red);
+        }
+
+        .breadcrumb span {
+            color: var(--border-gray);
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -0.02em;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 32px;
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--sk-red);
+            color: var(--sk-red);
+        }
+
+        .tab-btn.active {
+            background: var(--sk-red);
+            border-color: var(--sk-red);
+            color: var(--white);
+        }
+
+        /* ========================================
+           Search & Filter Section
+        ======================================== */
+        .search-filter-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .search-filter-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 48px 14px 20px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--sk-red);
+            box-shadow: 0 0 0 4px rgba(234, 0, 44, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .select-box {
+            padding: 14px 40px 14px 20px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            background: var(--white);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%231A1A1A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            min-width: 160px;
+        }
+
+        .select-box:focus {
+            outline: none;
+            border-color: var(--sk-red);
+            box-shadow: 0 0 0 4px rgba(234, 0, 44, 0.1);
+        }
+
+        /* ========================================
+           List Section
+        ======================================== */
+        .list-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 60px 120px;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .result-count {
+            font-size: 15px;
+            color: var(--text-gray);
+        }
+
+        .result-count strong {
+            color: var(--sk-red);
+            font-weight: 600;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover,
+        .view-btn.active {
+            border-color: var(--sk-red);
+            background: var(--sk-red);
+        }
+
+        .view-btn:hover svg path,
+        .view-btn:hover svg rect,
+        .view-btn:hover svg line {
+            stroke: var(--sk-red);
+        }
+
+        .view-btn.active svg path,
+        .view-btn.active svg rect,
+        .view-btn.active svg line {
+            stroke: var(--white);
+        }
+
+        /* Card Grid Layout */
+        .list-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .list-card {
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .list-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(234, 0, 44, 0.12);
+            border-color: var(--sk-red);
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            height: 240px;
+            background: var(--light-gray);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .list-card:hover .card-thumbnail img {
+            transform: scale(1.08);
+        }
+
+        .card-gradient {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 16px;
+            background: var(--sk-red);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        .card-content {
+            padding: 28px;
+        }
+
+        .card-date {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            color: var(--primary-dark);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-summary {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: var(--sk-red);
+            font-size: 14px;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .list-card:hover .card-footer {
+            gap: 12px;
+        }
+
+        .list-card:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        /* Table Layout */
+        .list-table {
+            width: 100%;
+            border-collapse: collapse;
+            display: none;
+        }
+
+        .list-table.active {
+            display: table;
+        }
+
+        .list-grid.hidden {
+            display: none;
+        }
+
+        .list-table thead {
+            background: var(--light-gray);
+            border-top: 2px solid var(--primary-dark);
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .list-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .list-table tbody tr {
+            border-bottom: 1px solid var(--border-gray);
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .list-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .list-table td {
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        .table-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .table-title {
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .list-table tbody tr:hover .table-title {
+            color: var(--sk-red);
+        }
+
+        .table-date {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 60px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--primary-dark);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        .page-btn:hover {
+            border-color: var(--sk-red);
+            color: var(--sk-red);
+            background: rgba(234, 0, 44, 0.05);
+        }
+
+        .page-btn.active {
+            background: var(--sk-red);
+            border-color: var(--sk-red);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(234, 0, 44, 0.2);
+        }
+
+        .page-btn.arrow {
+            width: 36px;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-btn:disabled:hover {
+            border-color: var(--border-gray);
+            color: var(--primary-dark);
+        }
+
+        /* ========================================
+           Responsive
+        ======================================== */
+        @media (max-width: 1200px) {
+            .list-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title-section {
+                margin-top: 64px;
+                padding: 60px 24px 40px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+
+            .category-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                flex-wrap: nowrap;
+                padding-bottom: 8px;
+            }
+
+            .tab-btn {
+                white-space: nowrap;
+            }
+
+            .search-filter-section {
+                padding: 24px;
+            }
+
+            .search-filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .list-section {
+                padding: 40px 24px 80px;
+            }
+
+            .list-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .list-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Title Section -->
+        <section class="page-title-section">
+            <div class="page-title-container">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="../index.html">홈</a>
+                    <span>></span>
+                    <a href="#">PR</a>
+                    <span>></span>
+                    <span style="color: var(--primary-dark);">뉴스룸</span>
+                </div>
+
+                <!-- Page Title -->
+                <h1 class="page-title">뉴스룸</h1>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">전체</button>
+                    <button class="tab-btn" data-category="company">기업 소식</button>
+                    <button class="tab-btn" data-category="business">사업 소식</button>
+                    <button class="tab-btn" data-category="esg">ESG</button>
+                    <button class="tab-btn" data-category="partnership">제휴/협력</button>
+                    <button class="tab-btn" data-category="award">수상/인증</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="search-filter-section">
+            <div class="search-filter-container">
+                <!-- Search Box -->
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="검색어를 입력하세요">
+                    <svg class="search-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="검색">
+                        <circle cx="8" cy="8" r="6" stroke="#1A1A1A" stroke-width="2"/>
+                        <path d="M13 13L18 18" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Filter Group -->
+                <div class="filter-group">
+                    <select class="select-box">
+                        <option>최신순</option>
+                        <option>오래된순</option>
+                        <option>조회순</option>
+                    </select>
+                    <select class="select-box">
+                        <option>2026년</option>
+                        <option>2025년</option>
+                        <option>2024년</option>
+                        <option>2023년</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- List Section -->
+        <section class="list-section">
+            <!-- List Header -->
+            <div class="list-header">
+                <p class="result-count">총 <strong>124</strong>건의 게시물이 있습니다.</p>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid" aria-label="그리드 보기">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <rect x="1" y="1" width="6" height="6" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <rect x="9" y="1" width="6" height="6" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <rect x="1" y="9" width="6" height="6" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <rect x="9" y="9" width="6" height="6" stroke="#1A1A1A" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                    <button class="view-btn" data-view="list" aria-label="목록 보기">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <line x1="1" y1="3" x2="15" y2="3" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <line x1="1" y1="8" x2="15" y2="8" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <line x1="1" y1="13" x2="15" y2="13" stroke="#1A1A1A" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Grid Layout -->
+            <div class="list-grid" id="listGrid">
+                <!-- Card 1 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                        <span class="card-category">기업 소식</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.15</p>
+                        <h3 class="card-title">SK Networks, 2026년 AI 기반 신성장 동력 확보를 위한 디지털 혁신 가속화</h3>
+                        <p class="card-summary">SK Networks가 디지털 전환(DX)을 통한 비즈니스 혁신에 박차를 가하며, AI 기반 물류 최적화 시스템 도입과 스마트 유통 플랫폼 구축에 나섰습니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                        <span class="card-category">사업 소식</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.12</p>
+                        <h3 class="card-title">SK렌터카, 프리미엄 전기차 구독 서비스 'EV Premium' 론칭</h3>
+                        <p class="card-summary">친환경 모빌리티 트렌드에 발맞춰 테슬라, 포르쉐 등 럭셔리 전기차 라인업을 구독 방식으로 제공하는 신규 서비스를 시작했습니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <span class="card-category">ESG</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.10</p>
+                        <h3 class="card-title">SK Networks, 탄소중립 실현 로드맵 2030 발표</h3>
+                        <p class="card-summary">2030년까지 탄소 배출량 50% 감축, 2040년 넷제로 달성을 목표로 재생에너지 전환과 순환경제 비즈니스 모델 구축에 투자합니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                        <span class="card-category">제휴/협력</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.08</p>
+                        <h3 class="card-title">SK Networks-현대차, 미래 모빌리티 생태계 구축 MOU 체결</h3>
+                        <p class="card-summary">자율주행 기반 차량 공유 서비스, 전기차 충전 인프라 구축, 배터리 재활용 사업 등 다양한 분야에서 협력을 강화합니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                        <span class="card-category">수상/인증</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.05</p>
+                        <h3 class="card-title">SK Networks, 대한민국 지속가능경영대상 '종합대상' 수상</h3>
+                        <p class="card-summary">ESG 경영 성과와 사회적 가치 창출 활동을 인정받아 한국표준협회 주최 지속가능경영대상에서 최고상을 수상했습니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="#" class="list-card">
+                    <div class="card-thumbnail">
+                        <div class="card-gradient" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                        <span class="card-category">기업 소식</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-date">2026.01.03</p>
+                        <h3 class="card-title">SK Networks, 2025년 4분기 실적 발표 - 매출 18% 성장</h3>
+                        <p class="card-summary">정보통신 유통 사업 확대와 렌터카 사업 호조에 힘입어 전년 동기 대비 18% 성장한 매출 실적을 기록했습니다.</p>
+                        <div class="card-footer">
+                            자세히 보기
+                            <svg class="arrow-icon" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                                <path d="M10 1L15 6M15 6L10 11M15 6H1" stroke="#EA002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Table Layout (Hidden by default) -->
+            <table class="list-table" id="listTable">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">번호</th>
+                        <th style="width: 15%;">카테고리</th>
+                        <th style="width: 55%;">제목</th>
+                        <th style="width: 20%;">등록일</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>124</td>
+                        <td><span class="table-category">기업 소식</span></td>
+                        <td class="table-title">SK Networks, 2026년 AI 기반 신성장 동력 확보를 위한 디지털 혁신 가속화</td>
+                        <td class="table-date">2026.01.15</td>
+                    </tr>
+                    <tr>
+                        <td>123</td>
+                        <td><span class="table-category">사업 소식</span></td>
+                        <td class="table-title">SK렌터카, 프리미엄 전기차 구독 서비스 'EV Premium' 론칭</td>
+                        <td class="table-date">2026.01.12</td>
+                    </tr>
+                    <tr>
+                        <td>122</td>
+                        <td><span class="table-category">ESG</span></td>
+                        <td class="table-title">SK Networks, 탄소중립 실현 로드맵 2030 발표</td>
+                        <td class="table-date">2026.01.10</td>
+                    </tr>
+                    <tr>
+                        <td>121</td>
+                        <td><span class="table-category">제휴/협력</span></td>
+                        <td class="table-title">SK Networks-현대차, 미래 모빌리티 생태계 구축 MOU 체결</td>
+                        <td class="table-date">2026.01.08</td>
+                    </tr>
+                    <tr>
+                        <td>120</td>
+                        <td><span class="table-category">수상/인증</span></td>
+                        <td class="table-title">SK Networks, 대한민국 지속가능경영대상 '종합대상' 수상</td>
+                        <td class="table-date">2026.01.05</td>
+                    </tr>
+                    <tr>
+                        <td>119</td>
+                        <td><span class="table-category">기업 소식</span></td>
+                        <td class="table-title">SK Networks, 2025년 4분기 실적 발표 - 매출 18% 성장</td>
+                        <td class="table-date">2026.01.03</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn arrow" disabled aria-label="이전 페이지">
+                    <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                        <path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn arrow" aria-label="다음 페이지">
+                    <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                        <path d="M2 1L7 6L2 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Title Animation
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.tab-btn',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Card Animation on Scroll
+        gsap.fromTo('.list-card',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.15,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.list-grid',
+                    start: 'top 95%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+
+        // Category Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const category = btn.dataset.category;
+                console.log('Selected category:', category);
+                // Filter list based on category
+            });
+        });
+
+        // View Toggle (Grid/List)
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const listGrid = document.getElementById('listGrid');
+        const listTable = document.getElementById('listTable');
+
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const viewType = btn.dataset.view;
+                if (viewType === 'grid') {
+                    listGrid.classList.remove('hidden');
+                    listTable.classList.remove('active');
+                } else {
+                    listGrid.classList.add('hidden');
+                    listTable.classList.add('active');
+                }
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchIcon = document.querySelector('.search-icon');
+
+        searchIcon.addEventListener('click', () => {
+            const query = searchInput.value;
+            if (query) {
+                console.log('Searching for:', query);
+            }
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchIcon.click();
+            }
+        });
+
+        // Pagination
+        const pageBtns = document.querySelectorAll('.page-btn:not(.arrow)');
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pageBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

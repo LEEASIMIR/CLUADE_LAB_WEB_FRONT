@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks DART Electronic Disclosure - Official regulatory filings and announcements.">
+    <title>DART Disclosure - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== SEARCH & FILTER ==================== */
+        .search-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ir-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .filter-select {
+            padding: 14px 20px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 14px;
+            color: var(--primary-dark);
+            background: var(--white);
+            cursor: pointer;
+            min-width: 160px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .filter-select:hover,
+        .filter-select:focus {
+            border-color: var(--ir-primary);
+            outline: none;
+        }
+
+        .search-btn {
+            padding: 14px 32px;
+            background: var(--ir-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .search-btn:hover {
+            background: var(--ir-primary-dark);
+        }
+
+        /* ==================== DISCLOSURE LIST ==================== */
+        .disclosure-list {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .disclosure-header {
+            display: grid;
+            grid-template-columns: 120px 1fr 140px 100px;
+            gap: 16px;
+            padding: 16px 24px;
+            background: var(--ir-primary);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .disclosure-item {
+            display: grid;
+            grid-template-columns: 120px 1fr 140px 100px;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-200);
+            transition: background 0.3s var(--ease-out-quad);
+        }
+
+        .disclosure-item:hover {
+            background: var(--gray-50);
+        }
+
+        .disclosure-date {
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+
+        .disclosure-title {
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .disclosure-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s var(--ease-out-quad);
+        }
+
+        .disclosure-title a:hover {
+            color: var(--ir-primary);
+        }
+
+        .disclosure-category {
+            font-size: 13px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .category-badge.regular {
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--ir-primary);
+        }
+
+        .category-badge.material {
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+        }
+
+        .category-badge.financial {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .disclosure-link a {
+            color: var(--ir-primary);
+            font-weight: 500;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .disclosure-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== PAGINATION ==================== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover {
+            border-color: var(--ir-primary);
+            color: var(--ir-primary);
+        }
+
+        .page-btn.active {
+            background: var(--ir-primary);
+            border-color: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .page-btn.nav {
+            width: auto;
+            padding: 0 16px;
+        }
+
+        /* ==================== INFO BOX ==================== */
+        .info-box {
+            background: rgba(30, 58, 138, 0.05);
+            border: 1px solid rgba(30, 58, 138, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .info-box-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--ir-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .info-box-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .info-box-content p {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .info-box-content a {
+            color: var(--ir-primary);
+            font-weight: 600;
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .disclosure-header,
+            .disclosure-item {
+                grid-template-columns: 100px 1fr 120px;
+            }
+
+            .disclosure-link {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-input-wrap {
+                min-width: 100%;
+            }
+
+            /* 공시 리스트 반응형 - 카드 형태로 변환 */
+            .disclosure-list {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .disclosure-header {
+                display: none;
+            }
+
+            .disclosure-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px 20px;
+            }
+
+            .disclosure-date {
+                font-size: 12px;
+                color: var(--gray-500);
+                order: 1;
+            }
+
+            .disclosure-title {
+                font-size: 15px;
+                order: 2;
+            }
+
+            .disclosure-category {
+                order: 3;
+            }
+
+            .disclosure-link {
+                display: block;
+                order: 4;
+                margin-top: 8px;
+            }
+
+            .disclosure-link a {
+                display: inline-flex;
+                align-items: center;
+                padding: 8px 16px;
+                background: rgba(30, 58, 138, 0.05);
+                border-radius: 6px;
+                font-size: 13px;
+            }
+
+            .info-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../stock.html">IR</a><span>/</span>
+                <span>DART Disclosure</span>
+            </div>
+            <h1 class="page-title">DART Disclosure</h1>
+            <p class="page-subtitle">금융감독원 전자공시시스템(DART) 공시 정보</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="../stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="../financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="../financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="dart.html" class="side-nav-link active">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="../library/annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="../library/presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="../library/sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="../calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="../contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search disclosures...">
+                    </div>
+                    <select class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="regular">Regular Report</option>
+                        <option value="material">Material Disclosure</option>
+                        <option value="financial">Financial Report</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                    <button class="search-btn">Search</button>
+                </div>
+            </section>
+
+            <!-- Disclosure List -->
+            <div class="disclosure-list">
+                <div class="disclosure-header">
+                    <span>Date</span>
+                    <span>Title</span>
+                    <span>Category</span>
+                    <span>DART</span>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.30</div>
+                    <div class="disclosure-title"><a href="#">[Report] Quarterly Business Performance (4Q 2025)</a></div>
+                    <div class="disclosure-category"><span class="category-badge regular">Regular</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.28</div>
+                    <div class="disclosure-title"><a href="#">[Material Fact] Acquisition of Subsidiary Shares</a></div>
+                    <div class="disclosure-category"><span class="category-badge material">Material</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.25</div>
+                    <div class="disclosure-title"><a href="#">[Report] Major Shareholder Equity Change</a></div>
+                    <div class="disclosure-category"><span class="category-badge regular">Regular</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.20</div>
+                    <div class="disclosure-title"><a href="#">[Financial] 2025 3Q Consolidated Financial Statements</a></div>
+                    <div class="disclosure-category"><span class="category-badge financial">Financial</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.15</div>
+                    <div class="disclosure-title"><a href="#">[Material Fact] New Business Investment Decision</a></div>
+                    <div class="disclosure-category"><span class="category-badge material">Material</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.10</div>
+                    <div class="disclosure-title"><a href="#">[Report] Executive Appointment Notice</a></div>
+                    <div class="disclosure-category"><span class="category-badge regular">Regular</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+                <div class="disclosure-item">
+                    <div class="disclosure-date">2026.01.05</div>
+                    <div class="disclosure-title"><a href="#">[Financial] Audit Committee Meeting Results</a></div>
+                    <div class="disclosure-category"><span class="category-badge financial">Financial</span></div>
+                    <div class="disclosure-link"><a href="https://dart.fss.or.kr" target="_blank">View <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn nav"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn nav"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <div class="info-box-icon"><i class="fas fa-info"></i></div>
+                <div class="info-box-content">
+                    <h4>DART (Data Analysis, Retrieval and Transfer System)</h4>
+                    <p>
+                        공시 원문은 금융감독원 전자공시시스템(DART)에서 확인하실 수 있습니다.
+                        <a href="https://dart.fss.or.kr" target="_blank">DART 바로가기 <i class="fas fa-external-link-alt"></i></a>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.search-section', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.disclosure-item', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.05, delay: 0.6, ease: 'power3.out' });
+    </script>
+</body>
+</html>

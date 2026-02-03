@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 기후변화 대응 - TCFD 기반 기후 리스크 관리 체계를 소개합니다.">
+    <title>기후변화 대응 - SK Networks</title>
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+    <style>
+        :root {
+            --esg-green: #34C759;
+            --esg-green-dark: #2AA84A;
+            --esg-green-light: #E8F7EC;
+        }
+
+        body { font-family: 'Pretendard', sans-serif; color: #1A1A1A; }
+
+        .page-hero {
+            margin-top: 80px;
+            height: 400px;
+            background: linear-gradient(135deg, #1A3D2F 0%, #2D5A47 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='80' cy='20' r='40' fill='rgba(52,199,89,0.1)'/%3E%3C/svg%3E") no-repeat center;
+            background-size: cover;
+        }
+        .hero-content { max-width: 1200px; margin: 0 auto; padding: 0 40px; color: #fff; position: relative; z-index: 1; }
+        .hero-breadcrumb { font-size: 14px; opacity: 0.8; margin-bottom: 16px; }
+        .hero-breadcrumb a { color: #fff; text-decoration: none; }
+        .hero-title { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+        .hero-subtitle { font-size: 18px; opacity: 0.9; }
+
+        .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+
+        .side-nav { position: sticky; top: 120px; height: fit-content; }
+        .side-nav-title { font-size: 14px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+        .side-nav-category { font-size: 12px; font-weight: 700; color: var(--esg-green); text-transform: uppercase; letter-spacing: 1.5px; margin: 24px 0 12px; padding-left: 20px; }
+        .side-nav-list { list-style: none; padding: 0; }
+        .side-nav-link {
+            display: block;
+            padding: 12px 20px;
+            color: #1A1A1A;
+            text-decoration: none;
+            font-size: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .side-nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--esg-green);
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+        .side-nav-link:hover::before, .side-nav-link.active::before { height: 24px; }
+        .side-nav-link:hover, .side-nav-link.active { background: var(--esg-green-light); color: var(--esg-green); }
+
+        .main-content h2 { font-size: 32px; font-weight: 700; margin: 48px 0 24px; }
+        .main-content h2:first-child { margin-top: 0; }
+        .main-content p { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 20px; }
+        .main-content ul { margin: 24px 0; padding-left: 24px; }
+        .main-content li { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 12px; }
+        .main-content ul li::marker { color: var(--esg-green); }
+
+        .tcfd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 40px 0; }
+        .tcfd-card {
+            background: var(--esg-green-light);
+            border-radius: 16px;
+            padding: 32px;
+            border-left: 4px solid var(--esg-green);
+            transition: all 0.3s ease;
+        }
+        .tcfd-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(52, 199, 89, 0.15);
+        }
+        .tcfd-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--esg-green-dark); }
+        .tcfd-card p { font-size: 14px; color: #666; margin: 0; line-height: 1.7; }
+
+        .highlight-box {
+            background: var(--esg-green-light);
+            border-left: 4px solid var(--esg-green);
+            padding: 24px 28px;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+        .highlight-box p { margin: 0; color: #1A1A1A; font-weight: 500; }
+
+        .global-footer { background: #1A1A1A; }
+
+        @media (max-width: 1024px) {
+            .content-wrapper { grid-template-columns: 1fr; }
+            .side-nav { display: none; }
+            .tcfd-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="hero-breadcrumb"><a href="../../index.html">Home</a> / <a href="../overview.html">ESG</a> / 환경</div>
+            <h1 class="hero-title">기후변화 대응</h1>
+            <p class="hero-subtitle">TCFD 기반 기후 리스크 관리 체계</p>
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+        <aside class="side-nav">
+            <div class="side-nav-title">지속가능경영</div>
+            <ul class="side-nav-list">
+                <li><a href="../overview.html" class="side-nav-link">ESG 개요</a></li>
+                <li class="side-nav-category">Environment</li>
+                <li><a href="green.html" class="side-nav-link">친환경 경영</a></li>
+                <li><a href="carbon.html" class="side-nav-link">탄소중립</a></li>
+                <li><a href="climate.html" class="side-nav-link active">기후변화 대응</a></li>
+                <li class="side-nav-category">Social</li>
+                <li><a href="../social/safety.html" class="side-nav-link">안전보건</a></li>
+                <li><a href="../social/human-rights.html" class="side-nav-link">인권경영</a></li>
+                <li><a href="../social/csr.html" class="side-nav-link">사회공헌</a></li>
+                <li class="side-nav-category">Governance</li>
+                <li><a href="../governance/board.html" class="side-nav-link">이사회</a></li>
+                <li><a href="../governance/ethics.html" class="side-nav-link">윤리경영</a></li>
+                <li><a href="../governance/compliance.html" class="side-nav-link">컴플라이언스</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>TCFD 기반 기후 리스크 관리</h2>
+            <p>SK Networks는 TCFD(Task Force on Climate-related Financial Disclosures) 권고안에 따라 기후변화 관련 지배구조, 전략, 리스크 관리, 지표 및 목표를 체계적으로 관리하고 공시합니다.</p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>기후변화 대응 원칙</strong><br>
+                    "SK Networks는 기후변화를 핵심 경영 리스크로 인식하고, 선제적 대응을 통해 지속가능한 성장을 추구합니다."
+                </p>
+            </div>
+
+            <div class="tcfd-grid">
+                <div class="tcfd-card">
+                    <h3>지배구조(Governance)</h3>
+                    <p>이사회 내 ESG위원회에서 기후변화 이슈를 정기적으로 검토하고 의사결정에 반영합니다.</p>
+                </div>
+                <div class="tcfd-card">
+                    <h3>전략(Strategy)</h3>
+                    <p>기후변화 시나리오 분석을 통해 사업 전략에 기후 리스크와 기회 요인을 반영합니다.</p>
+                </div>
+                <div class="tcfd-card">
+                    <h3>리스크 관리(Risk Management)</h3>
+                    <p>기후 관련 리스크를 식별, 평가, 관리하는 프로세스를 전사 리스크 관리 체계에 통합합니다.</p>
+                </div>
+                <div class="tcfd-card">
+                    <h3>지표 및 목표(Metrics & Targets)</h3>
+                    <p>온실가스 배출량, 에너지 사용량 등 핵심 지표를 관리하고 감축 목표를 설정합니다.</p>
+                </div>
+            </div>
+
+            <h2>기후 리스크 및 기회</h2>
+            <ul>
+                <li><strong>물리적 리스크:</strong> 기상이변으로 인한 사업장 피해, 공급망 차질</li>
+                <li><strong>전환 리스크:</strong> 탄소세, 배출권 가격 상승, 규제 강화</li>
+                <li><strong>기회:</strong> 친환경 사업 확대, 에너지 효율화를 통한 비용 절감</li>
+            </ul>
+
+            <h2>시나리오 분석</h2>
+            <p>SK Networks는 IEA 시나리오(1.5도, 2도)를 기반으로 기후변화가 사업에 미치는 영향을 분석하고, 전략적 대응 방안을 수립합니다.</p>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+</body>
+</html>

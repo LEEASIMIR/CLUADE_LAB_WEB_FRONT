@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 주가정보 - 실시간 주가 및 주요 지표를 확인하세요.">
+    <title>주가정보 - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== IR COLOR SCHEME ==================== */
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+            --ir-accent: #60A5FA;
+            --ir-positive: #10B981;
+            --ir-negative: #EF4444;
+        }
+
+        /* ==================== PAGE HERO OVERRIDE ==================== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== STOCK INFO SECTION ==================== */
+        .stock-overview {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .stock-price-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .stock-label {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .stock-code {
+            font-size: 13px;
+            color: var(--ir-primary);
+            background: rgba(30, 58, 138, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .stock-current-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .stock-current-price .unit {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        .stock-change {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .stock-change.positive {
+            color: var(--ir-positive);
+        }
+
+        .stock-change.negative {
+            color: var(--ir-negative);
+        }
+
+        .stock-change i {
+            font-size: 14px;
+        }
+
+        .stock-date {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* ==================== METRICS GRID ==================== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .metric-card:hover {
+            border-color: var(--ir-primary);
+            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .metric-value .unit {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        /* ==================== CHART SECTION ==================== */
+        .chart-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 8px;
+            background: var(--gray-100);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .chart-tab {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .chart-tab:hover {
+            color: var(--primary-dark);
+        }
+
+        .chart-tab.active {
+            background: var(--white);
+            color: var(--ir-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-container {
+            height: 400px;
+            background: linear-gradient(180deg, rgba(30, 58, 138, 0.02) 0%, var(--white) 100%);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(30, 58, 138, 0.08);
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-line {
+            fill: none;
+            stroke: var(--ir-primary);
+            stroke-width: 3;
+            filter: drop-shadow(0 2px 4px rgba(30, 58, 138, 0.3));
+        }
+
+        .chart-area {
+            fill: url(#irGradient);
+            opacity: 0.3;
+        }
+
+        .chart-grid {
+            stroke: var(--gray-200);
+            stroke-width: 1;
+        }
+
+        .chart-point {
+            fill: var(--white);
+            stroke: var(--ir-primary);
+            stroke-width: 2;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-point:hover {
+            r: 8;
+            stroke-width: 3;
+        }
+
+        .chart-axis-label {
+            font-size: 12px;
+            fill: var(--gray-500);
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        /* ==================== DATA TABLE ==================== */
+        .table-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .table-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .table-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .data-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .data-table th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .data-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(30, 58, 138, 0.03);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .number {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        .data-table .positive {
+            color: var(--ir-positive);
+        }
+
+        .data-table .negative {
+            color: var(--ir-negative);
+        }
+
+        /* ==================== SIDE NAV OVERRIDE ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .stock-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .chart-tabs {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .stock-current-price {
+                font-size: 36px;
+            }
+
+            .data-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .data-table th,
+            .data-table td {
+                white-space: nowrap;
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="stock.html">IR</a>
+                <span>/</span>
+                <span>Stock Info</span>
+            </div>
+            <h1 class="page-title">Stock Information</h1>
+            <p class="page-subtitle">SK Networks 주가 및 주요 투자 지표를 확인하세요</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="stock.html" class="side-nav-link active">Stock Info</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="financial/highlights.html" class="side-nav-link">Financial Highlights</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="financial/statements.html" class="side-nav-link">Financial Statements</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="disclosure/dart.html" class="side-nav-link">DART Disclosure</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="disclosure/fair.html" class="side-nav-link">Fair Disclosure</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="library/annual.html" class="side-nav-link">Annual Reports</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="library/presentation.html" class="side-nav-link">IR Presentations</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="library/sustainability.html" class="side-nav-link">Sustainability Reports</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="calendar.html" class="side-nav-link">IR Calendar</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="contact.html" class="side-nav-link">IR Contact</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stock Overview -->
+            <section class="stock-overview">
+                <div class="stock-price-card">
+                    <div class="stock-label">SK Networks Co., Ltd.</div>
+                    <div class="stock-code">001740 KRX</div>
+                    <div class="stock-current-price">
+                        4,250 <span class="unit">KRW</span>
+                    </div>
+                    <div class="stock-change positive">
+                        <i class="fas fa-caret-up"></i>
+                        <span>+85 (+2.04%)</span>
+                    </div>
+                    <div class="stock-date">
+                        <i class="far fa-clock"></i> 2026.01.31 15:30 KST
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Market Cap</div>
+                        <div class="metric-value">2.84 <span class="unit">T KRW</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Trading Volume</div>
+                        <div class="metric-value">1,240,000 <span class="unit">shares</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">52 Week High</div>
+                        <div class="metric-value">5,850 <span class="unit">KRW</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">52 Week Low</div>
+                        <div class="metric-value">3,420 <span class="unit">KRW</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">PER</div>
+                        <div class="metric-value">8.72 <span class="unit">x</span></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">PBR</div>
+                        <div class="metric-value">0.51 <span class="unit">x</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="chart-section">
+                <div class="chart-header">
+                    <h2 class="chart-title">Stock Price Chart</h2>
+                    <div class="chart-tabs">
+                        <button class="chart-tab">1M</button>
+                        <button class="chart-tab">3M</button>
+                        <button class="chart-tab active">6M</button>
+                        <button class="chart-tab">1Y</button>
+                        <button class="chart-tab">3Y</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <svg class="chart-svg" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="irGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1E3A8A;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#1E3A8A;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Grid Lines -->
+                        <line x1="100" y1="50" x2="100" y2="350" class="chart-grid"/>
+                        <line x1="100" y1="350" x2="1100" y2="350" class="chart-grid"/>
+                        <line x1="100" y1="50" x2="1100" y2="50" class="chart-grid"/>
+                        <line x1="100" y1="125" x2="1100" y2="125" class="chart-grid"/>
+                        <line x1="100" y1="200" x2="1100" y2="200" class="chart-grid"/>
+                        <line x1="100" y1="275" x2="1100" y2="275" class="chart-grid"/>
+
+                        <!-- Y-axis labels -->
+                        <text x="85" y="55" class="chart-axis-label" text-anchor="end">6,000</text>
+                        <text x="85" y="130" class="chart-axis-label" text-anchor="end">5,500</text>
+                        <text x="85" y="205" class="chart-axis-label" text-anchor="end">5,000</text>
+                        <text x="85" y="280" class="chart-axis-label" text-anchor="end">4,500</text>
+                        <text x="85" y="355" class="chart-axis-label" text-anchor="end">4,000</text>
+
+                        <!-- X-axis labels -->
+                        <text x="100" y="375" class="chart-axis-label" text-anchor="start">2025.08</text>
+                        <text x="350" y="375" class="chart-axis-label" text-anchor="middle">2025.10</text>
+                        <text x="600" y="375" class="chart-axis-label" text-anchor="middle">2025.12</text>
+                        <text x="850" y="375" class="chart-axis-label" text-anchor="middle">2026.01</text>
+                        <text x="1100" y="375" class="chart-axis-label" text-anchor="end">Current</text>
+
+                        <!-- Chart Area -->
+                        <path d="M 100 200 L 200 180 L 300 250 L 400 220 L 500 190 L 600 160 L 700 140 L 800 170 L 900 150 L 1000 130 L 1100 110 L 1100 350 L 100 350 Z" class="chart-area"/>
+
+                        <!-- Chart Line -->
+                        <path d="M 100 200 L 200 180 L 300 250 L 400 220 L 500 190 L 600 160 L 700 140 L 800 170 L 900 150 L 1000 130 L 1100 110" class="chart-line"/>
+
+                        <!-- Data Points -->
+                        <circle cx="100" cy="200" r="5" class="chart-point"/>
+                        <circle cx="200" cy="180" r="5" class="chart-point"/>
+                        <circle cx="300" cy="250" r="5" class="chart-point"/>
+                        <circle cx="400" cy="220" r="5" class="chart-point"/>
+                        <circle cx="500" cy="190" r="5" class="chart-point"/>
+                        <circle cx="600" cy="160" r="5" class="chart-point"/>
+                        <circle cx="700" cy="140" r="5" class="chart-point"/>
+                        <circle cx="800" cy="170" r="5" class="chart-point"/>
+                        <circle cx="900" cy="150" r="5" class="chart-point"/>
+                        <circle cx="1000" cy="130" r="5" class="chart-point"/>
+                        <circle cx="1100" cy="110" r="5" class="chart-point"/>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h2 class="table-title">Recent Trading Data</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Close</th>
+                            <th>Change</th>
+                            <th>Volume</th>
+                            <th>High</th>
+                            <th>Low</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026.01.31</td>
+                            <td class="number">4,250</td>
+                            <td class="number positive">+85 (+2.04%)</td>
+                            <td class="number">1,240,000</td>
+                            <td class="number">4,280</td>
+                            <td class="number">4,150</td>
+                        </tr>
+                        <tr>
+                            <td>2026.01.30</td>
+                            <td class="number">4,165</td>
+                            <td class="number negative">-45 (-1.07%)</td>
+                            <td class="number">980,000</td>
+                            <td class="number">4,220</td>
+                            <td class="number">4,140</td>
+                        </tr>
+                        <tr>
+                            <td>2026.01.29</td>
+                            <td class="number">4,210</td>
+                            <td class="number positive">+30 (+0.72%)</td>
+                            <td class="number">1,120,000</td>
+                            <td class="number">4,250</td>
+                            <td class="number">4,180</td>
+                        </tr>
+                        <tr>
+                            <td>2026.01.28</td>
+                            <td class="number">4,180</td>
+                            <td class="number positive">+55 (+1.33%)</td>
+                            <td class="number">1,350,000</td>
+                            <td class="number">4,200</td>
+                            <td class="number">4,100</td>
+                        </tr>
+                        <tr>
+                            <td>2026.01.27</td>
+                            <td class="number">4,125</td>
+                            <td class="number negative">-20 (-0.48%)</td>
+                            <td class="number">890,000</td>
+                            <td class="number">4,160</td>
+                            <td class="number">4,090</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Hero Animation
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Side nav animation
+        gsap.fromTo('.side-nav',
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.side-nav',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Stock price card
+        gsap.fromTo('.stock-price-card',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 0.5,
+                ease: 'power3.out'
+            }
+        );
+
+        // Metrics grid
+        gsap.fromTo('.metric-card',
+            { opacity: 0, y: 20 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                delay: 0.7,
+                ease: 'power3.out'
+            }
+        );
+
+        // Chart section
+        gsap.fromTo('.chart-section',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.chart-section',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Chart line animation
+        gsap.fromTo('.chart-line',
+            { strokeDasharray: 2000, strokeDashoffset: 2000 },
+            {
+                strokeDashoffset: 0,
+                duration: 2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.chart-container',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Table section
+        gsap.fromTo('.table-section',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.table-section',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Chart tabs interaction
+        document.querySelectorAll('.chart-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

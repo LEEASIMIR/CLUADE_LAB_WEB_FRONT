@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 윤리경영 - 투명하고 공정한 윤리경영 원칙을 소개합니다.">
+    <title>윤리경영 - SK Networks</title>
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        :root {
+            --esg-green: #34C759;
+            --esg-green-dark: #2AA84A;
+            --esg-green-light: #E8F7EC;
+        }
+
+        body { font-family: 'Pretendard', sans-serif; color: #1A1A1A; }
+
+        .page-hero {
+            margin-top: 80px;
+            height: 400px;
+            background: linear-gradient(135deg, #1A3D2F 0%, #2D5A47 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='80' cy='20' r='40' fill='rgba(52,199,89,0.1)'/%3E%3C/svg%3E") no-repeat center;
+            background-size: cover;
+        }
+        .hero-content { max-width: 1200px; margin: 0 auto; padding: 0 40px; color: #fff; position: relative; z-index: 1; }
+        .hero-breadcrumb { font-size: 14px; opacity: 0.8; margin-bottom: 16px; }
+        .hero-breadcrumb a { color: #fff; text-decoration: none; }
+        .hero-title { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+        .hero-subtitle { font-size: 18px; opacity: 0.9; }
+
+        .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+
+        .side-nav { position: sticky; top: 120px; height: fit-content; }
+        .side-nav-title { font-size: 14px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+        .side-nav-category { font-size: 12px; font-weight: 700; color: var(--esg-green); text-transform: uppercase; letter-spacing: 1.5px; margin: 24px 0 12px; padding-left: 20px; }
+        .side-nav-list { list-style: none; padding: 0; }
+        .side-nav-link {
+            display: block;
+            padding: 12px 20px;
+            color: #1A1A1A;
+            text-decoration: none;
+            font-size: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .side-nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--esg-green);
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+        .side-nav-link:hover::before, .side-nav-link.active::before { height: 24px; }
+        .side-nav-link:hover, .side-nav-link.active { background: var(--esg-green-light); color: var(--esg-green); }
+
+        .main-content h2 { font-size: 32px; font-weight: 700; margin: 48px 0 24px; }
+        .main-content h2:first-child { margin-top: 0; }
+        .main-content p { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 20px; }
+        .main-content ul { margin: 24px 0; padding-left: 24px; }
+        .main-content li { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 12px; }
+        .main-content ul li::marker { color: var(--esg-green); }
+
+        .ethics-values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 40px 0; }
+        .ethics-card {
+            background: var(--esg-green-light);
+            border-radius: 16px;
+            padding: 32px;
+            border-left: 4px solid var(--esg-green);
+            transition: all 0.3s ease;
+        }
+        .ethics-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(52, 199, 89, 0.15);
+        }
+        .ethics-card h3 { font-size: 20px; font-weight: 700; color: var(--esg-green-dark); margin-bottom: 12px; }
+        .ethics-card p { margin: 0; font-size: 14px; color: #666; line-height: 1.7; }
+
+        .highlight-box {
+            background: var(--esg-green-light);
+            border-left: 4px solid var(--esg-green);
+            padding: 24px 28px;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+        .highlight-box p { margin: 0; color: #1A1A1A; font-weight: 500; }
+
+        .global-footer { background: #1A1A1A; }
+
+        @media (max-width: 1024px) {
+            .content-wrapper { grid-template-columns: 1fr; }
+            .side-nav { display: none; }
+            .ethics-values { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="hero-breadcrumb"><a href="../../index.html">Home</a> / <a href="../overview.html">ESG</a> / 지배구조</div>
+            <h1 class="hero-title">윤리경영</h1>
+            <p class="hero-subtitle">투명하고 공정한 윤리경영 실천</p>
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+        <aside class="side-nav">
+            <div class="side-nav-title">지속가능경영</div>
+            <ul class="side-nav-list">
+                <li><a href="../overview.html" class="side-nav-link">ESG 개요</a></li>
+                <li class="side-nav-category">Environment</li>
+                <li><a href="../environment/green.html" class="side-nav-link">친환경 경영</a></li>
+                <li><a href="../environment/carbon.html" class="side-nav-link">탄소중립</a></li>
+                <li><a href="../environment/climate.html" class="side-nav-link">기후변화 대응</a></li>
+                <li class="side-nav-category">Social</li>
+                <li><a href="../social/safety.html" class="side-nav-link">안전보건</a></li>
+                <li><a href="../social/human-rights.html" class="side-nav-link">인권경영</a></li>
+                <li><a href="../social/csr.html" class="side-nav-link">사회공헌</a></li>
+                <li class="side-nav-category">Governance</li>
+                <li><a href="board.html" class="side-nav-link">이사회</a></li>
+                <li><a href="ethics.html" class="side-nav-link active">윤리경영</a></li>
+                <li><a href="compliance.html" class="side-nav-link">컴플라이언스</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>윤리경영 원칙</h2>
+            <p>SK Networks는 SKMS(SK Management System)에 기반한 윤리경영을 실천합니다. 투명하고 공정한 경영을 통해 이해관계자와의 신뢰를 구축합니다.</p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>윤리경영 선언</strong><br>
+                    "SK Networks는 정직과 신뢰를 바탕으로 모든 이해관계자와 공정하게 거래하며, 사회적 책임을 다합니다."
+                </p>
+            </div>
+
+            <div class="ethics-values">
+                <div class="ethics-card">
+                    <h3>고객 중심</h3>
+                    <p>고객에게 진정한 가치를 제공하고, 고객의 신뢰에 부응하는 정직한 사업을 영위합니다.</p>
+                </div>
+                <div class="ethics-card">
+                    <h3>공정 경쟁</h3>
+                    <p>협력사, 경쟁사와 공정하게 경쟁하며, 부당한 방법으로 이익을 취하지 않습니다.</p>
+                </div>
+                <div class="ethics-card">
+                    <h3>반부패</h3>
+                    <p>뇌물, 횡령 등 모든 형태의 부패 행위를 금지하고, 투명한 거래를 실천합니다.</p>
+                </div>
+                <div class="ethics-card">
+                    <h3>이해충돌 방지</h3>
+                    <p>개인의 이익과 회사의 이익이 충돌하는 상황을 사전에 예방하고 관리합니다.</p>
+                </div>
+            </div>
+
+            <h2>윤리경영 체계</h2>
+            <ul>
+                <li><strong>윤리규범</strong>: 전 임직원이 준수해야 할 행동 기준 제정 및 시행</li>
+                <li><strong>윤리교육</strong>: 연간 의무 교육을 통한 윤리의식 제고</li>
+                <li><strong>제보 채널</strong>: 익명 제보 시스템 운영으로 비윤리 행위 신고 접수</li>
+                <li><strong>정기 점검</strong>: 윤리경영 이행 현황 점검 및 개선</li>
+            </ul>
+
+            <h2>윤리 제보</h2>
+            <p>SK Networks는 익명 제보 시스템을 운영하여 비윤리적 행위를 신고할 수 있습니다. 신고자 보호를 철저히 하며, 신고 내용은 기밀로 처리됩니다.</p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>윤리경영 신고센터</strong><br>
+                    비윤리 행위를 신고하시면 비밀이 보장되며, 공정하게 처리됩니다.<br>
+                    이메일: ethics@sk.com | 전화: 02-0000-0000
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+</body>
+</html>

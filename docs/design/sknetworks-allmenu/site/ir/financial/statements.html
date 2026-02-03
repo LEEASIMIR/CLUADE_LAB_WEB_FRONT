@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks Financial Statements - Download annual and quarterly financial reports.">
+    <title>Financial Statements - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== FILTER SECTION ==================== */
+        .filter-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 14px;
+            color: var(--primary-dark);
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            min-width: 140px;
+        }
+
+        .filter-select:hover {
+            border-color: var(--ir-primary);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--ir-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        /* ==================== DOWNLOAD GRID ==================== */
+        .download-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .download-card {
+            background: linear-gradient(135deg, var(--white) 0%, rgba(30, 58, 138, 0.01) 100%);
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid rgba(30, 58, 138, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .download-card:hover {
+            border-color: var(--ir-primary-light);
+            box-shadow: 0 12px 32px rgba(30, 58, 138, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .download-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .download-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .download-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .download-card:hover .download-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35);
+        }
+
+        .download-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--ir-primary);
+        }
+
+        .download-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+        }
+
+        .download-card-meta {
+            font-size: 13px;
+            color: var(--gray-500);
+            display: flex;
+            gap: 16px;
+        }
+
+        .download-card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .download-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .download-btn.primary {
+            background: var(--ir-primary);
+            color: var(--white);
+            border: none;
+        }
+
+        .download-btn.primary:hover {
+            background: var(--ir-primary-dark);
+        }
+
+        .download-btn.secondary {
+            background: transparent;
+            color: var(--ir-primary);
+            border: 1px solid var(--ir-primary);
+        }
+
+        .download-btn.secondary:hover {
+            background: rgba(30, 58, 138, 0.05);
+        }
+
+        /* ==================== QUARTERLY SECTION ==================== */
+        .quarterly-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .quarterly-table thead {
+            background: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .quarterly-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .quarterly-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+        }
+
+        .quarterly-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .quarterly-table .period {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .quarterly-table .date {
+            color: var(--gray-500);
+        }
+
+        .quarterly-table .file-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quarterly-table .file-type.pdf {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .quarterly-table .file-type.excel {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .quarterly-table .download-link {
+            color: var(--ir-primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s var(--ease-out-quad);
+        }
+
+        .quarterly-table .download-link:hover {
+            color: var(--ir-primary-dark);
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .download-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: space-between;
+            }
+
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* 테이블 반응형 - 가로 스크롤 지원 */
+            .quarterly-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                font-size: 13px;
+            }
+
+            .quarterly-table thead,
+            .quarterly-table tbody,
+            .quarterly-table tr {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+            }
+
+            .quarterly-table thead {
+                display: table;
+                width: 600px;
+                min-width: 100%;
+            }
+
+            .quarterly-table tbody {
+                display: table;
+                width: 600px;
+                min-width: 100%;
+            }
+
+            .quarterly-table th,
+            .quarterly-table td {
+                white-space: nowrap;
+                padding: 12px 16px;
+            }
+
+            /* 스크롤 힌트 */
+            .table-scroll-hint {
+                display: block;
+                text-align: center;
+                font-size: 12px;
+                color: var(--gray-500);
+                margin-bottom: 12px;
+            }
+
+            .table-scroll-hint i {
+                margin-right: 6px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .table-scroll-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../stock.html">IR</a><span>/</span>
+                <span>Financial Statements</span>
+            </div>
+            <h1 class="page-title">Financial Statements</h1>
+            <p class="page-subtitle">연간 및 분기별 재무제표를 다운로드하실 수 있습니다</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="../stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="statements.html" class="side-nav-link active">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="../disclosure/dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="../disclosure/fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="../library/annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="../library/presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="../library/sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="../calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="../contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-group">
+                    <span class="filter-label">Year</span>
+                    <select class="filter-select">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Report Type</span>
+                    <select class="filter-select">
+                        <option value="all">All</option>
+                        <option value="consolidated">Consolidated</option>
+                        <option value="separate">Separate</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Annual Reports -->
+            <section class="download-section">
+                <div class="section-header">
+                    <h2 class="section-title">Annual Financial Statements</h2>
+                </div>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-card-header">
+                            <div class="download-icon"><i class="fas fa-file-invoice"></i></div>
+                            <span class="download-badge">Consolidated</span>
+                        </div>
+                        <div class="download-card-title">2024 Annual Report (Consolidated)</div>
+                        <div class="download-card-meta">
+                            <span><i class="far fa-calendar"></i> 2025.03.15</span>
+                            <span><i class="far fa-file"></i> 5.2MB</span>
+                        </div>
+                        <div class="download-card-actions">
+                            <a href="#" class="download-btn primary"><i class="fas fa-download"></i> PDF</a>
+                            <a href="#" class="download-btn secondary"><i class="fas fa-table"></i> Excel</a>
+                        </div>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-card-header">
+                            <div class="download-icon"><i class="fas fa-file-invoice"></i></div>
+                            <span class="download-badge">Separate</span>
+                        </div>
+                        <div class="download-card-title">2024 Annual Report (Separate)</div>
+                        <div class="download-card-meta">
+                            <span><i class="far fa-calendar"></i> 2025.03.15</span>
+                            <span><i class="far fa-file"></i> 3.8MB</span>
+                        </div>
+                        <div class="download-card-actions">
+                            <a href="#" class="download-btn primary"><i class="fas fa-download"></i> PDF</a>
+                            <a href="#" class="download-btn secondary"><i class="fas fa-table"></i> Excel</a>
+                        </div>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-card-header">
+                            <div class="download-icon"><i class="fas fa-file-invoice"></i></div>
+                            <span class="download-badge">Audited</span>
+                        </div>
+                        <div class="download-card-title">2024 Audit Report</div>
+                        <div class="download-card-meta">
+                            <span><i class="far fa-calendar"></i> 2025.03.15</span>
+                            <span><i class="far fa-file"></i> 2.1MB</span>
+                        </div>
+                        <div class="download-card-actions">
+                            <a href="#" class="download-btn primary"><i class="fas fa-download"></i> PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quarterly Reports -->
+            <section class="download-section">
+                <div class="section-header">
+                    <h2 class="section-title">Quarterly Financial Statements</h2>
+                </div>
+                <div class="table-scroll-hint"><i class="fas fa-arrows-alt-h"></i> 좌우로 스크롤하여 전체 내용을 확인하세요</div>
+                <div class="table-wrapper" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+                <table class="quarterly-table">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Report Type</th>
+                            <th>Published</th>
+                            <th>Format</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="period">2025 Q3</td>
+                            <td>Consolidated</td>
+                            <td class="date">2025.11.14</td>
+                            <td>
+                                <span class="file-type pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="file-type excel"><i class="fas fa-file-excel"></i> Excel</span>
+                            </td>
+                            <td>
+                                <a href="#" class="download-link"><i class="fas fa-download"></i> Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="period">2025 Q2</td>
+                            <td>Consolidated</td>
+                            <td class="date">2025.08.14</td>
+                            <td>
+                                <span class="file-type pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="file-type excel"><i class="fas fa-file-excel"></i> Excel</span>
+                            </td>
+                            <td>
+                                <a href="#" class="download-link"><i class="fas fa-download"></i> Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="period">2025 Q1</td>
+                            <td>Consolidated</td>
+                            <td class="date">2025.05.15</td>
+                            <td>
+                                <span class="file-type pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="file-type excel"><i class="fas fa-file-excel"></i> Excel</span>
+                            </td>
+                            <td>
+                                <a href="#" class="download-link"><i class="fas fa-download"></i> Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="period">2024 Q4</td>
+                            <td>Consolidated</td>
+                            <td class="date">2025.02.14</td>
+                            <td>
+                                <span class="file-type pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="file-type excel"><i class="fas fa-file-excel"></i> Excel</span>
+                            </td>
+                            <td>
+                                <a href="#" class="download-link"><i class="fas fa-download"></i> Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="period">2024 Q3</td>
+                            <td>Consolidated</td>
+                            <td class="date">2024.11.14</td>
+                            <td>
+                                <span class="file-type pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="file-type excel"><i class="fas fa-file-excel"></i> Excel</span>
+                            </td>
+                            <td>
+                                <a href="#" class="download-link"><i class="fas fa-download"></i> Download</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.filter-section', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.download-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.quarterly-table', { opacity: 0, y: 40 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: '.quarterly-table', start: 'top 80%' }
+        });
+    </script>
+</body>
+</html>

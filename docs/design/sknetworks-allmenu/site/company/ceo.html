@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks CEO 인사말 - 고객과 사회에 새로운 가치를 제공하는 글로벌 기업으로 성장하겠습니다.">
+    <title>CEO인사말 - SK Networks</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== CEO MESSAGE SECTION ==================== */
+        .ceo-intro {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        .ceo-photo-container {
+            position: relative;
+        }
+
+        .ceo-photo {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #2A2A2A 0%, #1A1A1A 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ceo-photo::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .ceo-photo::after {
+            content: 'CEO';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .ceo-name-card {
+            background: var(--white);
+            padding: 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: -40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ceo-position {
+            font-size: 13px;
+            color: var(--sk-red);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .ceo-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .ceo-message-content {
+            padding-top: 20px;
+        }
+
+        .ceo-greeting {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+            letter-spacing: -0.01em;
+        }
+
+        .ceo-greeting .highlight {
+            color: var(--sk-red);
+            display: inline-block;
+            position: relative;
+        }
+
+        .ceo-greeting .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--sk-red);
+            opacity: 0.3;
+        }
+
+        /* ==================== CONTENT SECTION ==================== */
+        .content-section {
+            margin-bottom: 80px;
+        }
+
+        .content-section h1 {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 32px;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .content-section h2 {
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 80px 0 24px;
+            color: var(--primary-dark);
+            letter-spacing: -0.01em;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--sk-red);
+        }
+
+        .content-section h3 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 48px 0 20px;
+            color: var(--primary-dark);
+        }
+
+        .content-section p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+
+        .content-section p.lead {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--primary-dark);
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .content-section p strong {
+            color: var(--sk-red);
+            font-weight: 700;
+        }
+
+        .content-section ul {
+            margin: 32px 0;
+            padding-left: 28px;
+        }
+
+        .content-section li {
+            font-size: 17px;
+            line-height: 2;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .content-section li strong {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .content-section ul li::marker {
+            color: var(--sk-red);
+            font-size: 0.8em;
+        }
+
+        /* Philosophy Cards */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .philosophy-card {
+            background: var(--light-gray);
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .philosophy-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--sk-red);
+        }
+
+        .philosophy-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .philosophy-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        /* Signature */
+        .ceo-signature {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-gray);
+            text-align: right;
+        }
+
+        .signature-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .signature-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .signature-title {
+            font-size: 14px;
+            color: var(--sk-red);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(234, 0, 44, 0.05) 0%, rgba(234, 0, 44, 0.02) 100%);
+            border-left: 5px solid var(--sk-red);
+            padding: 32px 36px;
+            margin: 48px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(234, 0, 44, 0.08);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 18px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .highlight-box strong {
+            color: var(--sk-red);
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        /* ==================== VISION BANNER ==================== */
+        .vision-banner {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2A2A2A 100%);
+            padding: 80px 60px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+            opacity: 0.5;
+        }
+
+        .vision-banner .vision-label {
+            font-size: 13px;
+            color: var(--sk-red);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .vision-banner .vision-text {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.35;
+            margin-bottom: 20px;
+            position: relative;
+            letter-spacing: -0.01em;
+        }
+
+        .vision-banner .vision-subtext {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            font-weight: 500;
+        }
+
+        /* ==================== RELATED CONTENT ==================== */
+        .related-content {
+            background: var(--light-gray);
+            padding: 100px 60px;
+        }
+
+        .related-content .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .related-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .related-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .related-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.4s var(--ease-out-quart);
+        }
+
+        .related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #3A3A3A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .related-card-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .related-card:hover .related-card-image::before {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .related-card-content {
+            padding: 28px;
+        }
+
+        .related-card-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sk-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .related-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .related-card-description {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .ceo-intro {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .ceo-photo-container {
+                max-width: 400px;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .related-content {
+                padding: 80px 40px;
+            }
+
+            .related-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .vision-banner {
+                padding: 60px 40px;
+            }
+
+            .vision-banner .vision-text {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ceo-greeting {
+                font-size: 26px;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section h1 {
+                font-size: 32px;
+            }
+
+            .content-section h2 {
+                font-size: 26px;
+            }
+
+            .related-content {
+                padding: 60px 24px;
+            }
+
+            .related-cards {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .vision-banner {
+                padding: 48px 24px;
+                border-radius: 16px;
+            }
+
+            .vision-banner .vision-text {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .ceo-intro {
+                gap: 24px;
+                margin-bottom: 40px;
+            }
+
+            .ceo-photo {
+                aspect-ratio: 4/5;
+            }
+
+            .ceo-name-card {
+                padding: 16px 20px;
+                margin-top: -30px;
+            }
+
+            .ceo-position {
+                font-size: 12px;
+            }
+
+            .ceo-name {
+                font-size: 22px;
+            }
+
+            .ceo-greeting {
+                font-size: 22px;
+                margin-bottom: 28px;
+            }
+
+            .ceo-message-content {
+                padding-top: 0;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+                margin: 48px 0 20px;
+            }
+
+            .content-section p {
+                font-size: 15px;
+            }
+
+            .content-section p.lead {
+                font-size: 17px;
+            }
+
+            .philosophy-grid {
+                gap: 16px;
+                margin: 28px 0;
+            }
+
+            .philosophy-card {
+                padding: 24px 20px;
+            }
+
+            .philosophy-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 22px;
+            }
+
+            .philosophy-card h4 {
+                font-size: 17px;
+            }
+
+            .philosophy-card p {
+                font-size: 13px;
+            }
+
+            .vision-banner {
+                padding: 36px 20px;
+                margin: 40px 0;
+            }
+
+            .vision-banner .vision-label {
+                font-size: 12px;
+            }
+
+            .vision-banner .vision-text {
+                font-size: 20px;
+            }
+
+            .vision-banner .vision-subtext {
+                font-size: 15px;
+            }
+
+            .highlight-box {
+                padding: 24px 20px;
+            }
+
+            .highlight-box p {
+                font-size: 16px;
+            }
+
+            .ceo-signature {
+                margin-top: 40px;
+                padding-top: 28px;
+            }
+
+            .signature-name {
+                font-size: 20px;
+            }
+
+            .related-content {
+                padding: 48px 16px;
+            }
+
+            .related-title {
+                font-size: 26px;
+                margin-bottom: 32px;
+            }
+
+            .related-card-content {
+                padding: 20px;
+            }
+
+            .related-card-title {
+                font-size: 17px;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="about.html">회사소개</a>
+                <span>/</span>
+                <span>CEO인사말</span>
+            </div>
+            <h1 class="page-title">CEO인사말</h1>
+            <p class="page-subtitle">고객과 사회에 새로운 가치를 제공하는 글로벌 기업</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">회사소개</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="about.html" class="side-nav-link">기업개요</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="ceo.html" class="side-nav-link active">CEO인사말</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="history.html" class="side-nav-link">연혁</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="global.html" class="side-nav-link">글로벌 네트워크</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <article class="content-section">
+                <!-- CEO Introduction -->
+                <div class="ceo-intro">
+                    <div class="ceo-photo-container">
+                        <div class="ceo-photo"></div>
+                        <div class="ceo-name-card">
+                            <div class="ceo-position">CEO & President</div>
+                            <div class="ceo-name">박상규</div>
+                        </div>
+                    </div>
+                    <div class="ceo-message-content">
+                        <h2 class="ceo-greeting">
+                            <span class="highlight">AI Company로의 비전을 현실화</span>하여<br>
+                            이해관계자 모두의 행복에 기여하겠습니다.
+                        </h2>
+                        <p class="lead">
+                            SK Networks는 1953년 창립 이래 70여 년간 대한민국 경제 발전과 함께 성장해 왔습니다.
+                            이제 우리는 AI Company로의 혁신적 전환을 통해 2026년 영업이익 7,000억 원 달성이라는
+                            야심찬 목표를 향해 나아가고 있습니다.
+                        </p>
+                        <p>
+                            AI 기술을 기존 사업에 접목하고 AI 기반 신규 제품과 서비스를 개발하여,
+                            고객과 사회에 진정한 가치를 제공하는 기업으로 거듭나겠습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>Double Bottom Line 경영철학</h2>
+                <p>
+                    SK Networks의 경영철학은 'Double Bottom Line'입니다.
+                    경제적 가치와 사회적 가치를 함께 추구하여 모든 이해관계자의 행복에 기여합니다.
+                </p>
+
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI 혁신</h4>
+                        <p>보유 사업에 AI를 접목하고, AI 기반 신규 제품과 서비스를 개발하여 차별화된 가치를 창출합니다.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>경제적 가치</h4>
+                        <p>2026년 영업이익 7,000억 원 달성을 목표로 주주환원을 강화하고 지속가능한 성장을 추구합니다.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>사회적 가치</h4>
+                        <p>2040 넷제로 달성, ESG 경영, 사회공헌을 통해 사회와 환경에 긍정적 영향을 미칩니다.</p>
+                    </div>
+                </div>
+
+                <h2>AI Company로의 전환 전략</h2>
+                <p class="lead">
+                    SK Networks는 AI 기술을 활용하여 기존 사업의 경쟁력을 강화하고 있습니다.
+                </p>
+                <p>
+                    새로운 AI 기반 사업을 발굴하여 지속가능한 성장을 실현하고 있습니다.
+                </p>
+                <ul>
+                    <li><strong>AI 기술 접목</strong> - SK스피드메이트, 민팃, SK 원트럭 등 보유 사업에 AI 적용</li>
+                    <li><strong>AI 신규 사업</strong> - 나무엑스, 엔티젠을 통한 AI 솔루션 개발 및 제공</li>
+                    <li><strong>글로벌 확장</strong> - 23개국 네트워크를 기반으로 글로벌 AI 플랫폼 구축</li>
+                    <li><strong>AI 인재 확보</strong> - 이노베이션 본부 신설, 글로벌 AI 인재 영입</li>
+                </ul>
+
+                <div class="vision-banner">
+                    <div class="vision-label">Our Vision 2026</div>
+                    <div class="vision-text">AI를 통해 미래의 가치를 만들어 나가는 Global AI Company</div>
+                    <div class="vision-subtext">영업이익 7,000억 원 달성으로 이해관계자 모두의 행복에 기여</div>
+                </div>
+
+                <h2>지속가능경영과 주주가치 제고</h2>
+                <p class="lead">
+                    SK Networks는 ESG 경영을 통해 장기적인 기업 가치를 창출하고 있습니다.
+                </p>
+                <p>
+                    CDP A등급 획득을 통해 환경 경영의 우수성을 인정받았으며,
+                    2040 넷제로 달성을 위한 구체적인 로드맵을 실행하고 있습니다.
+                </p>
+
+                <div class="highlight-box">
+                    <p>
+                        <strong>2040 넷제로 로드맵</strong><br>
+                        2030년 온실가스 25% 감축 → 2040년 탄소중립 달성<br>
+                        재생에너지 전환, 친환경 제품 확대, 순환경제 실현
+                    </p>
+                </div>
+
+                <h2>이해관계자 여러분께</h2>
+                <p>
+                    SK Networks는 주주, 고객, 임직원, 파트너, 지역사회 등 모든 이해관계자의 행복을 추구합니다.
+                    <strong>주주환원 강화</strong>를 통해 투자자 가치를 높이고, <strong>AI 기술 혁신</strong>을 통해 고객에게
+                    차별화된 경험을 제공하며, <strong>ESG 경영</strong>으로 사회와 환경에 기여하겠습니다.
+                </p>
+                <p>
+                    2026년 영업이익 7,000억 원 달성을 통해 경제적 가치를 창출하고,
+                    AI로 사회 문제를 해결하여 사회적 가치를 실현하는 기업으로 성장하겠습니다.
+                </p>
+                <p>
+                    여러분의 변함없는 관심과 성원을 부탁드리며, SK Networks의 AI Company로의 도전에
+                    함께해 주시기 바랍니다. 감사합니다.
+                </p>
+
+                <!-- CEO Signature -->
+                <div class="ceo-signature">
+                    <div class="signature-text">SK Networks 대표이사</div>
+                    <div class="signature-name">박 상 규</div>
+                    <div class="signature-title">CEO & President</div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- Related Content -->
+    <section class="related-content">
+        <div class="container">
+            <h2 class="related-title">관련 콘텐츠</h2>
+            <div class="related-cards">
+                <a href="about.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">Company</div>
+                        <h3 class="related-card-title">기업개요</h3>
+                        <p class="related-card-description">
+                            SK Networks의 비전, 핵심가치, 사업 포트폴리오를 소개합니다.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="history.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">History</div>
+                        <h3 class="related-card-title">연혁</h3>
+                        <p class="related-card-description">
+                            1953년 설립부터 현재까지, 70년 역사의
+                            주요 이정표를 살펴보세요.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="../sustainability/overview.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">ESG</div>
+                        <h3 class="related-card-title">지속가능경영</h3>
+                        <p class="related-card-description">
+                            ESG 경영과 사회적 가치 창출을 위한
+                            SK Networks의 노력을 소개합니다.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Hero Animation
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Side nav animation
+        gsap.fromTo('.side-nav',
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.side-nav',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // CEO Photo animation
+        gsap.fromTo('.ceo-photo-container',
+            { opacity: 0, x: -40 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.ceo-intro',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // CEO Message animation
+        gsap.fromTo('.ceo-message-content',
+            { opacity: 0, x: 40 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.5,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.ceo-intro',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Philosophy cards
+        gsap.fromTo('.philosophy-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.philosophy-grid',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Vision banner
+        gsap.fromTo('.vision-banner',
+            { opacity: 0, scale: 0.95 },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.vision-banner',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Content sections
+        const contentSections = document.querySelectorAll('.content-section h2, .content-section h3, .highlight-box');
+        contentSections.forEach(section => {
+            gsap.fromTo(section,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                }
+            );
+        });
+
+        // CEO Signature
+        gsap.fromTo('.ceo-signature',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.ceo-signature',
+                    start: 'top 90%'
+                }
+            }
+        );
+
+        // Related cards
+        gsap.fromTo('.related-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.related-cards',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+    </script>
+</body>
+</html>

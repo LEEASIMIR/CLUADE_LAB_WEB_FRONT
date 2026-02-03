@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks IR Contact - Get in touch with our investor relations team.">
+    <title>IR Contact - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+            --ir-accent: #60A5FA;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== CONTACT LAYOUT ==================== */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+        }
+
+        /* ==================== CONTACT INFO ==================== */
+        .contact-info-section {
+            margin-bottom: 60px;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .contact-card:hover {
+            border-color: var(--ir-primary);
+            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .contact-card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-light) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .contact-card-content {
+            font-size: 15px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .contact-card-content a {
+            color: var(--ir-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s var(--ease-out-quad);
+        }
+
+        .contact-card-content a:hover {
+            color: var(--ir-primary-dark);
+        }
+
+        /* ==================== CONTACT FORM ==================== */
+        .contact-form-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-label .required {
+            color: var(--sk-red);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 15px;
+            color: var(--primary-dark);
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--ir-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .form-checkbox input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--ir-primary);
+        }
+
+        .form-checkbox label {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        .form-checkbox a {
+            color: var(--ir-primary);
+            text-decoration: underline;
+        }
+
+        /* 폼 검증 에러 스타일 */
+        .form-input.error,
+        .form-select.error,
+        .form-textarea.error {
+            border-color: #DC2626;
+            background: rgba(220, 38, 38, 0.02);
+        }
+
+        .form-input.error:focus,
+        .form-select.error:focus,
+        .form-textarea.error:focus {
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-error-message {
+            display: none;
+            font-size: 12px;
+            color: #DC2626;
+            margin-top: 6px;
+            padding-left: 2px;
+        }
+
+        .form-error-message.show,
+        .form-group.has-error .form-error-message {
+            display: block !important;
+        }
+
+        .form-success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .form-success-message.show {
+            display: block;
+        }
+
+        .form-success-message i {
+            font-size: 32px;
+            color: #059669;
+            margin-bottom: 12px;
+        }
+
+        .form-success-message h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 8px;
+        }
+
+        .form-success-message p {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px 32px;
+            background: var(--ir-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Pretendard', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            margin-top: 24px;
+        }
+
+        .form-submit:hover {
+            background: var(--ir-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.25);
+        }
+
+        /* ==================== IR TEAM INFO ==================== */
+        .ir-team-section {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 32px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .ir-team-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+
+        .ir-team-member {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .ir-team-member:last-child {
+            border-bottom: none;
+        }
+
+        .member-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .member-role {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .member-contact {
+            font-size: 13px;
+            color: var(--ir-primary);
+            margin-top: 4px;
+        }
+
+        .ir-team-note {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(30, 58, 138, 0.05);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .ir-team-note strong {
+            color: var(--primary-dark);
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .ir-team-section {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a><span>/</span>
+                <a href="stock.html">IR</a><span>/</span>
+                <span>IR Contact</span>
+            </div>
+            <h1 class="page-title">IR Contact</h1>
+            <p class="page-subtitle">투자 관련 문의사항을 남겨주세요</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="disclosure/dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="disclosure/fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="library/annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="library/presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="library/sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="contact.html" class="side-nav-link active">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="contact-layout">
+                <div>
+                    <!-- Contact Info Cards -->
+                    <section class="contact-info-section">
+                        <div class="contact-info-grid">
+                            <div class="contact-card">
+                                <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+                                <h3 class="contact-card-title">Email</h3>
+                                <div class="contact-card-content">
+                                    <a href="mailto:ir@sk.com">ir@sk.com</a><br>
+                                    General IR inquiries and<br>investor relations
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+                                <h3 class="contact-card-title">Phone</h3>
+                                <div class="contact-card-content">
+                                    <a href="tel:+82-2-2121-5000">+82-2-2121-5000</a><br>
+                                    Mon - Fri: 09:00 - 18:00 KST<br>
+                                    (Closed on holidays)
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="contact-card-icon"><i class="fas fa-fax"></i></div>
+                                <h3 class="contact-card-title">Fax</h3>
+                                <div class="contact-card-content">
+                                    +82-2-2121-5001<br>
+                                    For document submissions
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <h3 class="contact-card-title">Address</h3>
+                                <div class="contact-card-content">
+                                    SK Networks Tower<br>
+                                    26, Euljiro, Jung-gu<br>
+                                    Seoul 04527, Korea
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Contact Form -->
+                    <section class="contact-form-section">
+                        <h2 class="form-title">Send us a message</h2>
+                        <p class="form-subtitle">Fill out the form below and we'll get back to you within 2 business days.</p>
+
+                        <form id="ir-contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group" id="name-group">
+                                    <label class="form-label" for="contact-name">Name <span class="required">*</span></label>
+                                    <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" required minlength="2">
+                                    <span class="form-error-message">이름을 2자 이상 입력해주세요.</span>
+                                </div>
+                                <div class="form-group" id="company-group">
+                                    <label class="form-label" for="contact-company">Company</label>
+                                    <input type="text" id="contact-company" name="company" class="form-input" placeholder="Your company">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group" id="email-group">
+                                    <label class="form-label" for="contact-email">Email <span class="required">*</span></label>
+                                    <input type="email" id="contact-email" name="email" class="form-input" placeholder="your@email.com" required>
+                                    <span class="form-error-message">올바른 이메일 주소를 입력해주세요.</span>
+                                </div>
+                                <div class="form-group" id="phone-group">
+                                    <label class="form-label" for="contact-phone">Phone</label>
+                                    <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="+82-10-0000-0000" pattern="[\d\-\+\s]+">
+                                    <span class="form-error-message">올바른 전화번호 형식을 입력해주세요.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="inquiry-type-group">
+                                <label class="form-label" for="contact-inquiry-type">Inquiry Type <span class="required">*</span></label>
+                                <select id="contact-inquiry-type" name="inquiry_type" class="form-select" required>
+                                    <option value="">Select inquiry type</option>
+                                    <option value="general">General IR Inquiry</option>
+                                    <option value="financial">Financial Information</option>
+                                    <option value="shareholder">Shareholder Services</option>
+                                    <option value="meeting">Meeting Request</option>
+                                    <option value="media">Media Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <span class="form-error-message">문의 유형을 선택해주세요.</span>
+                            </div>
+
+                            <div class="form-group" id="subject-group">
+                                <label class="form-label" for="contact-subject">Subject <span class="required">*</span></label>
+                                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Inquiry subject" required minlength="5">
+                                <span class="form-error-message">제목을 5자 이상 입력해주세요.</span>
+                            </div>
+
+                            <div class="form-group" id="message-group">
+                                <label class="form-label" for="contact-message">Message <span class="required">*</span></label>
+                                <textarea id="contact-message" name="message" class="form-textarea" placeholder="Please describe your inquiry in detail..." required minlength="20"></textarea>
+                                <span class="form-error-message">메시지를 20자 이상 입력해주세요.</span>
+                            </div>
+
+                            <div class="form-group" id="privacy-group">
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="privacy-agree" name="privacy" required>
+                                    <label for="privacy-agree">
+                                        I agree to the <a href="#">Privacy Policy</a> and consent to the collection and use of my personal information for handling this inquiry.
+                                    </label>
+                                </div>
+                                <span class="form-error-message">개인정보 수집 및 이용에 동의해주세요.</span>
+                            </div>
+
+                            <button type="submit" class="form-submit">
+                                <i class="fas fa-paper-plane"></i> Submit Inquiry
+                            </button>
+
+                            <div class="form-success-message" id="success-message">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>문의가 접수되었습니다</h4>
+                                <p>영업일 기준 2일 이내에 답변 드리겠습니다.</p>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+
+                <!-- IR Team Info -->
+                <div class="ir-team-section">
+                    <h3 class="ir-team-title">IR Team</h3>
+
+                    <div class="ir-team-member">
+                        <div class="member-avatar">KJ</div>
+                        <div class="member-info">
+                            <div class="member-name">Kim Jihyun</div>
+                            <div class="member-role">Head of IR</div>
+                            <div class="member-contact">ir.head@sk.com</div>
+                        </div>
+                    </div>
+
+                    <div class="ir-team-member">
+                        <div class="member-avatar">LM</div>
+                        <div class="member-info">
+                            <div class="member-name">Lee Minsoo</div>
+                            <div class="member-role">Senior IR Manager</div>
+                            <div class="member-contact">ir.senior@sk.com</div>
+                        </div>
+                    </div>
+
+                    <div class="ir-team-member">
+                        <div class="member-avatar">PY</div>
+                        <div class="member-info">
+                            <div class="member-name">Park Yuna</div>
+                            <div class="member-role">IR Associate</div>
+                            <div class="member-contact">ir.associate@sk.com</div>
+                        </div>
+                    </div>
+
+                    <div class="ir-team-note">
+                        <strong>Note:</strong> For analyst meetings and institutional investor requests, please contact our IR team directly via email with your company information and preferred meeting dates.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.contact-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.contact-form-section', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.7, ease: 'power3.out' });
+        gsap.fromTo('.ir-team-section', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.8, delay: 0.9, ease: 'power3.out' });
+
+        // Form validation and submission
+        (function() {
+            const form = document.getElementById('ir-contact-form');
+            const successMessage = document.getElementById('success-message');
+
+            // 이메일 검증 정규식
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            // 전화번호 검증 정규식 (숫자, -, +, 공백만 허용)
+            const phoneRegex = /^[\d\-\+\s]*$/;
+
+            // 개별 필드 검증 함수
+            function validateField(input) {
+                const group = input.closest('.form-group');
+                const errorMsg = group.querySelector('.form-error-message');
+                let isValid = true;
+
+                // required 체크
+                if (input.hasAttribute('required')) {
+                    if (input.type === 'checkbox' && !input.checked) {
+                        isValid = false;
+                    } else if (input.tagName === 'SELECT' && !input.value) {
+                        isValid = false;
+                    } else if (!input.value.trim()) {
+                        isValid = false;
+                    }
+                }
+
+                // 값이 있을 때 추가 검증
+                if (input.value.trim()) {
+                    // 이메일 검증
+                    if (input.type === 'email' && !emailRegex.test(input.value)) {
+                        isValid = false;
+                    }
+                    // 전화번호 검증
+                    if (input.type === 'tel' && input.value && !phoneRegex.test(input.value)) {
+                        isValid = false;
+                    }
+                    // minlength 검증
+                    if (input.hasAttribute('minlength')) {
+                        const minLen = parseInt(input.getAttribute('minlength'));
+                        if (input.value.trim().length < minLen) {
+                            isValid = false;
+                        }
+                    }
+                }
+
+                // 에러 상태 표시
+                if (!isValid) {
+                    input.classList.add('error');
+                    group.classList.add('has-error');
+                    if (errorMsg) errorMsg.classList.add('show');
+                } else {
+                    input.classList.remove('error');
+                    group.classList.remove('has-error');
+                    if (errorMsg) errorMsg.classList.remove('show');
+                }
+
+                return isValid;
+            }
+
+            // 실시간 검증 (blur 이벤트)
+            const inputs = form.querySelectorAll('.form-input, .form-select, .form-textarea, input[type="checkbox"]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                // 입력 시 에러 상태 해제
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateField(this);
+                    }
+                });
+            });
+
+            // 폼 제출
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let isFormValid = true;
+                let firstError = null;
+
+                // 모든 필드 검증
+                inputs.forEach(input => {
+                    const isValid = validateField(input);
+                    if (!isValid && !firstError) {
+                        firstError = input;
+                    }
+                    if (!isValid) {
+                        isFormValid = false;
+                    }
+                });
+
+                // 첫 번째 에러 필드로 스크롤
+                if (firstError) {
+                    firstError.focus();
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                // 폼이 유효하면 성공 메시지 표시
+                if (isFormValid) {
+                    // 폼 숨기기 및 성공 메시지 표시
+                    const formElements = form.querySelectorAll('.form-row, .form-group, .form-submit');
+                    formElements.forEach(el => {
+                        el.style.display = 'none';
+                    });
+                    successMessage.classList.add('show');
+
+                    // 페이지 상단으로 스크롤
+                    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

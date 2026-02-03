@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>친환경 경영 - SK Networks</title>
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; color: #1A1A1A; }
+        .page-hero { margin-top: 80px; height: 400px; background: linear-gradient(135deg, #34C759 0%, #30B350 100%); display: flex; align-items: center; }
+        .hero-content { max-width: 1200px; margin: 0 auto; padding: 0 40px; color: #fff; }
+        .hero-breadcrumb { font-size: 14px; opacity: 0.8; margin-bottom: 16px; }
+        .hero-breadcrumb a { color: #fff; text-decoration: none; }
+        .hero-title { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+        .hero-subtitle { font-size: 18px; opacity: 0.9; }
+        .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+        .side-nav { position: sticky; top: 120px; height: fit-content; }
+        .side-nav-title { font-size: 14px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+        .side-nav-list { list-style: none; padding: 0; }
+        .side-nav-link { display: block; padding: 12px 20px; color: #1A1A1A; text-decoration: none; font-size: 15px; border-radius: 8px; transition: all 0.3s ease; }
+        .side-nav-link:hover, .side-nav-link.active { background: #F5F5F5; color: #34C759; }
+        .main-content h2 { font-size: 32px; font-weight: 700; margin: 48px 0 24px; color: #1A1A1A; }
+        .main-content h2:first-child { margin-top: 0; }
+        .main-content p { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 20px; }
+        .main-content ul { margin: 24px 0; padding-left: 24px; }
+        .main-content li { font-size: 16px; line-height: 1.8; color: #666; margin-bottom: 12px; }
+        .highlight-box { background: #F0FDF4; border-left: 4px solid #34C759; padding: 24px 28px; margin: 32px 0; border-radius: 8px; }
+        .highlight-box p { margin: 0; color: #1A1A1A; font-weight: 500; }
+        .info-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0; }
+        .info-card { background: #F5F5F5; border-radius: 16px; padding: 32px; text-align: center; }
+        .info-card-icon { font-size: 36px; color: #34C759; margin-bottom: 16px; }
+        .info-card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .info-card-desc { font-size: 14px; color: #666; }
+        .global-footer { background: #1A1A1A; }
+        @media (max-width: 1024px) { .content-wrapper { grid-template-columns: 1fr; } .side-nav { display: none; } .info-cards { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="hero-breadcrumb"><a href="../../index.html">Home</a> / <a href="../overview.html">ESG</a> / 환경</div>
+            <h1 class="hero-title">친환경 경영</h1>
+            <p class="hero-subtitle">환경 보전을 위한 SK Networks의 노력</p>
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+        <aside class="side-nav">
+            <div class="side-nav-title">환경</div>
+            <ul class="side-nav-list">
+                <li><a href="green.html" class="side-nav-link active">친환경 경영</a></li>
+                <li><a href="carbon.html" class="side-nav-link">탄소중립</a></li>
+                <li><a href="climate.html" class="side-nav-link">기후변화 대응</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>친환경 경영 비전</h2>
+            <p>SK Networks는 '지속가능한 지구를 위한 책임'이라는 비전 아래, 전 사업 영역에서 친환경 경영을 실천하고 있습니다. 환경 영향을 최소화하고 자원 순환을 촉진하여 미래 세대를 위한 건강한 지구를 만들어갑니다.</p>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-recycle"></i></div>
+                    <div class="info-card-title">자원 순환</div>
+                    <div class="info-card-desc">폐기물 재활용률 95% 달성</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-solar-panel"></i></div>
+                    <div class="info-card-title">재생에너지</div>
+                    <div class="info-card-desc">RE100 2040 달성 목표</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-water"></i></div>
+                    <div class="info-card-title">수자원 관리</div>
+                    <div class="info-card-desc">용수 사용량 30% 절감</div>
+                </div>
+            </div>
+
+            <h2>환경 경영 체계</h2>
+            <p>SK Networks는 ISO 14001 환경경영시스템 인증을 기반으로 체계적인 환경 관리를 수행하고 있습니다.</p>
+            <ul>
+                <li>환경 목표 설정 및 성과 관리</li>
+                <li>환경 리스크 평가 및 예방 활동</li>
+                <li>임직원 환경 교육 프로그램 운영</li>
+                <li>협력사 환경 관리 지원</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>"우리는 사업 활동 전 과정에서 환경 영향을 최소화하고, 지속가능한 미래를 위해 노력합니다."</p>
+            </div>
+
+            <h2>주요 친환경 활동</h2>
+            <p>SK Networks는 다양한 친환경 활동을 통해 환경 보전에 기여하고 있습니다.</p>
+            <ul>
+                <li><strong>민팃 중고폰 재활용:</strong> 연간 100만 대 이상의 중고폰을 수거하여 자원 순환에 기여</li>
+                <li><strong>전기차 전환:</strong> 법인 차량의 전기차 전환으로 탄소 배출 저감</li>
+                <li><strong>사무실 친환경화:</strong> LED 조명 100% 교체, 스마트 에너지 관리 시스템 도입</li>
+                <li><strong>포장재 개선:</strong> 친환경 포장재 사용 확대, 플라스틱 사용량 절감</li>
+            </ul>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+</body>
+</html>

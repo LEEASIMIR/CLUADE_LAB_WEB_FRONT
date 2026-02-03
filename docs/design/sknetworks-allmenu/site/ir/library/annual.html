@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks Annual Reports - Download annual business reports and corporate documents.">
+    <title>Annual Reports - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="../https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== REPORT GRID ==================== */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .report-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            transition: all 0.4s var(--ease-out-quad);
+        }
+
+        .report-card:hover {
+            border-color: var(--ir-primary);
+            box-shadow: 0 16px 40px rgba(30, 58, 138, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .report-cover {
+            height: 280px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-light) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+        }
+
+        .report-year {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-content {
+            padding: 28px;
+        }
+
+        .report-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .report-meta {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .report-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .report-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .report-btn.primary {
+            background: var(--ir-primary);
+            color: var(--white);
+            border: none;
+        }
+
+        .report-btn.primary:hover {
+            background: var(--ir-primary-dark);
+        }
+
+        .report-btn.secondary {
+            background: transparent;
+            color: var(--ir-primary);
+            border: 1px solid var(--ir-primary);
+        }
+
+        .report-btn.secondary:hover {
+            background: rgba(30, 58, 138, 0.05);
+        }
+
+        /* ==================== ARCHIVE SECTION ==================== */
+        .archive-section {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .archive-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+
+        .archive-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .archive-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .archive-item:hover {
+            border-color: var(--ir-primary);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1);
+        }
+
+        .archive-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .archive-info {
+            flex: 1;
+        }
+
+        .archive-year {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .archive-size {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .archive-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .archive-list {
+                grid-template-columns: 1fr;
+            }
+
+            .report-cover {
+                height: 200px;
+            }
+
+            .report-year {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../stock.html">IR</a><span>/</span>
+                <span>Annual Reports</span>
+            </div>
+            <h1 class="page-title">Annual Reports</h1>
+            <p class="page-subtitle">SK Networks 연간 사업보고서를 확인하세요</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="../stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="../financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="../financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="../disclosure/dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="../disclosure/fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="annual.html" class="side-nav-link active">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="../calendar.html" class="side-nav-link">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="../contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Recent Reports -->
+            <div class="report-grid">
+                <div class="report-card">
+                    <div class="report-cover">
+                        <span class="report-year">2025</span>
+                        <span class="report-label">Annual Report</span>
+                    </div>
+                    <div class="report-content">
+                        <h3 class="report-title">2025 Annual Business Report</h3>
+                        <div class="report-meta">
+                            <span><i class="far fa-calendar"></i> 2026.03.15</span>
+                            <span><i class="far fa-file"></i> 12.5 MB</span>
+                        </div>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn primary"><i class="fas fa-download"></i> Download</a>
+                            <a href="#" class="report-btn secondary"><i class="fas fa-eye"></i> Preview</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-cover">
+                        <span class="report-year">2024</span>
+                        <span class="report-label">Annual Report</span>
+                    </div>
+                    <div class="report-content">
+                        <h3 class="report-title">2024 Annual Business Report</h3>
+                        <div class="report-meta">
+                            <span><i class="far fa-calendar"></i> 2025.03.15</span>
+                            <span><i class="far fa-file"></i> 11.8 MB</span>
+                        </div>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn primary"><i class="fas fa-download"></i> Download</a>
+                            <a href="#" class="report-btn secondary"><i class="fas fa-eye"></i> Preview</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-cover">
+                        <span class="report-year">2023</span>
+                        <span class="report-label">Annual Report</span>
+                    </div>
+                    <div class="report-content">
+                        <h3 class="report-title">2023 Annual Business Report</h3>
+                        <div class="report-meta">
+                            <span><i class="far fa-calendar"></i> 2024.03.15</span>
+                            <span><i class="far fa-file"></i> 10.9 MB</span>
+                        </div>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn primary"><i class="fas fa-download"></i> Download</a>
+                            <a href="#" class="report-btn secondary"><i class="fas fa-eye"></i> Preview</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Archive Section -->
+            <section class="archive-section">
+                <h2 class="archive-title">Archive</h2>
+                <div class="archive-list">
+                    <a href="#" class="archive-item">
+                        <div class="archive-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="archive-info">
+                            <div class="archive-year">2022</div>
+                            <div class="archive-size">PDF 9.8 MB</div>
+                        </div>
+                    </a>
+                    <a href="#" class="archive-item">
+                        <div class="archive-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="archive-info">
+                            <div class="archive-year">2021</div>
+                            <div class="archive-size">PDF 9.2 MB</div>
+                        </div>
+                    </a>
+                    <a href="#" class="archive-item">
+                        <div class="archive-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="archive-info">
+                            <div class="archive-year">2020</div>
+                            <div class="archive-size">PDF 8.7 MB</div>
+                        </div>
+                    </a>
+                    <a href="#" class="archive-item">
+                        <div class="archive-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="archive-info">
+                            <div class="archive-year">2019</div>
+                            <div class="archive-size">PDF 8.4 MB</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.report-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.archive-section', { opacity: 0, y: 40 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: '.archive-section', start: 'top 80%' }
+        });
+    </script>
+</body>
+</html>

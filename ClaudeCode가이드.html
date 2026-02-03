@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code 시스템 가이드</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --sidebar-bg: #343a40;
+      --sidebar-dark: #2c3136;
+      --sidebar-text: #c2c7d0;
+      --sidebar-hover: #494e53;
+      --header-bg: #ffffff;
+      --body-bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --primary: #007bff;
+      --success: #28a745;
+      --info: #17a2b8;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --purple: #6f42c1;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --border: #dee2e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--body-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 사이드바 */
+    .sidebar {
+      width: 280px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      padding: 1rem 1.25rem;
+      background: var(--sidebar-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar-brand i {
+      font-size: 1.5rem;
+      color: var(--info);
+    }
+
+    .sidebar-brand span {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .sidebar-menu {
+      padding: 0.5rem 0;
+    }
+
+    .menu-header {
+      padding: 0.75rem 1.25rem 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6c757d;
+      font-weight: 600;
+    }
+
+    .menu-item {
+      display: block;
+      padding: 0.75rem 1.25rem;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+    }
+
+    .menu-item:hover {
+      background: var(--sidebar-hover);
+      color: #fff;
+    }
+
+    .menu-item.active {
+      background: rgba(0,123,255,0.1);
+      border-left-color: var(--primary);
+      color: #fff;
+    }
+
+    .menu-item i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .menu-item .badge {
+      margin-left: auto;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge-info { background: var(--info); color: #fff; }
+    .badge-success { background: var(--success); color: #fff; }
+    .badge-warning { background: var(--warning); color: #000; }
+
+    /* 메인 콘텐츠 */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      min-height: 100vh;
+    }
+
+    /* 헤더 */
+    .header {
+      background: var(--header-bg);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .header-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .header-btn:hover {
+      background: var(--body-bg);
+    }
+
+    /* 콘텐츠 영역 */
+    .content {
+      padding: 1.5rem;
+    }
+
+    /* 카드 */
+    .card {
+      background: var(--card-bg);
+      border-radius: 4px;
+      box-shadow: 0 0 1px rgba(0,0,0,0.125), 0 1px 3px rgba(0,0,0,0.2);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-header h3 i {
+      color: var(--text-muted);
+    }
+
+    .card-tools {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .card-tool {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    .card-tool:hover {
+      color: var(--text-dark);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+    }
+
+    .card.collapsed .card-body {
+      display: none;
+    }
+
+    .card.collapsed .card-tool i.fa-minus::before {
+      content: "\f067";
+    }
+
+    /* 정보 박스 */
+    .info-box {
+      display: flex;
+      align-items: stretch;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 0 1px rgba(0,0,0,0.125), 0 1px 3px rgba(0,0,0,0.2);
+      margin-bottom: 1rem;
+      min-height: 80px;
+    }
+
+    .info-box-icon {
+      width: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .info-box-icon.bg-info { background: var(--info); }
+    .info-box-icon.bg-success { background: var(--success); }
+    .info-box-icon.bg-warning { background: var(--warning); }
+    .info-box-icon.bg-danger { background: var(--danger); }
+    .info-box-icon.bg-primary { background: var(--primary); }
+    .info-box-icon.bg-purple { background: var(--purple); }
+
+    .info-box-content {
+      padding: 0.75rem 1rem;
+      flex: 1;
+    }
+
+    .info-box-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-box-number {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* 그리드 */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -0.5rem;
+    }
+
+    .col-6 {
+      width: 50%;
+      padding: 0.5rem;
+    }
+
+    .col-4 {
+      width: 33.333%;
+      padding: 0.5rem;
+    }
+
+    .col-3 {
+      width: 25%;
+      padding: 0.5rem;
+    }
+
+    /* 테이블 */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .table th {
+      font-weight: 600;
+      background: var(--body-bg);
+      font-size: 0.85rem;
+    }
+
+    .table tr:hover {
+      background: #f8f9fa;
+    }
+
+    /* 설명 콘텐츠 */
+    .concept {
+      margin-bottom: 1.5rem;
+    }
+
+    .concept:last-child {
+      margin-bottom: 0;
+    }
+
+    .concept-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+    }
+
+    .concept-desc {
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    /* 예시 박스 */
+    .example-box {
+      background: #e7f3ff;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9rem;
+    }
+
+    .example-box .label {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 경고 박스 */
+    .alert {
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .alert i {
+      margin-top: 0.15rem;
+    }
+
+    .alert-info {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .alert-warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    /* 파일 경로 */
+    .file-path {
+      display: inline-block;
+      background: var(--sidebar-bg);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      margin: 0.5rem 0;
+    }
+
+    /* 비교 카드 */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin: 1rem 0;
+    }
+
+    .comparison-card {
+      background: var(--body-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .comparison-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .comparison-card .title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .comparison-card .desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .comparison-arrow {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    /* 팀 그리드 */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .team-card {
+      background: var(--body-bg);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .team-card .emoji {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-card .role {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .team-card .name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* 플로우 */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      background: var(--success);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .flow-content {
+      flex: 1;
+      background: #d4edda;
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .flow-arrow {
+      margin-left: 11px;
+      color: var(--success);
+    }
+
+    /* 배지 */
+    .badge-sm {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge-sm.success { background: #d4edda; color: #155724; }
+    .badge-sm.primary { background: #cce5ff; color: #004085; }
+    .badge-sm.purple { background: #e2d9f3; color: #4a2875; }
+
+    /* 모바일 */
+    .sidebar-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .sidebar-toggle {
+        display: block;
+      }
+
+      .col-6, .col-4, .col-3 {
+        width: 100%;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-robot"></i>
+      <span>Claude Code Guide</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <!-- 처음 오셨나요? -->
+      <div class="menu-header">처음 오셨나요?</div>
+      <a class="menu-item active" href="#about" onclick="scrollToSection('about')">
+        <i class="fas fa-robot"></i>
+        <span>이게 뭔가요?</span>
+      </a>
+      <a class="menu-item" href="#quickstart" onclick="scrollToSection('quickstart')">
+        <i class="fas fa-rocket"></i>
+        <span>5분 만에 시작하기</span>
+        <span class="badge badge-success">추천</span>
+      </a>
+      <a class="menu-item" href="#pricing" onclick="scrollToSection('pricing')">
+        <i class="fas fa-credit-card"></i>
+        <span>요금은 얼마인가요?</span>
+      </a>
+
+      <!-- 기본 사용법 -->
+      <div class="menu-header">기본 사용법</div>
+      <a class="menu-item" href="#prompting" onclick="scrollToSection('prompting')">
+        <i class="fas fa-comment-dots"></i>
+        <span>AI에게 명령하는 법</span>
+      </a>
+      <a class="menu-item" href="#warning" onclick="scrollToSection('warning')">
+        <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+        <span>주의할 점</span>
+        <span class="badge" style="background: #dc3545; color: #fff;">필독</span>
+      </a>
+      <a class="menu-item" href="#faq" onclick="scrollToSection('faq')">
+        <i class="fas fa-question-circle"></i>
+        <span>자주 묻는 질문</span>
+      </a>
+
+      <!-- 고급 기능 -->
+      <div class="menu-header">고급 기능 (개발자용)</div>
+      <a class="menu-item" href="#tokens" onclick="scrollToSection('tokens')">
+        <i class="fas fa-coins"></i>
+        <span>토큰과 비용 관리</span>
+      </a>
+      <a class="menu-item" href="#mcp" onclick="scrollToSection('mcp')">
+        <i class="fas fa-plug"></i>
+        <span>외부 도구 연결</span>
+      </a>
+      <a class="menu-item" href="#git" onclick="scrollToSection('git')">
+        <i class="fab fa-git-alt" style="color: #f05032;"></i>
+        <span>Git 버전 관리</span>
+      </a>
+      <a class="menu-item" href="#files" onclick="scrollToSection('files')">
+        <i class="fas fa-cog"></i>
+        <span>설정 파일 수정</span>
+      </a>
+
+      <!-- 이 프로젝트 시스템 -->
+      <div class="menu-header">이 프로젝트 시스템</div>
+      <a class="menu-item" href="#team" onclick="scrollToSection('team')">
+        <i class="fas fa-users"></i>
+        <span>AI 팀 구성</span>
+      </a>
+      <a class="menu-item" href="#skills" onclick="scrollToSection('skills')">
+        <i class="fas fa-magic"></i>
+        <span>빠른 명령어</span>
+      </a>
+      <a class="menu-item" href="#workflow" onclick="scrollToSection('workflow')">
+        <i class="fas fa-project-diagram"></i>
+        <span>작업 흐름</span>
+      </a>
+      <a class="menu-item" href="#docs" onclick="scrollToSection('docs')">
+        <i class="fas fa-folder-open"></i>
+        <span>문서 체계</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+    <!-- 헤더 -->
+    <header class="header">
+      <div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-title">Claude Code 시스템 가이드</div>
+        <div class="header-subtitle">처음 보는 사람도 이해할 수 있는 설명서</div>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" onclick="expandAll()">
+          <i class="fas fa-expand-alt"></i> 모두 펼치기
+        </button>
+        <button class="header-btn" onclick="collapseAll()">
+          <i class="fas fa-compress-alt"></i> 모두 접기
+        </button>
+      </div>
+    </header>
+
+    <!-- 콘텐츠 -->
+    <div class="content">
+
+      <!-- 통계 박스 -->
+      <div class="row">
+        <div class="col-3">
+          <div class="info-box">
+            <div class="info-box-icon bg-info"><i class="fas fa-users"></i></div>
+            <div class="info-box-content">
+              <div class="info-box-text">AI 직원</div>
+              <div class="info-box-number">13명</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="info-box">
+            <div class="info-box-icon bg-success"><i class="fas fa-terminal"></i></div>
+            <div class="info-box-content">
+              <div class="info-box-text">명령어</div>
+              <div class="info-box-number">7개</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="info-box">
+            <div class="info-box-icon bg-warning"><i class="fas fa-file-alt"></i></div>
+            <div class="info-box-content">
+              <div class="info-box-text">규칙 문서</div>
+              <div class="info-box-number">9개</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="info-box">
+            <div class="info-box-icon bg-purple"><i class="fas fa-plug"></i></div>
+            <div class="info-box-content">
+              <div class="info-box-text">플러그인</div>
+              <div class="info-box-number">4개</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션 0: Claude Code 소개 -->
+      <div class="card" id="about">
+        <div class="card-header">
+          <h3><i class="fas fa-robot"></i> Claude Code란?</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-info-circle"></i> 한마디로</div>
+            <p class="concept-desc"><strong>Anthropic</strong>이 만든 AI 코딩 도구입니다. 터미널(검은 화면)에서 AI와 대화하며 코드를 작성하고, 파일을 수정하고, 명령을 실행할 수 있습니다.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-puzzle-piece"></i> 일반 ChatGPT와 뭐가 다른가요?</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>일반 AI 챗봇</th>
+                  <th>Claude Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>파일 접근</td>
+                  <td>❌ 못함</td>
+                  <td>✅ 직접 읽고 수정</td>
+                </tr>
+                <tr>
+                  <td>명령 실행</td>
+                  <td>❌ 못함</td>
+                  <td>✅ npm, git 등 실행</td>
+                </tr>
+                <tr>
+                  <td>프로젝트 이해</td>
+                  <td>❌ 매번 설명 필요</td>
+                  <td>✅ 폴더 구조 자동 파악</td>
+                </tr>
+                <tr>
+                  <td>연속 작업</td>
+                  <td>❌ 복붙 반복</td>
+                  <td>✅ 연속으로 여러 파일 수정</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-laptop-code"></i> 뭘 할 수 있나요?</div>
+            <table class="table">
+              <tbody>
+                <tr>
+                  <td><i class="fas fa-file-code" style="color: var(--primary);"></i></td>
+                  <td><strong>코드 작성</strong></td>
+                  <td>"로그인 페이지 만들어줘" → 자동 생성</td>
+                </tr>
+                <tr>
+                  <td><i class="fas fa-edit" style="color: var(--success);"></i></td>
+                  <td><strong>파일 수정</strong></td>
+                  <td>"이 버그 고쳐줘" → 자동 수정</td>
+                </tr>
+                <tr>
+                  <td><i class="fas fa-terminal" style="color: var(--warning);"></i></td>
+                  <td><strong>명령 실행</strong></td>
+                  <td>"npm install 해줘" → 자동 실행</td>
+                </tr>
+                <tr>
+                  <td><i class="fas fa-search" style="color: var(--info);"></i></td>
+                  <td><strong>코드 분석</strong></td>
+                  <td>"이 코드 설명해줘" → 분석 결과</td>
+                </tr>
+                <tr>
+                  <td><i class="fas fa-globe" style="color: var(--purple);"></i></td>
+                  <td><strong>웹 검색</strong></td>
+                  <td>"최신 React 문법 알려줘" → 검색 후 답변</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-play-circle"></i> 어떻게 시작하나요?</div>
+            <div class="flow">
+              <div class="flow-step">
+                <div class="flow-num">1</div>
+                <div class="flow-content"><strong>Node.js 설치</strong>: <a href="https://nodejs.org" target="_blank" style="color: var(--primary);">nodejs.org</a>에서 LTS 버전 다운로드 및 설치</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">2</div>
+                <div class="flow-content"><strong>Claude Code 설치</strong>: <code>npm install -g @anthropic-ai/claude-code</code></div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">3</div>
+                <div class="flow-content"><strong>실행</strong>: 터미널에서 <code>claude</code> 입력</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">4</div>
+                <div class="flow-content"><strong>대화</strong>: 원하는 것을 자연어로 말하기</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-comments"></i> 대화 예시</div>
+            <div class="example-box">
+              <div class="label">실제 대화</div>
+              <strong style="color: var(--primary);">나:</strong> "사용자 목록을 보여주는 React 컴포넌트 만들어줘"<br><br>
+              <strong style="color: var(--success);">Claude:</strong> UserList.tsx 파일을 생성하겠습니다...<br>
+              (파일 생성, 코드 작성, 완료 보고)<br><br>
+              <strong style="color: var(--primary);">나:</strong> "테스트 코드도 추가해줘"<br><br>
+              <strong style="color: var(--success);">Claude:</strong> UserList.test.tsx 파일을 생성하겠습니다...
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 섹션: 5분 만에 시작하기 -->
+      <div class="card" id="quickstart">
+        <div class="card-header">
+          <h3><i class="fas fa-rocket"></i> 5분 만에 시작하기</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-bullseye"></i> 목표</div>
+            <p class="concept-desc">이 가이드를 따라하면 5분 안에 Claude Code로 첫 번째 작업을 완료할 수 있습니다.</p>
+          </div>
+
+          <h4><i class="fas fa-download"></i> Step 1: 설치하기</h4>
+          <div style="background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem;">
+            <code style="color: #50fa7b;">npm install -g @anthropic-ai/claude-code</code>
+          </div>
+
+          <h4><i class="fas fa-key"></i> Step 2: API 키 설정</h4>
+          <p>Anthropic 계정에서 API 키를 발급받으세요.</p>
+          <ol style="margin: 0.5rem 0 1.5rem; padding-left: 1.5rem;">
+            <li><a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> 접속</li>
+            <li>회원가입 또는 로그인</li>
+            <li>API Keys 메뉴에서 새 키 생성</li>
+            <li>키 복사해두기 (다시 볼 수 없음!)</li>
+          </ol>
+
+          <h4><i class="fas fa-terminal"></i> Step 3: 실행하기</h4>
+          <div style="background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1rem;">
+            <code style="color: #50fa7b;">cd 프로젝트폴더</code><br>
+            <code style="color: #50fa7b;">claude</code>
+          </div>
+          <p style="margin-bottom: 1.5rem;">처음 실행 시 API 키 입력 창이 나옵니다.</p>
+
+          <h4><i class="fas fa-comment"></i> Step 4: 첫 번째 명령</h4>
+          <div class="example-box">
+            <div class="label">이렇게 말해보세요</div>
+            <strong>"이 프로젝트가 뭐하는 건지 설명해줘"</strong><br><br>
+            Claude가 프로젝트 구조를 분석하고 설명해줍니다.
+          </div>
+
+          <h4 style="margin-top: 1.5rem;"><i class="fas fa-lightbulb"></i> 더 해볼 만한 것들</h4>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>해보고 싶은 것</th>
+                <th>이렇게 말하세요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>파일 만들기</td>
+                <td>"Hello World 출력하는 index.html 만들어줘"</td>
+              </tr>
+              <tr>
+                <td>코드 설명</td>
+                <td>"src/main.js 파일 설명해줘"</td>
+              </tr>
+              <tr>
+                <td>버그 수정</td>
+                <td>"이 에러 메시지 해결해줘: [에러 내용]"</td>
+              </tr>
+              <tr>
+                <td>리팩토링</td>
+                <td>"이 함수를 더 읽기 쉽게 바꿔줘"</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-success" style="margin-top: 1rem;">
+            <i class="fas fa-check-circle"></i>
+            <span><strong>축하합니다!</strong> 이제 Claude Code의 기본 사용법을 익혔습니다. 더 자세한 내용은 아래 섹션들을 참고하세요.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 요금제 안내 -->
+      <div class="card" id="pricing">
+        <div class="card-header">
+          <h3><i class="fas fa-credit-card"></i> Claude 요금제 안내</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-layer-group"></i> Claude 요금제 종류</div>
+            <p class="concept-desc">Claude는 용도와 규모에 따라 여러 요금제를 제공합니다.</p>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>요금제</th>
+                <th>가격</th>
+                <th>특징</th>
+                <th>추천 대상</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free</strong></td>
+                <td>무료</td>
+                <td>제한된 메시지 수, 기본 모델</td>
+                <td>가벼운 테스트</td>
+              </tr>
+              <tr>
+                <td><strong>Pro</strong></td>
+                <td>$20/월</td>
+                <td>더 많은 메시지, Claude 3.5 Sonnet, Claude 3 Opus 사용</td>
+                <td>개인 사용자</td>
+              </tr>
+              <tr>
+                <td><strong>Max</strong></td>
+                <td>$100/월 또는 $200/월</td>
+                <td>대용량 사용, 우선 처리, Claude Code 무제한</td>
+                <td>헤비 유저, 개발자</td>
+              </tr>
+              <tr>
+                <td><strong>Team</strong></td>
+                <td>$30/월/인</td>
+                <td>팀 협업 기능, 공유 대화, 관리자 도구</td>
+                <td>소규모 팀</td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise</strong></td>
+                <td>맞춤 견적</td>
+                <td>SSO, 감사 로그, 전용 지원, SLA 보장</td>
+                <td>대기업</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 style="margin-top: 1.5rem;"><i class="fas fa-code"></i> Claude Code (API) 요금</h4>
+          <p>Claude Code는 API 방식으로 사용량만큼 과금됩니다.</p>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>모델</th>
+                <th>입력 (Input)</th>
+                <th>출력 (Output)</th>
+                <th>특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude 3.5 Haiku</strong></td>
+                <td>$0.80 / 1M 토큰</td>
+                <td>$4.00 / 1M 토큰</td>
+                <td>빠르고 저렴, 간단한 작업용</td>
+              </tr>
+              <tr>
+                <td><strong>Claude 3.5 Sonnet</strong></td>
+                <td>$3.00 / 1M 토큰</td>
+                <td>$15.00 / 1M 토큰</td>
+                <td>균형 잡힌 성능, 일반 개발</td>
+              </tr>
+              <tr>
+                <td><strong>Claude 3 Opus</strong></td>
+                <td>$15.00 / 1M 토큰</td>
+                <td>$75.00 / 1M 토큰</td>
+                <td>최고 성능, 복잡한 작업</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Opus 4</strong></td>
+                <td>$15.00 / 1M 토큰</td>
+                <td>$75.00 / 1M 토큰</td>
+                <td>최신 모델, 코딩 특화</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-info" style="margin-top: 1rem;">
+            <i class="fas fa-calculator"></i>
+            <span><strong>예시:</strong> 100만 토큰 = 약 75만 단어 = 소설 3~4권 분량. 일반적인 코딩 세션에서는 수천~수만 토큰을 사용합니다.</span>
+          </div>
+
+          <div class="alert alert-warning" style="margin-top: 1rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span><strong>비용 관리 팁:</strong> 불필요한 컨텍스트를 줄이고, 간단한 작업은 Haiku 모델을 사용하세요. <code>/clear</code> 명령으로 대화 초기화하면 토큰 절약됩니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: AI에게 명령하는 법 -->
+      <div class="card" id="prompting">
+        <div class="card-header">
+          <h3><i class="fas fa-comment-dots"></i> 효과적으로 명령하기</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-cut"></i> 작업을 쪼개서 명령하세요</div>
+            <p class="concept-desc">한 번에 큰 작업을 시키면 결과가 부정확할 수 있습니다. 작은 단위로 나눠서 요청하세요.</p>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width:50%;">❌ 나쁜 예시</th>
+                  <th style="width:50%;">✅ 좋은 예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>"쇼핑몰 전체 만들어줘"</td>
+                  <td>"먼저 상품 목록 페이지 만들어줘"<br>"다음으로 상품 상세 페이지 만들어줘"</td>
+                </tr>
+                <tr>
+                  <td>"로그인 기능 완성해줘"</td>
+                  <td>"1. 로그인 폼 UI 만들어줘"<br>"2. 유효성 검사 추가해줘"<br>"3. API 연동해줘"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-tasks"></i> 할 일 목록(Tasks) 활용하기</div>
+            <p class="concept-desc">복잡한 작업은 먼저 할 일 목록을 만들어달라고 하세요. Claude가 체계적으로 진행합니다.</p>
+            <div class="example-box">
+              <div class="label">프롬프트 예시</div>
+              <strong style="color: var(--primary);">"회원가입 기능을 만들어야 해. 먼저 필요한 작업들을 목록으로 정리해줘"</strong><br><br>
+              <strong style="color: var(--success);">Claude:</strong><br>
+              ☐ 1. 회원가입 폼 UI 구현<br>
+              ☐ 2. 입력값 유효성 검사<br>
+              ☐ 3. 비밀번호 암호화<br>
+              ☐ 4. DB에 사용자 저장 API<br>
+              ☐ 5. 이메일 중복 체크<br>
+              ☐ 6. 가입 완료 페이지<br><br>
+              <strong style="color: var(--primary);">"좋아, 1번부터 시작해줘"</strong>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-lightbulb"></i> 좋은 프롬프트 작성법</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>원칙</th>
+                  <th>예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>구체적으로</strong></td>
+                  <td>❌ "버튼 만들어줘"<br>✅ "파란색 로그인 버튼을 폼 아래에 추가해줘"</td>
+                </tr>
+                <tr>
+                  <td><strong>맥락 제공</strong></td>
+                  <td>❌ "에러 고쳐줘"<br>✅ "로그인 시 '401 에러'가 나는데, 토큰 문제인 것 같아"</td>
+                </tr>
+                <tr>
+                  <td><strong>기대 결과 명시</strong></td>
+                  <td>❌ "성능 개선해줘"<br>✅ "이미지 로딩을 lazy loading으로 바꿔서 초기 로딩 속도를 개선해줘"</td>
+                </tr>
+                <tr>
+                  <td><strong>제약 조건 알려주기</strong></td>
+                  <td>❌ "차트 추가해줘"<br>✅ "Chart.js 라이브러리로 막대 차트 추가해줘. 이미 설치되어 있어"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-magic"></i> 유용한 명령어 패턴</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>상황</th>
+                  <th>명령어 패턴</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>계획 먼저</td>
+                  <td>"~하기 전에 먼저 계획을 세워줘"</td>
+                </tr>
+                <tr>
+                  <td>단계별 진행</td>
+                  <td>"~를 단계별로 나눠서 진행해줘"</td>
+                </tr>
+                <tr>
+                  <td>확인 요청</td>
+                  <td>"진행하기 전에 내가 확인할게"</td>
+                </tr>
+                <tr>
+                  <td>현재 상태 파악</td>
+                  <td>"지금 프로젝트 구조 파악해줘"</td>
+                </tr>
+                <tr>
+                  <td>기존 코드 분석</td>
+                  <td>"이 파일이 어떤 역할인지 설명해줘"</td>
+                </tr>
+                <tr>
+                  <td>문제 해결</td>
+                  <td>"왜 이런 에러가 나는지 분석해줘"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-success">
+            <i class="fas fa-star"></i>
+            <div>
+              <strong>핵심 팁:</strong> 한 번에 완벽한 결과를 기대하지 마세요.<br>
+              대화하듯이 "이거 수정해줘", "여기에 추가해줘"처럼 점진적으로 다듬어 가세요.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 주의사항 -->
+      <div class="card" id="warning" style="border-left: 4px solid var(--danger);">
+        <div class="card-header" style="background: #fff5f5;">
+          <h3 style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> 주의! 잘못 명령하면 생기는 일</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title" style="color: var(--danger);"><i class="fas fa-bomb"></i> Claude Code는 강력한 도구입니다</div>
+            <p class="concept-desc">파일을 직접 수정하고, 삭제하고, 명령을 실행합니다. 모호하거나 부정확한 명령은 <strong>되돌릴 수 없는 피해</strong>를 줄 수 있습니다.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-skull-crossbones"></i> 실제 사고 사례</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width:30%;">잘못된 명령</th>
+                  <th style="width:35%;">발생한 문제</th>
+                  <th style="width:35%;">실제 피해</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>"전부 다 고쳐줘"</td>
+                  <td>멀쩡한 파일까지 수정</td>
+                  <td style="color: var(--danger);"><strong>🔥 작동하던 기능이 망가짐</strong></td>
+                </tr>
+                <tr>
+                  <td>"필요없는 거 삭제해"</td>
+                  <td>중요한 파일을 삭제</td>
+                  <td style="color: var(--danger);"><strong>🔥 복구 불가능한 데이터 손실</strong></td>
+                </tr>
+                <tr>
+                  <td>"알아서 리팩토링해"</td>
+                  <td>프로젝트 구조 전체 변경</td>
+                  <td style="color: var(--danger);"><strong>🔥 다른 팀원 코드와 충돌</strong></td>
+                </tr>
+                <tr>
+                  <td>"그냥 빨리 해줘"</td>
+                  <td>검증 없이 코드 작성</td>
+                  <td style="color: var(--danger);"><strong>🔥 버그 투성이 코드</strong></td>
+                </tr>
+                <tr>
+                  <td>"DB 정리해줘"</td>
+                  <td>운영 데이터 삭제</td>
+                  <td style="color: var(--danger);"><strong>🔥 고객 데이터 유실</strong></td>
+                </tr>
+                <tr>
+                  <td>"git push -f 해줘"</td>
+                  <td>히스토리 강제 덮어쓰기</td>
+                  <td style="color: var(--danger);"><strong>🔥 팀원 작업 내역 삭제</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-life-ring"></i> 안전한 명령 패턴</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>위험한 명령</th>
+                  <th>안전한 대안</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color: var(--danger);">"다 삭제해"</td>
+                  <td style="color: var(--success);">"삭제할 파일 목록 먼저 보여줘"</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--danger);">"알아서 수정해"</td>
+                  <td style="color: var(--success);">"수정 계획 먼저 알려주고, 내가 확인할게"</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--danger);">"전체 리팩토링해"</td>
+                  <td style="color: var(--success);">"이 파일만 리팩토링해줘"</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--danger);">"DB 정리해"</td>
+                  <td style="color: var(--success);">"삭제할 데이터 조건 먼저 보여줘"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top: 2rem;"><i class="fas fa-shield-alt" style="color: var(--success);"></i> 실수 방지 규칙</h4>
+
+          <div class="concept">
+            <div class="concept-title" style="color: var(--primary);"><i class="fas fa-code-branch"></i> 규칙 1: Git을 반드시 사용하세요</div>
+            <p class="concept-desc">Git은 <strong>타임머신</strong>입니다. 문제가 생기면 과거로 돌아갈 수 있습니다.</p>
+            <table class="table">
+              <tbody>
+                <tr>
+                  <td><strong>작업 시작 전</strong></td>
+                  <td><code>git add . && git commit -m "작업 전 백업"</code></td>
+                </tr>
+                <tr>
+                  <td><strong>실수했을 때</strong></td>
+                  <td><code>git checkout .</code> (마지막 커밋으로 복구)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title" style="color: var(--info);"><i class="fas fa-search"></i> 규칙 2: 계획을 먼저 확인하세요</div>
+            <p class="concept-desc">Claude에게 바로 실행시키지 말고, 먼저 뭘 할 건지 물어보세요.</p>
+            <div class="example-box">
+              <div class="label">안전한 대화 패턴</div>
+              <strong style="color: var(--primary);">나:</strong> "로그인 기능 리팩토링하려고 해. 뭘 할 건지 먼저 알려줘"<br>
+              <strong style="color: var(--success);">Claude:</strong> 다음 작업을 진행할 예정입니다: 1. auth.js 파일의 함수 분리...<br>
+              <strong style="color: var(--primary);">나:</strong> "좋아, 1번부터 진행해"
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title" style="color: var(--warning);"><i class="fas fa-hand-paper"></i> 규칙 3: 위험한 작업은 확인 요청</div>
+            <table class="table">
+              <tbody>
+                <tr>
+                  <td><strong>"삭제하기 전에 목록 보여줘"</strong></td>
+                  <td>삭제 대상 미리 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>"수정하기 전에 diff 보여줘"</strong></td>
+                  <td>변경 내용 미리 확인</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>요약:</strong> Git 커밋 → 계획 확인 → 단계별 진행 → 수시로 백업<br>
+              이 습관만 들이면 어떤 실수도 복구할 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 자주 묻는 질문 -->
+      <div class="card" id="faq">
+        <div class="card-header">
+          <h3><i class="fas fa-question-circle"></i> 자주 묻는 질문</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title">Q: Claude Code는 어디서 실행하나요?</div>
+            <p class="concept-desc">터미널(명령 프롬프트)에서 실행합니다. 설치 후 <code>claude</code>라고 입력하면 시작됩니다.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Q: 파일을 수정하면 바로 적용되나요?</div>
+            <p class="concept-desc">네, 대부분 바로 적용됩니다. 단, MCP 서버 설정(.mcp.json)을 바꾸면 Claude Code를 다시 시작해야 합니다.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Q: 실수로 파일을 망가뜨리면?</div>
+            <p class="concept-desc">Git을 사용 중이라면 <code>git checkout [파일명]</code>으로 복구할 수 있습니다. Git이 없다면 백업을 미리 해두세요.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Q: AI가 말을 안 들으면?</div>
+            <p class="concept-desc">CLAUDE.md 파일의 규칙이 우선입니다. 원하는 동작을 CLAUDE.md에 명확히 적어주세요.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Q: 명령어가 안 되면?</div>
+            <p class="concept-desc">파일 이름을 확인하세요. <code>/plan-frontend</code> 명령어는 <code>.claude/commands/plan-frontend.md</code> 파일이 있어야 합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 토큰과 비용 관리 -->
+      <div class="card" id="tokens">
+        <div class="card-header">
+          <h3><i class="fas fa-coins"></i> 토큰과 비용 관리</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-puzzle-piece"></i> 토큰 (Token)이란?</div>
+            <p class="concept-desc">AI가 텍스트를 처리하는 최소 단위입니다. 단어보다 작을 수도, 클 수도 있습니다.</p>
+            <div class="example-box">
+              <div class="label">토큰 예시</div>
+              <code>"Hello, world!"</code> → 4 토큰<br>
+              <code>"안녕하세요"</code> → 3~5 토큰 (한글은 더 많은 토큰 사용)
+            </div>
+          </div>
+
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title"><i class="fas fa-memory"></i> 컨텍스트 = AI의 기억력</div>
+            <p class="concept-desc">AI가 한 번에 "기억"할 수 있는 대화와 정보의 총량입니다. 대화가 길어지면 앞부분을 잊기 시작합니다.</p>
+          </div>
+
+          <h4 style="margin-top: 1.5rem;"><i class="fas fa-lightbulb"></i> 비용 절약 팁</h4>
+          <table class="table">
+            <tbody>
+              <tr>
+                <td><code>/clear</code></td>
+                <td>대화 초기화 - 컨텍스트 완전히 비움</td>
+              </tr>
+              <tr>
+                <td><code>/compact</code></td>
+                <td>대화 요약 - 핵심만 남기고 압축</td>
+              </tr>
+              <tr>
+                <td>필요한 파일만 읽기</td>
+                <td>"전체 폴더 읽어줘" 대신 특정 파일 지정</td>
+              </tr>
+              <tr>
+                <td>간단한 작업은 Haiku</td>
+                <td>모델 변경으로 비용 절감</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 섹션: 외부 도구 연결 -->
+      <div class="card" id="mcp">
+        <div class="card-header">
+          <h3><i class="fas fa-plug"></i> 외부 도구 연결 (MCP)</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-link"></i> MCP = 외부 시스템 연결</div>
+            <p class="concept-desc">AI가 데이터베이스, GitHub, 파일 시스템 등 외부 도구에 직접 접근할 수 있게 해주는 연결 방식입니다.</p>
+          </div>
+
+          <h4><i class="fas fa-database"></i> 현재 설정된 연결</h4>
+          <table class="table">
+            <tbody>
+              <tr>
+                <td><strong>postgresql</strong></td>
+                <td>데이터베이스 접근</td>
+              </tr>
+              <tr>
+                <td><strong>github</strong></td>
+                <td>GitHub API 연동</td>
+              </tr>
+              <tr>
+                <td><strong>filesystem</strong></td>
+                <td>파일 시스템 접근</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-warning" style="margin-top: 1rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span><strong>설정 파일:</strong> <code>.mcp.json</code> - API 키가 포함되어 있으므로 공유하지 마세요!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: Git 버전 관리 -->
+      <div class="card" id="git" style="border-left: 4px solid #f05032;">
+        <div class="card-header" style="background: #fff5f3;">
+          <h3 style="color: #f05032;"><i class="fab fa-git-alt"></i> Git 사용법 (필수 지식)</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-question-circle"></i> Git이 뭔가요?</div>
+            <p class="concept-desc"><strong>파일의 변경 이력을 저장하는 시스템</strong>입니다. 게임의 세이브 포인트처럼, 원하는 시점으로 돌아갈 수 있습니다.</p>
+            <div class="comparison-grid">
+              <div class="comparison-card">
+                <div class="icon">📁</div>
+                <div class="title">Git 없이</div>
+                <div class="desc">파일_최종.js<br>파일_최종_진짜.js<br>파일_최종_final.js</div>
+              </div>
+              <div class="comparison-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="comparison-card">
+                <div class="icon">🎮</div>
+                <div class="title">Git 사용</div>
+                <div class="desc">파일.js 하나로<br>모든 버전 관리<br>언제든 복구 가능</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-download"></i> Git 설치하기</div>
+            <div class="flow">
+              <div class="flow-step">
+                <div class="flow-num">1</div>
+                <div class="flow-content"><a href="https://git-scm.com" target="_blank" style="color: var(--primary);">git-scm.com</a>에서 다운로드</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">2</div>
+                <div class="flow-content">설치 (기본 옵션으로 Next 클릭)</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">3</div>
+                <div class="flow-content">터미널에서 <code>git --version</code>으로 확인</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-play"></i> 처음 시작하기</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>명령어</th>
+                  <th>설명</th>
+                  <th>언제 사용?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>git init</code></td>
+                  <td>이 폴더를 Git으로 관리 시작</td>
+                  <td>새 프로젝트 시작할 때 (1번만)</td>
+                </tr>
+                <tr>
+                  <td><code>git status</code></td>
+                  <td>현재 상태 확인</td>
+                  <td>수시로 (변경된 파일 확인)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-save"></i> 저장하기 (가장 중요!)</div>
+            <p class="concept-desc">Git의 핵심은 <strong>"저장(커밋)"</strong>입니다. 저장해야 나중에 복구할 수 있습니다.</p>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>단계</th>
+                  <th>명령어</th>
+                  <th>설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 선택</strong></td>
+                  <td><code>git add .</code></td>
+                  <td>모든 변경 파일 선택</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><code>git add 파일명</code></td>
+                  <td>특정 파일만 선택</td>
+                </tr>
+                <tr>
+                  <td><strong>2. 저장</strong></td>
+                  <td><code>git commit -m "메시지"</code></td>
+                  <td>선택한 파일 저장 + 설명</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-box">
+              <div class="label">실제 사용 예시</div>
+              <code style="color: #333;">
+                git add .<br>
+                git commit -m "로그인 기능 추가"
+              </code>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title" style="color: var(--danger);"><i class="fas fa-undo"></i> 실수 복구하기 (핵심!)</div>
+            <p class="concept-desc">Claude가 실수했거나 결과가 마음에 안 들면, 이전 상태로 돌아갈 수 있습니다.</p>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>상황</th>
+                  <th>명령어</th>
+                  <th>효과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>아직 커밋 안 한 변경 취소</td>
+                  <td><code>git checkout .</code></td>
+                  <td>모든 파일을 마지막 커밋 상태로</td>
+                </tr>
+                <tr>
+                  <td>특정 파일만 복구</td>
+                  <td><code>git checkout 파일명</code></td>
+                  <td>해당 파일만 복구</td>
+                </tr>
+                <tr>
+                  <td>커밋을 취소 (변경은 유지)</td>
+                  <td><code>git reset --soft HEAD~1</code></td>
+                  <td>마지막 커밋 취소, 파일은 그대로</td>
+                </tr>
+                <tr>
+                  <td>커밋을 완전히 되돌리기</td>
+                  <td><code>git reset --hard HEAD~1</code></td>
+                  <td>마지막 커밋 + 변경 모두 삭제</td>
+                </tr>
+                <tr>
+                  <td>이력 보기</td>
+                  <td><code>git log --oneline</code></td>
+                  <td>지금까지 저장한 목록</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>주의:</strong> <code>git reset --hard</code>는 변경을 완전히 삭제합니다. 신중하게 사용하세요.
+              </div>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-robot"></i> Claude Code와 함께 사용하기</div>
+            <div class="example-box">
+              <div class="label">권장 작업 흐름</div>
+              <strong>1. 작업 전 저장</strong><br>
+              <code style="color: #333;">git add . && git commit -m "작업 전 백업"</code><br><br>
+              <strong>2. Claude에게 작업 요청</strong><br>
+              "로그인 폼에 유효성 검사 추가해줘"<br><br>
+              <strong>3. 결과 확인</strong><br>
+              <code style="color: #333;">git diff</code> (변경 내용 확인)<br><br>
+              <strong>4-A. 마음에 들면 저장</strong><br>
+              <code style="color: #333;">git add . && git commit -m "유효성 검사 추가"</code><br><br>
+              <strong>4-B. 마음에 안 들면 복구</strong><br>
+              <code style="color: #333;">git checkout .</code>
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-list"></i> 자주 쓰는 명령어 요약</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>명령어</th>
+                  <th>한마디</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>git status</code></td>
+                  <td>뭐가 바뀌었지?</td>
+                </tr>
+                <tr>
+                  <td><code>git add .</code></td>
+                  <td>전부 선택!</td>
+                </tr>
+                <tr>
+                  <td><code>git commit -m "설명"</code></td>
+                  <td>저장!</td>
+                </tr>
+                <tr>
+                  <td><code>git diff</code></td>
+                  <td>뭐가 바뀌었는지 자세히</td>
+                </tr>
+                <tr>
+                  <td><code>git log --oneline</code></td>
+                  <td>저장 이력 보기</td>
+                </tr>
+                <tr>
+                  <td><code>git checkout .</code></td>
+                  <td>변경 취소! (복구)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-success">
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+              <strong>이것만 기억하세요:</strong><br>
+              작업 전 <code>git add . && git commit -m "백업"</code><br>
+              실수하면 <code>git checkout .</code><br>
+              이 두 개만 알아도 Claude Code를 안전하게 쓸 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 설정 파일 수정 -->
+      <div class="card" id="files">
+        <div class="card-header">
+          <h3><i class="fas fa-cog"></i> 설정 파일 수정</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>바꾸고 싶은 것</th>
+                <th>파일 위치</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>전체 규칙</td>
+                <td><code>CLAUDE.md</code></td>
+              </tr>
+              <tr>
+                <td>AI 직원 역할</td>
+                <td><code>.claude/agents/[이름].md</code></td>
+              </tr>
+              <tr>
+                <td>명령어 동작</td>
+                <td><code>.claude/commands/[이름].md</code></td>
+              </tr>
+              <tr>
+                <td>외부 도구 연결</td>
+                <td><code>.mcp.json</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-warning" style="margin-top: 1rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>직접 파일을 만들지 말고 <strong>/agents</strong>, <strong>/commands</strong> 명령어를 사용하세요.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: AI 팀 구성 -->
+      <div class="card" id="team">
+        <div class="card-header">
+          <h3><i class="fas fa-users"></i> AI 팀 구성</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-building"></i> 이 시스템은?</div>
+            <p class="concept-desc">기본 Claude Code에 <strong>스킬(명령어)</strong>과 <strong>에이전트(AI 직원)</strong>를 추가해서, 체계적으로 웹사이트/앱을 만드는 프로세스를 자동화했습니다. 마치 <strong>당신이 사장이 되어 AI 직원들에게 일을 시키는</strong> 것과 같습니다.</p>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-user-tie"></i> 에이전트 = AI 직원</div>
+            <p class="concept-desc">각자 전문 분야가 다른 AI입니다. 기획자, 디자이너, 개발자, 테스터 등 13명이 있습니다.</p>
+          </div>
+
+          <!-- 총괄 (오케스트레이터) -->
+          <div class="concept" style="margin-top: 1rem;">
+            <div class="concept-title" style="color: #9c27b0;"><i class="fas fa-sitemap"></i> 총괄 (오케스트레이터)</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #9c27b0;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🏗️</span>
+              <strong style="font-size: 1.1rem;">brand-site-builder</strong>
+              <span style="background: #9c27b0; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">사이트 빌더</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;"><strong>다른 모든 에이전트를 조율</strong>하며 브랜드 사이트를 만듭니다. URL 하나 주면 알아서 분석하고 제작!</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "https://example.com 보고 랜딩페이지 만들어줘"</strong><br>
+              <strong style="color: var(--success);">✓ "이 사이트 참고해서 우리 회사 홈페이지 만들어줘"</strong><br>
+              <span style="color: var(--text-muted);">→ 마케터, 디자이너, 개발자, 카피라이터, QA를 자동 조율합니다</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #9c27b0;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🎯</span>
+              <strong style="font-size: 1.1rem;">brand-website-pm</strong>
+              <span style="background: #9c27b0; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">프로젝트 매니저</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">팀 간 조율, 일정 관리, 우선순위 결정을 합니다. <strong>실행 단계의 프로젝트 관리!</strong></p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "마케팅팀이 랜딩페이지에 새 기능 추가 요청했어. 검토해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "출시까지 2개월인데 기능이 너무 많아. 우선순위 정해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "이번 주 진행 상황 정리해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "코드 리팩토링 해줘" (이건 개발자 일!)</span>
+            </div>
+          </div>
+
+          <div class="alert alert-warning" style="margin-top: 1rem; margin-bottom: 1.5rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+              <strong>⚠️ 무료 사용자 주의</strong><br>
+              오케스트레이터(brand-site-builder)는 여러 AI를 순차 호출해서 <strong>토큰을 많이 씁니다.</strong><br>
+              토큰이 부족하면 작업 중간에 끊기고, 어디까지 했는지 파악이 어려워요.<br>
+              <strong>권장:</strong> 개별 에이전트를 단계별로 사용하세요. (기획 → 디자인 → 개발 → QA)<br>
+              <span style="color: var(--info);">💡 단계별 사용 시 각 에이전트가 문서를 저장하므로, 중간에 끊겨도 이전 작업은 보존됩니다.</span>
+            </div>
+          </div>
+
+          <!-- 기획 팀 -->
+          <div class="concept" style="margin-top: 1rem;">
+            <div class="concept-title" style="color: var(--primary);"><i class="fas fa-clipboard-list"></i> 기획 팀</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid var(--primary);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">📋</span>
+              <strong style="font-size: 1.1rem;">product-planner</strong>
+              <span style="background: var(--primary); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">기획자</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">화면 정의서, 정책, 유효성 검사 규칙을 작성합니다.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "로그인 화면 기획서 작성해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "회원가입 정책 정리해줘 (비밀번호 규칙, 필수 입력 등)"</strong><br>
+              <strong style="color: var(--success);">✓ "에러 메시지 목록 만들어줘"</strong><br>
+              <span style="color: var(--danger);">✗ "로그인 코드 만들어줘" (이건 개발자 일!)</span>
+            </div>
+          </div>
+
+          <!-- 디자인 팀 -->
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title" style="color: #e91e63;"><i class="fas fa-palette"></i> 디자인 팀</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #9c27b0;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">✨</span>
+              <strong style="font-size: 1.1rem;">web-designer</strong>
+              <span style="background: #9c27b0; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">디자이너</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">새로운 웹 디자인을 만듭니다. UI/UX 디자인, 랜딩페이지, 대시보드 등 <strong>비주얼 컨셉과 디자인 명세 작성!</strong></p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "SaaS 랜딩페이지 디자인 만들어줘"</strong><br>
+              <strong style="color: var(--success);">✓ "관리자 대시보드 UI 디자인해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "미니멀하고 현대적인 느낌으로 푸터 디자인해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "이 디자인 분석해줘" (분석은 analyst 일!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #e91e63;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🎨</span>
+              <strong style="font-size: 1.1rem;">web-graphic-design-analyst</strong>
+              <span style="background: #e91e63; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">디자인 분석가</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">웹 디자인을 분석하고 개선점을 제안합니다. <strong>직접 디자인하지 않고 분석만!</strong></p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "이 웹페이지 디자인 분석해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "색상 조합이 적절한지 봐줘"</strong><br>
+              <strong style="color: var(--success);">✓ "시각적 계층 구조 개선할 점 알려줘"</strong><br>
+              <span style="color: var(--danger);">✗ "새 디자인 만들어줘" (생성은 designer 일!)</span>
+            </div>
+          </div>
+
+          <!-- 개발 팀 -->
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title" style="color: var(--success);"><i class="fas fa-code"></i> 개발 팀</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #61dafb;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">💻</span>
+              <strong style="font-size: 1.1rem;">web-frontend-developer</strong>
+              <span style="background: #61dafb; color: #000; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">프론트엔드</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">화면(HTML, CSS, JavaScript)을 만듭니다. 사용자 눈에 보이는 부분 담당.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "로그인 폼 만들어줘"</strong><br>
+              <strong style="color: var(--success);">✓ "이 버튼 가운데 정렬 안 돼. 고쳐줘"</strong><br>
+              <strong style="color: var(--success);">✓ "클릭하면 모달 뜨게 해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "반응형으로 수정해줘 (모바일 대응)"</strong><br>
+              <span style="color: var(--danger);">✗ "DB에 사용자 저장해줘" (이건 백엔드 일!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #68a063;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">⚙️</span>
+              <strong style="font-size: 1.1rem;">backend-developer</strong>
+              <span style="background: #68a063; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">백엔드</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">서버, DB, API를 만듭니다. 눈에 안 보이지만 데이터 처리 담당.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "로그인 API 만들어줘"</strong><br>
+              <strong style="color: var(--success);">✓ "사용자 테이블 스키마 설계해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "JWT 인증 구현해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "비밀번호 암호화 추가해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "버튼 색깔 바꿔줘" (이건 프론트엔드 일!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #2088ff;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🚀</span>
+              <strong style="font-size: 1.1rem;">devops-engineer</strong>
+              <span style="background: #2088ff; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">데브옵스</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">배포, 자동화, 인프라를 담당합니다. 코드를 서버에 올리는 일.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "GitHub Actions로 CI/CD 파이프라인 만들어줘"</strong><br>
+              <strong style="color: var(--success);">✓ "Docker로 컨테이너화 해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "Vercel 배포 설정해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "로그인 기능 만들어줘" (이건 개발자 일!)</span>
+            </div>
+          </div>
+
+          <!-- 품질 & 보안 팀 -->
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title" style="color: var(--warning);"><i class="fas fa-shield-alt"></i> 품질 & 보안 팀</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid var(--warning);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🧪</span>
+              <strong style="font-size: 1.1rem;">qa-tester</strong>
+              <span style="background: var(--warning); color: #000; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">테스터</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">버그를 찾고 테스트합니다. <strong>코드 수정은 안 하고 문제만 찾습니다!</strong></p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "이 웹사이트 브라우저 호환성 테스트해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "모바일에서 제대로 보이는지 확인해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "접근성 기준에 맞는지 점검해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "로그인 기능 테스트 케이스 만들어줘"</strong><br>
+              <span style="color: var(--danger);">✗ "버그 고쳐줘" (찾기만 하고 수정은 개발자가!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid var(--danger);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🔒</span>
+              <strong style="font-size: 1.1rem;">security-reviewer</strong>
+              <span style="background: var(--danger); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">보안 검토자</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">보안 취약점을 찾습니다. <strong>코드 수정은 안 하고 위험만 알려줍니다!</strong></p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "이 인증 코드 보안 검토해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "OWASP Top 10 기준으로 점검해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "SQL 인젝션 취약점 있는지 확인해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "취약점 고쳐줘" (찾기만 하고 수정은 개발자가!)</span>
+            </div>
+          </div>
+
+          <!-- 콘텐츠 & 마케팅 팀 -->
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title" style="color: var(--info);"><i class="fas fa-bullhorn"></i> 콘텐츠 & 마케팅 팀</div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid var(--info);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">✍️</span>
+              <strong style="font-size: 1.1rem;">web-copywriter</strong>
+              <span style="background: var(--info); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">카피라이터</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">웹사이트 문구를 작성합니다. 헤드라인, 버튼 텍스트, 설명글 등.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "랜딩 페이지 헤드라인 써줘"</strong><br>
+              <strong style="color: var(--success);">✓ "구매 버튼에 어떤 문구가 좋을까?"</strong><br>
+              <strong style="color: var(--success);">✓ "이 제품 설명 텍스트 작성해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "버튼 HTML 만들어줘" (이건 개발자 일!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #ff6b6b;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">📊</span>
+              <strong style="font-size: 1.1rem;">brand-marketing-researcher</strong>
+              <span style="background: #ff6b6b; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">마케팅 리서처</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">브랜드와 시장을 분석하고 마케팅 방향을 제안합니다.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "삼성전자 마케팅 분석해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "우리 경쟁사 쿠팡의 마케팅 전략 분석해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "나이키 브랜드로 마케팅 방향 잡고 싶어"</strong><br>
+              <span style="color: var(--danger);">✗ "광고 배너 만들어줘" (이건 디자이너 일!)</span>
+            </div>
+          </div>
+
+          <div class="agent-detail" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #4caf50;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🔍</span>
+              <strong style="font-size: 1.1rem;">seo-specialist</strong>
+              <span style="background: #4caf50; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">SEO 전문가</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.75rem;">검색엔진 최적화를 담당합니다. 구글에서 잘 검색되게 만드는 일.</p>
+            <div class="example-box" style="margin: 0;">
+              <div class="label">이렇게 말하세요</div>
+              <strong style="color: var(--success);">✓ "이 페이지 SEO 최적화 해줘"</strong><br>
+              <strong style="color: var(--success);">✓ "메타 태그 어떻게 작성해야 해?"</strong><br>
+              <strong style="color: var(--success);">✓ "우리 사이트에 맞는 키워드 추천해줘"</strong><br>
+              <span style="color: var(--danger);">✗ "블로그 글 써줘" (이건 카피라이터 일!)</span>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-top: 1rem;">
+            <i class="fas fa-lightbulb"></i>
+            <div>
+              <strong>핵심 규칙:</strong> 각 직원에게 <strong>자기 역할에 맞는 일만</strong> 시키세요!<br>
+              기획자에게 코드 짜라고 하면 못 합니다. 개발자에게 카피 써달라고 하면 안 됩니다.
+            </div>
+          </div>
+
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title"><i class="fas fa-folder"></i> AI 직원 설정 파일은 어디에?</div>
+            <div class="file-path">.claude/agents/[직원이름].md</div>
+            <p class="concept-desc">각 파일에 "이 AI는 무슨 일을 하는지", "어떻게 행동해야 하는지"가 적혀 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 빠른 명령어 -->
+      <div class="card" id="skills">
+        <div class="card-header">
+          <h3><i class="fas fa-magic"></i> 빠른 명령어 (스킬)</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-bolt"></i> 스킬 = 빠른 실행 명령어</div>
+            <p class="concept-desc">자주 쓰는 복잡한 작업을 <code>/명령어</code> 형태로 간단하게 실행할 수 있습니다.</p>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>스킬 명령어</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/product-requirements</code></td>
+                <td>PRD (기획서) 작성</td>
+              </tr>
+              <tr>
+                <td><code>/plan-product</code></td>
+                <td>상세 기획</td>
+              </tr>
+              <tr>
+                <td><code>/plan-design</code></td>
+                <td>디자인 계획</td>
+              </tr>
+              <tr>
+                <td><code>/plan-frontend</code></td>
+                <td>프론트엔드 계획</td>
+              </tr>
+              <tr>
+                <td><code>/plan-backend</code></td>
+                <td>백엔드 계획</td>
+              </tr>
+              <tr>
+                <td><code>/plan-qa</code></td>
+                <td>QA 계획</td>
+              </tr>
+              <tr>
+                <td><code>/playwright-skill</code></td>
+                <td>브라우저 자동화</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-success" style="margin-top: 1rem;">
+            <i class="fas fa-lightbulb"></i>
+            <span><strong>스킬 vs 에이전트:</strong> 스킬은 계획(회의), 에이전트는 실제 작업(실행)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션: 작업 흐름 -->
+      <div class="card" id="workflow">
+        <div class="card-header">
+          <h3><i class="fas fa-project-diagram"></i> 일하는 순서: 처음부터 끝까지</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-stream"></i> 기본 흐름</div>
+            <p class="concept-desc">웹사이트/앱을 만들 때 이 순서로 진행합니다:</p>
+            <div class="flow">
+              <div class="flow-step">
+                <div class="flow-num">1</div>
+                <div class="flow-content"><strong>기획서 작성</strong> - 뭘 만들지 정리</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">2</div>
+                <div class="flow-content"><strong>상세 기획</strong> - 화면별 기능, 정책 정리</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">3</div>
+                <div class="flow-content"><strong>디자인 계획</strong> - 어떻게 생겼는지</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">4</div>
+                <div class="flow-content"><strong>개발</strong> - 실제 코드 작성</div>
+              </div>
+              <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+              <div class="flow-step">
+                <div class="flow-num">5</div>
+                <div class="flow-content"><strong>테스트</strong> - 버그 찾고 수정</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title"><i class="fas fa-ruler"></i> 작업 크기에 따라 다르게</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>크기</th>
+                  <th>예시</th>
+                  <th>필요한 문서</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge-sm success">작음</span></td>
+                  <td>버튼 색 변경, 오타 수정</td>
+                  <td>없음 (바로 작업)</td>
+                </tr>
+                <tr>
+                  <td><span class="badge-sm primary">중간</span></td>
+                  <td>새 페이지 추가</td>
+                  <td>기획서</td>
+                </tr>
+                <tr>
+                  <td><span class="badge-sm purple">큼</span></td>
+                  <td>새 서비스 개발</td>
+                  <td>전체 문서</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title"><i class="fas fa-folder"></i> 규칙 파일은 어디에?</div>
+            <div class="file-path">docs/rules/workflow-rules.md</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션 5: 문서 관리 -->
+      <div class="card" id="docs">
+        <div class="card-header">
+          <h3><i class="fas fa-folder-open"></i> 문서 관리: 서류에 번호 붙이기</h3>
+          <div class="card-tools">
+            <button class="card-tool" onclick="toggleCard(this)"><i class="fas fa-minus"></i></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="concept">
+            <div class="concept-title"><i class="fas fa-tag"></i> 문서 ID = 서류 관리 번호</div>
+            <p class="concept-desc">모든 기획, 화면, 정책, 테스트에 번호를 붙입니다. 나중에 "이게 어디서 나온 거지?" 추적하기 위해서입니다.</p>
+            <div class="example-box">
+              <div class="label">예시</div>
+              SCR-001: 로그인 화면<br>
+              POL-002: 비밀번호는 8자 이상<br>
+              TC-003: 로그인 성공 테스트
+            </div>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>번호 형식</th>
+                <th>의미</th>
+                <th>예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>US-xxx</code></td>
+                <td>사용자 이야기</td>
+                <td>"사용자가 로그인하고 싶다"</td>
+              </tr>
+              <tr>
+                <td><code>FR-xxx</code></td>
+                <td>기능 요구사항</td>
+                <td>"이메일로 로그인 가능"</td>
+              </tr>
+              <tr>
+                <td><code>SCR-xxx</code></td>
+                <td>화면</td>
+                <td>"로그인 화면"</td>
+              </tr>
+              <tr>
+                <td><code>POL-xxx</code></td>
+                <td>정책/규칙</td>
+                <td>"5회 실패시 잠금"</td>
+              </tr>
+              <tr>
+                <td><code>E-xxx</code></td>
+                <td>에러 상황</td>
+                <td>"비밀번호 틀림"</td>
+              </tr>
+              <tr>
+                <td><code>TC-xxx</code></td>
+                <td>테스트 항목</td>
+                <td>"로그인 성공 테스트"</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="concept" style="margin-top: 1.5rem;">
+            <div class="concept-title"><i class="fas fa-folder"></i> 규칙 파일은 어디에?</div>
+            <div class="file-path">docs/rules/document-id-system.md</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function toggleCard(btn) {
+      const card = btn.closest('.card');
+      card.classList.toggle('collapsed');
+    }
+
+    function expandAll() {
+      document.querySelectorAll('.card').forEach(card => {
+        card.classList.remove('collapsed');
+      });
+    }
+
+    function collapseAll() {
+      document.querySelectorAll('.card').forEach(card => {
+        card.classList.add('collapsed');
+      });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // 모바일에서 사이드바 닫기
+        document.getElementById('sidebar').classList.remove('open');
+        // 접힌 카드 펼치기
+        el.classList.remove('collapsed');
+      }
+      // 메뉴 활성화
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.target.closest('.menu-item').classList.add('active');
+    }
+
+    // 스크롤 시 메뉴 활성화
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.card[id]');
+      let current = '';
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 150) {
+          current = section.id;
+        }
+      });
+      if (current) {
+        document.querySelectorAll('.menu-item').forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('href') === '#' + current) {
+            item.classList.add('active');
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 사업영역 - 정보통신, 글로벌, 마케팅, 호텔 & 리조트 등 다양한 사업을 통해 고객에게 새로운 가치를 제공합니다.">
+    <title>사업영역 - SK Networks</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        body {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* Header - Dark Theme */
+        .global-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .global-header.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .logo {
+            color: var(--white);
+        }
+
+        .nav-link {
+            color: var(--white);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--sk-red);
+        }
+
+        .allmenu-trigger {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .allmenu-trigger:hover {
+            border-color: var(--white);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            z-index: 0;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(234, 0, 44, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(234, 0, 44, 0.08) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 40px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--sk-red);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-description {
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 400;
+            color: var(--gray-400);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 48px;
+            background-color: var(--sk-red);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s var(--ease-out-quad);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-cta:hover {
+            background-color: var(--sk-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(234, 0, 44, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            display: block;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--sk-red), transparent);
+            margin: 0 auto 12px;
+            animation: scroll-down 2s infinite;
+        }
+
+        @keyframes scroll-down {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(10px); }
+        }
+
+        /* ==================== SECTION BASE ==================== */
+        .section {
+            padding: 160px 80px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--gray-400);
+            margin-bottom: 80px;
+            max-width: 600px;
+        }
+
+        /* ==================== SERVICES SECTION ==================== */
+        .services {
+            background-color: #0A0A0A;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--primary-dark);
+            border-radius: 16px;
+            padding: 60px 40px;
+            transition: all 0.4s var(--ease-out-quart);
+            cursor: pointer;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--sk-red);
+            box-shadow: 0 20px 60px rgba(234, 0, 44, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--sk-red), var(--sk-red-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            font-size: 36px;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray-400);
+        }
+
+        .service-external {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--sk-red);
+        }
+
+        /* ==================== SUBSIDIARIES SECTION ==================== */
+        .subsidiaries {
+            background-color: var(--primary-dark);
+        }
+
+        .subsidiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .subsidiary-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .subsidiary-card:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+            border-color: var(--sk-red);
+            transform: translateY(-4px);
+        }
+
+        .subsidiary-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--sk-red);
+        }
+
+        .subsidiary-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subsidiary-desc {
+            font-size: 14px;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta {
+            background: linear-gradient(135deg, var(--sk-red) 0%, var(--sk-red-dark) 100%);
+            text-align: center;
+            padding: 120px 80px;
+        }
+
+        .cta h2 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 48px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background-color: var(--white);
+            color: var(--sk-red);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* ==================== FOOTER OVERRIDE ==================== */
+        .global-footer {
+            background-color: #0A0A0A;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .section {
+                padding: 100px 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 24px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                padding: 80px 24px;
+            }
+
+            .cta h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .section {
+                padding: 60px 16px;
+            }
+
+            .hero-content {
+                padding: 0 16px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-cta {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .section-subtitle {
+                font-size: 16px;
+                margin-bottom: 48px;
+            }
+
+            .services-grid {
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 40px 24px;
+            }
+
+            .service-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 28px;
+                margin-bottom: 24px;
+            }
+
+            .service-card h3 {
+                font-size: 22px;
+            }
+
+            .service-card p {
+                font-size: 14px;
+            }
+
+            .subsidiaries-grid {
+                gap: 16px;
+            }
+
+            .subsidiary-card {
+                padding: 28px 20px;
+            }
+
+            .subsidiary-logo {
+                font-size: 20px;
+            }
+
+            .subsidiary-name {
+                font-size: 16px;
+            }
+
+            .subsidiary-desc {
+                font-size: 13px;
+            }
+
+            .cta {
+                padding: 60px 16px;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+
+            .cta p {
+                font-size: 16px;
+                margin-bottom: 32px;
+            }
+
+            .cta-button {
+                padding: 16px 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder" data-dark="true"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Our Business</div>
+            <h1 class="hero-title">사업영역</h1>
+            <p class="hero-description">
+                SK Networks는 정보통신, 글로벌 무역, 마케팅, 호텔 & 리조트 등<br>
+                다양한 사업 포트폴리오를 통해 고객의 일상에 새로운 가치를 제공합니다
+            </p>
+            <a href="#services" class="hero-cta">자세히 알아보기</a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="section-title">핵심 사업</div>
+        <p class="section-subtitle">차별화된 기술력과 전문성으로 고객의 성공을 지원합니다</p>
+
+        <div class="services-grid">
+            <a href="ict.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3>정보통신 사업</h3>
+                <p>5G, AI, IoT, 클라우드 등 최첨단 기술을 기반으로 기업과 개인의 디지털 전환을 지원합니다</p>
+            </a>
+
+            <a href="global.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3>글로벌 사업</h3>
+                <p>전 세계 50개국 이상과 거래하며 철강, 화학, 에너지 등 원자재 무역을 선도합니다</p>
+            </a>
+
+            <a href="speedmate.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>SK스피드메이트</h3>
+                <p>국내 최대 자동차 A/S 네트워크로 차량 관리 토탈 솔루션을 제공합니다</p>
+            </a>
+
+            <a href="mintit.html" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>민팃</h3>
+                <p>중고폰 유통 플랫폼으로 순환경제 실현과 친환경 가치 창출에 기여합니다</p>
+            </a>
+
+            <a href="https://www.walkerhill.com" target="_blank" rel="noopener" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <h3>워커힐</h3>
+                <p>서울의 대표 특급 호텔로서 최상의 휴식과 문화 경험을 제공합니다</p>
+                <span class="service-external">
+                    워커힐 바로가기 <i class="fas fa-external-link-alt"></i>
+                </span>
+            </a>
+
+            <a href="https://www.skmagic.com" target="_blank" rel="noopener" class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-blender"></i>
+                </div>
+                <h3>SK매직</h3>
+                <p>정수기, 공기청정기 등 프리미엄 가전으로 건강한 라이프스타일을 선도합니다</p>
+                <span class="service-external">
+                    SK매직 바로가기 <i class="fas fa-external-link-alt"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Subsidiaries Section -->
+    <section class="section subsidiaries">
+        <div class="section-title">계열사</div>
+        <p class="section-subtitle">SK Networks 패밀리 기업을 소개합니다</p>
+
+        <div class="subsidiaries-grid">
+            <a href="https://www.skrentacar.com" target="_blank" rel="noopener" class="subsidiary-card">
+                <div class="subsidiary-logo">SK렌터카</div>
+                <div class="subsidiary-name">국내 1위 렌터카 서비스</div>
+                <p class="subsidiary-desc">다양한 차종과 유연한 계약 조건으로 기업 및 개인 고객에게 최적의 모빌리티 솔루션을 제공합니다.</p>
+            </a>
+
+            <a href="mintit.html" class="subsidiary-card">
+                <div class="subsidiary-logo">민팃</div>
+                <div class="subsidiary-name">중고폰 순환경제 플랫폼</div>
+                <p class="subsidiary-desc">AI 기반 자동 시세 산정으로 투명하고 편리한 중고폰 거래를 지원합니다.</p>
+            </a>
+
+            <a href="namux.html" class="subsidiary-card">
+                <div class="subsidiary-logo">나무엑스</div>
+                <div class="subsidiary-name">디지털 트레이딩 플랫폼</div>
+                <p class="subsidiary-desc">원자재 거래의 디지털 전환을 선도하는 혁신 플랫폼입니다.</p>
+            </a>
+
+            <a href="ntgen.html" class="subsidiary-card">
+                <div class="subsidiary-logo">엔티젠</div>
+                <div class="subsidiary-name">차세대 통신 솔루션</div>
+                <p class="subsidiary-desc">5G/6G 네트워크 인프라 구축 및 운영 전문 기업입니다.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>함께 성장하세요</h2>
+        <p>SK Networks와 함께 새로운 비즈니스 기회를 만들어보세요</p>
+        <a href="../contact/index.html" class="cta-button">문의하기</a>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animations
+        window.addEventListener('load', () => {
+            const heroTimeline = gsap.timeline({ delay: 0.3 });
+            heroTimeline
+                .to('.hero-subtitle', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                })
+                .to('.hero-title', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.hero-description', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.hero-cta', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.scroll-indicator', {
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4');
+        });
+
+        // Section Titles
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.fromTo(title,
+                { opacity: 0, y: 40 },
+                {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                }
+            );
+        });
+
+        // Service Cards
+        gsap.fromTo('.service-card',
+            { y: 60, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.services-grid',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.15,
+                duration: 0.8,
+                ease: 'power3.out'
+            }
+        );
+
+        // Subsidiary Cards
+        gsap.fromTo('.subsidiary-card',
+            { y: 40, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.subsidiaries-grid',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.1,
+                duration: 0.6,
+                ease: 'power3.out'
+            }
+        );
+
+        // CTA Section
+        gsap.fromTo('.cta h2, .cta p, .cta-button',
+            { y: 40, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.cta',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.2,
+                duration: 0.8,
+                ease: 'power3.out'
+            }
+        );
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

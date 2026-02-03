@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks IR Calendar - Investor relations events, earnings releases, and key dates.">
+    <title>IR Calendar - SK Networks IR</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        :root {
+            --ir-primary: #1E3A8A;
+            --ir-primary-light: #3B82F6;
+            --ir-primary-dark: #1E40AF;
+            --ir-accent: #60A5FA;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--ir-primary) 0%, var(--ir-primary-dark) 100%);
+        }
+
+        /* ==================== CALENDAR HEADER ==================== */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .calendar-nav-btn {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--gray-300);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--gray-600);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav-btn:hover {
+            border-color: var(--ir-primary);
+            color: var(--ir-primary);
+        }
+
+        .calendar-month {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .calendar-view-toggle {
+            display: flex;
+            gap: 8px;
+            background: var(--gray-100);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .view-btn.active {
+            background: var(--white);
+            color: var(--ir-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ==================== CALENDAR GRID ==================== */
+        .calendar-grid {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 60px;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: var(--ir-primary);
+        }
+
+        .weekday {
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day {
+            min-height: 120px;
+            padding: 12px;
+            border-right: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            transition: background 0.3s var(--ease-out-quad);
+        }
+
+        .calendar-day:nth-child(7n) {
+            border-right: none;
+        }
+
+        .calendar-day:hover {
+            background: var(--gray-50);
+        }
+
+        .calendar-day.other-month {
+            background: var(--gray-50);
+        }
+
+        .calendar-day.other-month .day-number {
+            color: var(--gray-400);
+        }
+
+        .calendar-day.today {
+            background: rgba(30, 58, 138, 0.05);
+        }
+
+        .calendar-day.today .day-number {
+            background: var(--ir-primary);
+            color: var(--white);
+        }
+
+        .day-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .day-events {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .day-event {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .day-event:hover {
+            transform: scale(1.02);
+        }
+
+        .day-event.earnings {
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--ir-primary);
+        }
+
+        .day-event.conference {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .day-event.agm {
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+        }
+
+        .day-event.dividend {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7C3AED;
+        }
+
+        /* ==================== EVENT LIST ==================== */
+        .events-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-200);
+        }
+
+        .events-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 32px;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .event-item {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .event-item:hover {
+            background: rgba(30, 58, 138, 0.05);
+            transform: translateX(8px);
+        }
+
+        .event-date-box {
+            width: 80px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .event-month {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ir-primary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .event-day {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .event-year {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        .event-content {
+            flex: 1;
+        }
+
+        .event-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .event-type.earnings {
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--ir-primary);
+        }
+
+        .event-type.conference {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .event-type.agm {
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+        }
+
+        .event-type.dividend {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7C3AED;
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .event-description {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .event-time {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ==================== SIDE NAV ==================== */
+        .side-nav-link:hover,
+        .side-nav-link.active {
+            color: var(--ir-primary);
+        }
+
+        .side-nav-link::before {
+            background: var(--ir-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .calendar-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .calendar-day {
+                min-height: 80px;
+                padding: 8px;
+            }
+
+            .day-event {
+                font-size: 10px;
+                padding: 2px 4px;
+            }
+        }
+
+        /* 기본 상태: 모바일 안내 메시지 숨김 */
+        .mobile-calendar-notice {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                display: none;
+            }
+
+            /* 모바일 캘린더 대체 메시지 */
+            .mobile-calendar-notice {
+                display: block;
+                background: rgba(30, 58, 138, 0.05);
+                border: 1px solid rgba(30, 58, 138, 0.15);
+                border-radius: 12px;
+                padding: 24px;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+
+            .mobile-calendar-notice i {
+                font-size: 32px;
+                color: var(--ir-primary);
+                margin-bottom: 12px;
+            }
+
+            .mobile-calendar-notice p {
+                font-size: 14px;
+                color: var(--gray-600);
+                line-height: 1.6;
+            }
+
+            .event-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .event-date-box {
+                width: auto;
+                text-align: left;
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
+            }
+
+            .event-day {
+                font-size: 24px;
+            }
+
+            .calendar-view-toggle {
+                display: none;
+            }
+        }
+
+        /* .mobile-calendar-notice는 기본 display: none으로 설정됨 (769px 이상에서 자동 적용) */
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a><span>/</span>
+                <a href="stock.html">IR</a><span>/</span>
+                <span>IR Calendar</span>
+            </div>
+            <h1 class="page-title">IR Calendar</h1>
+            <p class="page-subtitle">주요 IR 일정 및 투자자 이벤트</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">IR</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item"><a href="stock.html" class="side-nav-link">Stock Info</a></li>
+                <li class="side-nav-item"><a href="financial/highlights.html" class="side-nav-link">Financial Highlights</a></li>
+                <li class="side-nav-item"><a href="financial/statements.html" class="side-nav-link">Financial Statements</a></li>
+                <li class="side-nav-item"><a href="disclosure/dart.html" class="side-nav-link">DART Disclosure</a></li>
+                <li class="side-nav-item"><a href="disclosure/fair.html" class="side-nav-link">Fair Disclosure</a></li>
+                <li class="side-nav-item"><a href="library/annual.html" class="side-nav-link">Annual Reports</a></li>
+                <li class="side-nav-item"><a href="library/presentation.html" class="side-nav-link">IR Presentations</a></li>
+                <li class="side-nav-item"><a href="library/sustainability.html" class="side-nav-link">Sustainability Reports</a></li>
+                <li class="side-nav-item"><a href="calendar.html" class="side-nav-link active">IR Calendar</a></li>
+                <li class="side-nav-item"><a href="contact.html" class="side-nav-link">IR Contact</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calendar Header -->
+            <div class="calendar-header">
+                <div class="calendar-nav">
+                    <button class="calendar-nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <span class="calendar-month">February 2026</span>
+                    <button class="calendar-nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-view-toggle">
+                    <button class="view-btn active">Month</button>
+                    <button class="view-btn">List</button>
+                </div>
+            </div>
+
+            <!-- Mobile Calendar Notice -->
+            <div class="mobile-calendar-notice">
+                <i class="fas fa-calendar-alt"></i>
+                <p>모바일에서는 캘린더 대신 아래 이벤트 목록을 확인해주세요.<br>전체 캘린더는 데스크톱에서 이용 가능합니다.</p>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div class="weekday">Sun</div>
+                    <div class="weekday">Mon</div>
+                    <div class="weekday">Tue</div>
+                    <div class="weekday">Wed</div>
+                    <div class="weekday">Thu</div>
+                    <div class="weekday">Fri</div>
+                    <div class="weekday">Sat</div>
+                </div>
+                <div class="calendar-days">
+                    <!-- Week 1 -->
+                    <div class="calendar-day today"><div class="day-number">1</div></div>
+                    <div class="calendar-day"><div class="day-number">2</div></div>
+                    <div class="calendar-day"><div class="day-number">3</div></div>
+                    <div class="calendar-day"><div class="day-number">4</div></div>
+                    <div class="calendar-day"><div class="day-number">5</div></div>
+                    <div class="calendar-day"><div class="day-number">6</div></div>
+                    <div class="calendar-day"><div class="day-number">7</div></div>
+                    <!-- Week 2 -->
+                    <div class="calendar-day"><div class="day-number">8</div></div>
+                    <div class="calendar-day"><div class="day-number">9</div></div>
+                    <div class="calendar-day"><div class="day-number">10</div></div>
+                    <div class="calendar-day"><div class="day-number">11</div></div>
+                    <div class="calendar-day"><div class="day-number">12</div></div>
+                    <div class="calendar-day"><div class="day-number">13</div></div>
+                    <div class="calendar-day"><div class="day-number">14</div></div>
+                    <!-- Week 3 -->
+                    <div class="calendar-day">
+                        <div class="day-number">15</div>
+                        <div class="day-events">
+                            <span class="day-event earnings">4Q Earnings</span>
+                        </div>
+                    </div>
+                    <div class="calendar-day"><div class="day-number">16</div></div>
+                    <div class="calendar-day"><div class="day-number">17</div></div>
+                    <div class="calendar-day"><div class="day-number">18</div></div>
+                    <div class="calendar-day"><div class="day-number">19</div></div>
+                    <div class="calendar-day"><div class="day-number">20</div></div>
+                    <div class="calendar-day"><div class="day-number">21</div></div>
+                    <!-- Week 4 -->
+                    <div class="calendar-day"><div class="day-number">22</div></div>
+                    <div class="calendar-day"><div class="day-number">23</div></div>
+                    <div class="calendar-day"><div class="day-number">24</div></div>
+                    <div class="calendar-day"><div class="day-number">25</div></div>
+                    <div class="calendar-day"><div class="day-number">26</div></div>
+                    <div class="calendar-day"><div class="day-number">27</div></div>
+                    <div class="calendar-day"><div class="day-number">28</div></div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <section class="events-section">
+                <h2 class="events-title">Upcoming Events</h2>
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-month">FEB</div>
+                            <div class="event-day">15</div>
+                            <div class="event-year">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-type earnings">Earnings Release</span>
+                            <h3 class="event-title">4Q 2025 Earnings Announcement</h3>
+                            <p class="event-description">4분기 실적 발표 및 애널리스트 컨퍼런스콜. 웹캐스트 참여 가능.</p>
+                            <div class="event-time"><i class="far fa-clock"></i> 15:00 KST</div>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-month">MAR</div>
+                            <div class="event-day">20</div>
+                            <div class="event-year">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-type agm">Annual General Meeting</span>
+                            <h3 class="event-title">2026 Annual General Meeting</h3>
+                            <p class="event-description">제71기 정기주주총회. 사업보고, 재무제표 승인, 이사 선임 등 안건 상정.</p>
+                            <div class="event-time"><i class="far fa-clock"></i> 09:00 KST | SK Networks Tower</div>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-month">APR</div>
+                            <div class="event-day">05</div>
+                            <div class="event-year">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-type dividend">Dividend</span>
+                            <h3 class="event-title">Dividend Payment Date</h3>
+                            <p class="event-description">2025 회계연도 결산배당금 지급일</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-month">MAY</div>
+                            <div class="event-day">14</div>
+                            <div class="event-year">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-type earnings">Earnings Release</span>
+                            <h3 class="event-title">1Q 2026 Earnings Announcement</h3>
+                            <p class="event-description">1분기 실적 발표 및 애널리스트 컨퍼런스콜</p>
+                            <div class="event-time"><i class="far fa-clock"></i> 15:00 KST</div>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-month">SEP</div>
+                            <div class="event-day">15</div>
+                            <div class="event-year">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-type conference">IR Conference</span>
+                            <h3 class="event-title">2026 Investor Day</h3>
+                            <p class="event-description">연간 투자자 컨퍼런스. 사업 전략 발표 및 경영진 Q&A 세션.</p>
+                            <div class="event-time"><i class="far fa-clock"></i> 14:00 - 17:00 KST | Conrad Seoul</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo('.breadcrumb', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.page-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
+        gsap.fromTo('.page-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
+        gsap.fromTo('.side-nav', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.fromTo('.calendar-header', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.5, ease: 'power3.out' });
+        gsap.fromTo('.calendar-grid', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.6, ease: 'power3.out' });
+        gsap.fromTo('.event-item', { opacity: 0, x: -30 }, {
+            opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.events-section', start: 'top 80%' }
+        });
+    </script>
+</body>
+</html>

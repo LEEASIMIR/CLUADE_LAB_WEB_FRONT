@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks - AI로 만드는 더 나은 미래. 정보통신, 글로벌, 마케팅, 호텔 & 리조트 사업을 영위하는 글로벌 기업입니다.">
+    <title>SK Networks - AI로 만드는 더 나은 미래</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(26, 26, 26, 0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+            max-width: 1200px;
+            padding: 0 40px;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 300;
+            line-height: 1.5;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+        }
+
+        .scroll-indicator i {
+            font-size: 32px;
+            color: var(--white);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* ==================== BUSINESS CARDS SECTION ==================== */
+        .business-section {
+            padding: var(--section-padding) 60px;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 80px;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray-700);
+            font-weight: 400;
+        }
+
+        .business-cards {
+            display: flex;
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .business-cards::-webkit-scrollbar {
+            display: none;
+        }
+
+        .business-card {
+            flex: 0 0 calc(25% - 24px);
+            min-width: 320px;
+            aspect-ratio: 1;
+            background: var(--gray-50);
+            border-radius: 24px;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-quart);
+            scroll-snap-align: start;
+            text-decoration: none;
+            color: var(--primary-dark);
+        }
+
+        .business-card:hover {
+            transform: scale(1.05);
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .business-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            transition: transform 0.4s var(--ease-out-quart);
+        }
+
+        .business-card:hover .business-icon {
+            transform: scale(1.1);
+        }
+
+        .business-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .business-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            transition: color 0.4s var(--ease-out-quart);
+        }
+
+        .business-card:hover .business-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ==================== AI COMPANY SECTION ==================== */
+        .ai-section {
+            padding: var(--section-padding) 60px;
+            background: linear-gradient(135deg, var(--sk-red) 0%, #C8001E 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, white 2px, white 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, white 2px, white 4px);
+        }
+
+        .ai-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ai-title {
+            font-size: clamp(48px, 7vw, 88px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin-bottom: 32px;
+        }
+
+        .ai-description {
+            font-size: clamp(18px, 2vw, 24px);
+            line-height: 1.7;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ==================== ESG SECTION ==================== */
+        .esg-section {
+            padding: var(--section-padding) 60px;
+            background: var(--gray-50);
+        }
+
+        .esg-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .esg-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 60px 48px;
+            text-align: center;
+            transition: all 0.3s var(--ease-out-quad);
+            text-decoration: none;
+            color: var(--primary-dark);
+        }
+
+        .esg-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .esg-icon {
+            font-size: 56px;
+            margin-bottom: 24px;
+            color: var(--sk-red);
+        }
+
+        .esg-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+        }
+
+        .esg-number {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .esg-unit {
+            font-size: 24px;
+            color: var(--gray-700);
+        }
+
+        .esg-desc {
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        /* ==================== NEWS SECTION ==================== */
+        .news-section {
+            padding: var(--section-padding) 60px;
+            background: var(--white);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .news-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s var(--ease-out-quad);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--primary-dark);
+        }
+
+        .news-card:hover {
+            border-color: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .news-thumbnail {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--gray-200) 0%, var(--gray-100) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--gray-300);
+        }
+
+        .news-content {
+            padding: 32px;
+        }
+
+        .news-date {
+            font-size: 13px;
+            color: var(--gray-700);
+            margin-bottom: 12px;
+        }
+
+        .news-title {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .news-excerpt {
+            font-size: 15px;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        /* ==================== PAGE LOADER ==================== */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s var(--ease-out-quad);
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .loader-logo span {
+            color: var(--sk-red);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1280px) {
+            .business-card {
+                flex: 0 0 calc(33.333% - 24px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .business-section,
+            .ai-section,
+            .esg-section,
+            .news-section {
+                padding: var(--section-padding-mobile) 24px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .business-card {
+                flex: 0 0 calc(100% - 48px);
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .business-section,
+            .ai-section,
+            .esg-section,
+            .news-section {
+                padding: 60px 16px;
+            }
+
+            .hero-content {
+                padding: 0 16px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+                letter-spacing: -1px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .section-subtitle {
+                font-size: 15px;
+            }
+
+            .section-header {
+                margin-bottom: 32px;
+            }
+
+            .business-card {
+                flex: 0 0 calc(100% - 32px);
+                min-width: 260px;
+                padding: 32px;
+            }
+
+            .business-title {
+                font-size: 22px;
+            }
+
+            .business-desc {
+                font-size: 14px;
+            }
+
+            .ai-title {
+                font-size: 36px;
+            }
+
+            .ai-description {
+                font-size: 16px;
+            }
+
+            .esg-cards {
+                gap: 16px;
+            }
+
+            .esg-card {
+                padding: 40px 24px;
+            }
+
+            .esg-icon {
+                font-size: 40px;
+            }
+
+            .esg-number {
+                font-size: 48px;
+            }
+
+            .esg-unit {
+                font-size: 18px;
+            }
+
+            .news-card {
+                border-radius: 12px;
+            }
+
+            .news-thumbnail {
+                height: 180px;
+            }
+
+            .news-content {
+                padding: 20px;
+            }
+
+            .news-title {
+                font-size: 17px;
+            }
+
+            .news-excerpt {
+                font-size: 14px;
+            }
+
+            .scroll-indicator i {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .business-section,
+            .ai-section,
+            .esg-section,
+            .news-section {
+                padding: 40px 12px;
+            }
+
+            .hero-content {
+                padding: 0 12px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .business-card {
+                flex: 0 0 calc(100% - 24px);
+                min-width: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .ai-title {
+                font-size: 28px;
+            }
+
+            .esg-card {
+                padding: 32px 16px;
+            }
+
+            .esg-number {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-logo">
+            <span>SK</span> Networks
+        </div>
+    </div>
+
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder" data-dark="true"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">AI로 만드는<br>더 나은 미래</h1>
+            <p class="hero-subtitle">
+                누구나 누릴 수 있는 AI 기술 대중화<br>
+                SK Networks와 함께 시작하세요
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Business Section -->
+    <section class="business-section" id="business">
+        <div class="section-header">
+            <h2 class="section-title">다각화된<br>사업 포트폴리오</h2>
+            <p class="section-subtitle">4개 핵심 사업 영역에서 혁신을 선도합니다</p>
+        </div>
+        <div class="business-cards">
+            <a href="business/ict.html" class="business-card">
+                <div>
+                    <div class="business-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="business-title">정보통신</h3>
+                    <p class="business-desc">
+                        차세대 네트워크 인프라와<br>
+                        AI 기반 통신 솔루션
+                    </p>
+                </div>
+            </a>
+            <a href="business/global.html" class="business-card">
+                <div>
+                    <div class="business-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="business-title">글로벌</h3>
+                    <p class="business-desc">
+                        전 세계를 연결하는<br>
+                        글로벌 비즈니스 네트워크
+                    </p>
+                </div>
+            </a>
+            <a href="business/index.html" class="business-card">
+                <div>
+                    <div class="business-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="business-title">마케팅</h3>
+                    <p class="business-desc">
+                        데이터 기반 인사이트로<br>
+                        비즈니스 성장 지원
+                    </p>
+                </div>
+            </a>
+            <a href="https://www.walkerhill.com" target="_blank" rel="noopener" class="business-card">
+                <div>
+                    <div class="business-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="business-title">호텔 & 리조트</h3>
+                    <p class="business-desc">
+                        프리미엄 라이프스타일<br>
+                        경험 제공
+                    </p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- AI Company Section -->
+    <section class="ai-section">
+        <div class="ai-pattern"></div>
+        <div class="ai-content">
+            <h2 class="ai-title">
+                We are<br>
+                AI Company
+            </h2>
+            <p class="ai-description">
+                SK Networks는 AI 기술을 통해 모든 사업 영역을 혁신하고,<br>
+                고객에게 더 나은 가치를 제공하는 AI Company로 진화합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- ESG Section -->
+    <section class="esg-section" id="esg">
+        <div class="section-header">
+            <h2 class="section-title">지속가능한 성장</h2>
+            <p class="section-subtitle">ESG 경영을 통한 사회적 가치 창출</p>
+        </div>
+        <div class="esg-cards">
+            <a href="sustainability/environment/carbon.html" class="esg-card">
+                <div class="esg-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="esg-label">환경 (Environment)</div>
+                <div class="esg-number">
+                    <span class="counter" data-target="35">0</span><span class="esg-unit">%</span>
+                </div>
+                <p class="esg-desc">탄소 배출량 감축 목표</p>
+            </a>
+            <a href="sustainability/social/csr.html" class="esg-card">
+                <div class="esg-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="esg-label">사회 (Social)</div>
+                <div class="esg-number">
+                    <span class="counter" data-target="12000">0</span><span class="esg-unit">명</span>
+                </div>
+                <p class="esg-desc">임직원 교육 수혜자</p>
+            </a>
+            <a href="sustainability/governance/board.html" class="esg-card">
+                <div class="esg-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="esg-label">지배구조 (Governance)</div>
+                <div class="esg-number">
+                    <span class="counter" data-target="85">0</span><span class="esg-unit">점</span>
+                </div>
+                <p class="esg-desc">ESG 평가 등급</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section" id="ir">
+        <div class="section-header">
+            <h2 class="section-title">최신 소식</h2>
+            <p class="section-subtitle">SK Networks의 새로운 이야기를 만나보세요</p>
+        </div>
+        <div class="news-grid">
+            <a href="pr/newsroom.html" class="news-card">
+                <div class="news-thumbnail">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">2026.01.28</div>
+                    <h3 class="news-title">SK Networks, AI 기반 물류 혁신 플랫폼 출시</h3>
+                    <p class="news-excerpt">
+                        차세대 AI 기술을 적용한 스마트 물류 시스템으로 업계 선도
+                    </p>
+                </div>
+            </a>
+            <a href="pr/newsroom.html" class="news-card">
+                <div class="news-thumbnail">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">2026.01.25</div>
+                    <h3 class="news-title">2025년 4분기 실적 발표, 전년 대비 15% 성장</h3>
+                    <p class="news-excerpt">
+                        모든 사업 부문에서 견조한 성장세 기록, 주주 가치 제고
+                    </p>
+                </div>
+            </a>
+            <a href="pr/newsroom.html" class="news-card">
+                <div class="news-thumbnail">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">2026.01.20</div>
+                    <h3 class="news-title">ESG 경영 강화, 탄소중립 로드맵 2030 발표</h3>
+                    <p class="news-excerpt">
+                        지속가능한 미래를 위한 구체적인 실행 계획 공개
+                    </p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/bundle.js?v=1" defer></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Load Animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.page-loader').classList.add('hidden');
+            }, 800);
+
+            // Hero animations
+            const heroTimeline = gsap.timeline({ delay: 1 });
+            heroTimeline
+                .to('.hero-title', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out'
+                })
+                .to('.hero-subtitle', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                }, '-=0.6')
+                .to('.scroll-indicator', {
+                    opacity: 0.7,
+                    duration: 0.8,
+                    ease: 'power2.out'
+                }, '-=0.4');
+        });
+
+        // Header scroll (dark to light) - 컴포넌트 로드 후 실행
+        function initHeaderScroll() {
+            const header = document.querySelector('.global-header');
+            if (!header) return;
+
+            // 초기 상태 설정 (dark mode)
+            header.classList.add('header--dark');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > window.innerHeight - 100) {
+                    header.classList.remove('header--dark');
+                } else {
+                    header.classList.add('header--dark');
+                }
+            });
+        }
+
+        // 컴포넌트 로드 완료 시 또는 이미 로드된 경우 실행
+        if (document.querySelector('.global-header')) {
+            initHeaderScroll();
+        } else {
+            document.addEventListener('componentsLoaded', initHeaderScroll);
+        }
+
+        // Business Cards Animation
+        gsap.fromTo('.business-card',
+            { opacity: 0, y: 40 },
+            {
+                scrollTrigger: {
+                    trigger: '.business-cards',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out'
+            }
+        );
+
+        // Section Titles
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.fromTo(title,
+                { opacity: 0, y: 40 },
+                {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                }
+            );
+        });
+
+        // AI Section
+        gsap.fromTo('.ai-title',
+            { opacity: 0, scale: 0.9 },
+            {
+                scrollTrigger: {
+                    trigger: '.ai-section',
+                    start: 'top 70%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                scale: 1,
+                duration: 1.2,
+                ease: 'power3.out'
+            }
+        );
+
+        gsap.fromTo('.ai-description',
+            { opacity: 0, y: 30 },
+            {
+                scrollTrigger: {
+                    trigger: '.ai-section',
+                    start: 'top 70%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out'
+            }
+        );
+
+        // ESG Cards
+        gsap.fromTo('.esg-card',
+            { opacity: 0, y: 40 },
+            {
+                scrollTrigger: {
+                    trigger: '.esg-cards',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out'
+            }
+        );
+
+        // News Cards
+        gsap.fromTo('.news-card',
+            { opacity: 0, y: 40 },
+            {
+                scrollTrigger: {
+                    trigger: '.news-grid',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out'
+            }
+        );
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.dataset.target);
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        ScrollTrigger.create({
+            trigger: '.esg-section',
+            start: 'top 70%',
+            onEnter: () => {
+                document.querySelectorAll('.counter').forEach(counter => {
+                    animateCounter(counter);
+                });
+            },
+            once: true
+        });
+    </script>
+</body>
+</html>

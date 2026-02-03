@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="민팃 - AI 기반 중고폰 거래 플랫폼으로 순환경제 실현과 친환경 가치를 창출합니다.">
+    <title>민팃 - SK Networks</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        body {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* Header - Dark Theme */
+        .global-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .global-header.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .logo {
+            color: var(--white);
+        }
+
+        .nav-link {
+            color: var(--white);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--sk-red);
+        }
+
+        .allmenu-trigger {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .allmenu-trigger:hover {
+            border-color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            z-index: 0;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 30% 40%, rgba(0, 200, 150, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(234, 0, 44, 0.08) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 40px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: #00C896;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-description {
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 400;
+            color: var(--gray-400);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 48px;
+            background-color: #00C896;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s var(--ease-out-quad);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-cta:hover {
+            background-color: #00A87D;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 200, 150, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            display: block;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, #00C896, transparent);
+            margin: 0 auto 12px;
+            animation: scroll-down 2s infinite;
+        }
+
+        @keyframes scroll-down {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(10px); }
+        }
+
+        /* Accent color override for Mintit */
+        .accent-color {
+            color: #00C896;
+        }
+
+        .accent-bg {
+            background-color: #00C896;
+        }
+
+        /* Section Base */
+        .section {
+            padding: 160px 80px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--gray-400);
+            margin-bottom: 80px;
+            max-width: 600px;
+        }
+
+        /* Overview Section */
+        .overview {
+            background-color: #0A0A0A;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .overview-image {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #2A2A2A 0%, #1A1A1A 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overview-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #00C896 0%, transparent 70%);
+            opacity: 0.3;
+        }
+
+        .overview-image i {
+            font-size: 120px;
+            color: #00C896;
+            opacity: 0.8;
+        }
+
+        .overview-text h2 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            line-height: 1.2;
+        }
+
+        .overview-text p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--gray-400);
+            margin-bottom: 24px;
+        }
+
+        .overview-text .highlight {
+            color: #00C896;
+            font-weight: 600;
+        }
+
+        /* Process Section */
+        .process {
+            background-color: var(--primary-dark);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50px;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(to right, #00C896, transparent);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00C896, #00A87D);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .process-step h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .process-step p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-400);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #0A0A0A;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--primary-dark);
+            border-radius: 16px;
+            padding: 60px 40px;
+            transition: all 0.4s var(--ease-out-quart);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #00C896;
+            box-shadow: 0 20px 60px rgba(0, 200, 150, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00C896, #00A87D);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            font-size: 36px;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray-400);
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--primary-dark);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 40px 20px;
+        }
+
+        .stat-number {
+            font-size: 72px;
+            font-weight: 700;
+            color: #00C896;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+
+        /* ESG Section */
+        .esg {
+            background-color: #0A0A0A;
+        }
+
+        .esg-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .esg-card {
+            background: linear-gradient(135deg, rgba(0, 200, 150, 0.1) 0%, rgba(0, 200, 150, 0.02) 100%);
+            border: 1px solid rgba(0, 200, 150, 0.2);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .esg-card:hover {
+            border-color: #00C896;
+            transform: translateY(-4px);
+        }
+
+        .esg-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+
+        .esg-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #00C896;
+        }
+
+        .esg-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray-400);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #00C896 0%, #00A87D 100%);
+            text-align: center;
+            padding: 120px 80px;
+        }
+
+        .cta h2 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 48px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background-color: var(--white);
+            color: #00A87D;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s var(--ease-out-quad);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .cta-button.outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .cta-button.outline:hover {
+            background-color: var(--white);
+            color: #00A87D;
+        }
+
+        /* Footer Override */
+        .global-footer {
+            background-color: #0A0A0A;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .section {
+                padding: 100px 40px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .esg-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 24px;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .overview-text h2 {
+                font-size: 36px;
+            }
+
+            .overview-image {
+                height: 400px;
+            }
+
+            .overview-image i {
+                font-size: 80px;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .step-number {
+                width: 80px;
+                height: 80px;
+                font-size: 28px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .service-card {
+                padding: 40px 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 48px;
+            }
+
+            .stat-item {
+                padding: 24px 16px;
+            }
+
+            .esg-card {
+                padding: 40px 24px;
+            }
+
+            .cta {
+                padding: 80px 24px;
+            }
+
+            .cta h2 {
+                font-size: 36px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                padding: 16px 40px;
+            }
+        }
+
+        /* Mobile 375px - 오버플로우 방지 */
+        @media (max-width: 375px) {
+            .section {
+                padding: 60px 16px;
+            }
+
+            .hero-content {
+                padding: 0 16px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-cta {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .section-subtitle {
+                font-size: 16px;
+            }
+
+            .overview-text h2 {
+                font-size: 28px;
+            }
+
+            .overview-text p {
+                font-size: 16px;
+            }
+
+            .overview-image {
+                height: 300px;
+            }
+
+            .overview-image i {
+                font-size: 60px;
+            }
+
+            .step-number {
+                width: 70px;
+                height: 70px;
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+
+            .process-step h3 {
+                font-size: 20px;
+            }
+
+            .process-step p {
+                font-size: 14px;
+            }
+
+            .service-card {
+                padding: 32px 20px;
+            }
+
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+
+            .service-card h3 {
+                font-size: 22px;
+            }
+
+            .service-card p {
+                font-size: 14px;
+            }
+
+            .stat-number {
+                font-size: 40px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .esg-card {
+                padding: 32px 20px;
+            }
+
+            .esg-icon {
+                font-size: 36px;
+            }
+
+            .esg-card h3 {
+                font-size: 20px;
+            }
+
+            .esg-card p {
+                font-size: 14px;
+            }
+
+            .cta {
+                padding: 60px 16px;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+
+            .cta p {
+                font-size: 16px;
+            }
+
+            .cta-button {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder" data-dark="true"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Circular Economy Platform</div>
+            <h1 class="hero-title">민팃</h1>
+            <p class="hero-description">
+                AI 기반 중고폰 거래 플랫폼으로<br>
+                순환경제 실현과 친환경 가치를 창출합니다
+            </p>
+            <a href="https://www.mintit.co.kr" target="_blank" rel="noopener" class="hero-cta">
+                민팃 바로가기 <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section overview">
+        <div class="overview-grid">
+            <div class="overview-image">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="overview-text">
+                <h2>순환경제의<br>새로운 기준</h2>
+                <p>
+                    <span class="highlight">민팃</span>은 SK네트웍스의 ICT 기술력을 바탕으로
+                    중고 휴대폰의 투명한 가치 평가와 안전한 거래를 지원하는
+                    순환경제 플랫폼입니다.
+                </p>
+                <p>
+                    AI 기반 자동 시세 산정 시스템으로 공정한 가격을 제시하고,
+                    전국 어디서나 편리하게 이용할 수 있는 ATM형 무인 매입기 '민팃ATM'을 통해
+                    빠르고 간편한 중고폰 거래 경험을 제공합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section process">
+        <h2 class="section-title">간편한 거래 프로세스</h2>
+        <p class="section-subtitle">4단계로 끝나는 민팃의 중고폰 판매</p>
+
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>시세 조회</h3>
+                <p>앱이나 웹에서 내 폰의 예상 시세를 즉시 확인하세요</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>민팃ATM 방문</h3>
+                <p>가까운 민팃ATM을 찾아 휴대폰을 넣으세요</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>AI 자동 진단</h3>
+                <p>AI가 휴대폰 상태를 자동으로 진단합니다</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>즉시 입금</h3>
+                <p>최종 가격 확인 후 바로 입금받으세요</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <h2 class="section-title">주요 서비스</h2>
+        <p class="section-subtitle">민팃이 제공하는 다양한 서비스를 만나보세요</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>민팃ATM</h3>
+                <p>전국 주요 상권에 설치된 ATM형 무인 매입기로 언제 어디서든 편리하게 중고폰을 판매할 수 있습니다.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>AI 시세 산정</h3>
+                <p>빅데이터와 AI 기술로 실시간 시장가를 반영한 공정하고 투명한 가격을 제시합니다.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>데이터 완전 삭제</h3>
+                <p>군용 표준 보안 솔루션으로 개인정보를 완전히 삭제하여 안심하고 거래할 수 있습니다.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>리퍼폰 판매</h3>
+                <p>철저한 품질 검수를 거친 인증 중고폰을 합리적인 가격에 구매할 수 있습니다.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>B2B 서비스</h3>
+                <p>기업 고객을 위한 대량 매입, 자산 관리, 데이터 삭제 서비스를 제공합니다.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>방문 수거</h3>
+                <p>원하는 시간과 장소로 방문하여 중고폰을 수거하는 프리미엄 서비스입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats">
+        <h2 class="section-title">민팃 현황</h2>
+        <p class="section-subtitle">숫자로 보는 민팃의 성장</p>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number" data-target="3500">0</span>
+                <div class="stat-label">민팃ATM 설치 대수</div>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-target="1000">0</span>
+                <div class="stat-label">누적 거래 (만 건)</div>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-target="98">0</span>
+                <div class="stat-label">고객 만족도 (%)</div>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-target="50">0</span>
+                <div class="stat-label">탄소 절감 (톤)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESG Section -->
+    <section class="section esg">
+        <h2 class="section-title">ESG 가치</h2>
+        <p class="section-subtitle">민팃과 함께하는 지속가능한 미래</p>
+
+        <div class="esg-grid">
+            <div class="esg-card">
+                <div class="esg-icon"><i class="fas fa-leaf"></i></div>
+                <h3>환경 보호</h3>
+                <p>전자폐기물 감소와 자원 재활용을 통해 지구 환경 보호에 기여합니다. 연간 수천 톤의 탄소 배출을 절감합니다.</p>
+            </div>
+
+            <div class="esg-card">
+                <div class="esg-icon"><i class="fas fa-recycle"></i></div>
+                <h3>순환경제</h3>
+                <p>중고폰의 재사용과 재활용을 통해 자원의 선순환을 실현하고 지속가능한 소비 문화를 선도합니다.</p>
+            </div>
+
+            <div class="esg-card">
+                <div class="esg-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>사회 기여</h3>
+                <p>디지털 격차 해소를 위한 기부 프로그램을 운영하고, 취약계층에게 리퍼폰을 지원합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>지금 바로 참여하세요</h2>
+        <p>민팃과 함께 순환경제의 가치를 실현하세요</p>
+        <div class="cta-buttons">
+            <a href="https://www.mintit.co.kr" target="_blank" rel="noopener" class="cta-button">민팃 바로가기</a>
+            <a href="index.html" class="cta-button outline">사업영역 돌아가기</a>
+        </div>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animations
+        window.addEventListener('load', () => {
+            const heroTimeline = gsap.timeline({ delay: 0.3 });
+            heroTimeline
+                .to('.hero-subtitle', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                })
+                .to('.hero-title', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.hero-description', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.hero-cta', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .to('.scroll-indicator', {
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.4');
+        });
+
+        // Overview animation
+        gsap.fromTo('.overview-image',
+            { x: -100, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.overview',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out'
+            }
+        );
+
+        gsap.fromTo('.overview-text',
+            { x: 100, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.overview',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out'
+            }
+        );
+
+        // Section Titles
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.fromTo(title,
+                { opacity: 0, y: 40 },
+                {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                }
+            );
+        });
+
+        // Process Steps
+        gsap.fromTo('.process-step',
+            { y: 60, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.process-steps',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.2,
+                duration: 0.8,
+                ease: 'power3.out'
+            }
+        );
+
+        // Service Cards
+        gsap.fromTo('.service-card',
+            { y: 60, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.services-grid',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.15,
+                duration: 0.8,
+                ease: 'power3.out'
+            }
+        );
+
+        // Counter animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+        }
+
+        ScrollTrigger.create({
+            trigger: '.stats-grid',
+            start: 'top 80%',
+            onEnter: () => {
+                document.querySelectorAll('.stat-number').forEach(element => {
+                    animateCounter(element);
+                });
+            },
+            once: true
+        });
+
+        // ESG Cards
+        gsap.fromTo('.esg-card',
+            { y: 40, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.esg-grid',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.15,
+                duration: 0.6,
+                ease: 'power3.out'
+            }
+        );
+
+        // CTA Section
+        gsap.fromTo('.cta h2, .cta p, .cta-buttons',
+            { y: 40, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.cta',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                stagger: 0.2,
+                duration: 0.8,
+                ease: 'power3.out'
+            }
+        );
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

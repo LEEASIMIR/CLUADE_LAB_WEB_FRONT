@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 글로벌 네트워크 - 전 세계 23개국에 걸친 글로벌 비즈니스 네트워크를 소개합니다.">
+    <title>글로벌 네트워크 - SK Networks</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+
+    <style>
+        /* ==================== CONTENT SECTION ==================== */
+        .content-section {
+            margin-bottom: 80px;
+        }
+
+        .content-section h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--primary-dark);
+        }
+
+        .content-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 60px 0 20px;
+            color: var(--primary-dark);
+        }
+
+        .content-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .content-section p.lead {
+            font-size: 18px;
+            line-height: 1.9;
+            color: var(--primary-dark);
+        }
+
+        /* ==================== GLOBAL STATS ==================== */
+        .global-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .global-stat {
+            background: var(--light-gray);
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .global-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .global-stat-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: var(--sk-red);
+        }
+
+        .global-stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .global-stat-number span {
+            font-size: 20px;
+            color: var(--sk-red);
+        }
+
+        .global-stat-label {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* ==================== WORLD MAP ==================== */
+        .world-map-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2A2A2A 100%);
+            border-radius: 24px;
+            padding: 60px;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .world-map-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+            opacity: 0.5;
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .map-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .map-header p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        .world-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .world-map-svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Simplified World Map using SVG paths */
+        .map-region {
+            fill: rgba(255, 255, 255, 0.1);
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .map-region:hover {
+            fill: rgba(234, 0, 44, 0.3);
+        }
+
+        .map-marker {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-marker:hover .marker-dot {
+            r: 8;
+        }
+
+        .marker-dot {
+            fill: var(--sk-red);
+            transition: all 0.3s ease;
+        }
+
+        .marker-pulse {
+            fill: var(--sk-red);
+            opacity: 0.4;
+            animation: markerPulse 2s ease-out infinite;
+        }
+
+        @keyframes markerPulse {
+            0% {
+                r: 5;
+                opacity: 0.4;
+            }
+            100% {
+                r: 20;
+                opacity: 0;
+            }
+        }
+
+        .marker-label {
+            font-size: 10px;
+            fill: var(--white);
+            font-weight: 500;
+        }
+
+        /* ==================== REGION TABS ==================== */
+        .region-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .region-tab {
+            padding: 12px 24px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .region-tab:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .region-tab.active {
+            background: var(--sk-red);
+            color: var(--white);
+        }
+
+        /* ==================== REGION CONTENT ==================== */
+        .region-content {
+            display: none;
+        }
+
+        .region-content.active {
+            display: block;
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .region-card {
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .region-card:hover {
+            border-color: var(--sk-red);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .region-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .region-flag {
+            width: 48px;
+            height: 32px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .region-card-title {
+            flex: 1;
+        }
+
+        .region-card-title h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .region-card-title span {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .region-card-body p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .region-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .region-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--sk-red);
+            background: rgba(234, 0, 44, 0.08);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* ==================== HEADQUARTERS ==================== */
+        .headquarters {
+            background: var(--light-gray);
+            border-radius: 24px;
+            padding: 48px;
+            margin: 48px 0;
+        }
+
+        .hq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hq-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+
+        .hq-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hq-detail {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hq-detail-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sk-red);
+            flex-shrink: 0;
+        }
+
+        .hq-detail-content h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .hq-detail-content p {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .hq-map {
+            background: var(--primary-dark);
+            border-radius: 16px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hq-map::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .hq-map::after {
+            content: 'HQ';
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        /* ==================== RELATED CONTENT ==================== */
+        .related-content {
+            background: var(--light-gray);
+            padding: 100px 60px;
+        }
+
+        .related-content .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .related-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .related-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .related-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.4s var(--ease-out-quart);
+        }
+
+        .related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #3A3A3A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .related-card-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .related-card:hover .related-card-image::before {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .related-card-content {
+            padding: 28px;
+        }
+
+        .related-card-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sk-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .related-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .related-card-description {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .global-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .region-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .world-map-section {
+                padding: 40px;
+            }
+
+            .related-content {
+                padding: 80px 40px;
+            }
+
+            .related-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .global-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .global-stat {
+                padding: 24px 16px;
+            }
+
+            .global-stat-number {
+                font-size: 28px;
+            }
+
+            .world-map-section {
+                padding: 32px 24px;
+            }
+
+            .map-header h3 {
+                font-size: 22px;
+            }
+
+            .content-section h1 {
+                font-size: 32px;
+            }
+
+            .content-section h2 {
+                font-size: 26px;
+            }
+
+            .region-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 8px;
+            }
+
+            .region-tab {
+                flex-shrink: 0;
+            }
+
+            .headquarters {
+                padding: 32px 24px;
+            }
+
+            .related-content {
+                padding: 60px 24px;
+            }
+
+            .related-cards {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .content-section h1 {
+                font-size: 28px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+
+            .content-section p {
+                font-size: 15px;
+            }
+
+            .content-section p.lead {
+                font-size: 16px;
+            }
+
+            .global-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin: 32px 0;
+            }
+
+            .global-stat {
+                padding: 20px 16px;
+            }
+
+            .global-stat-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+
+            .global-stat-number {
+                font-size: 24px;
+            }
+
+            .global-stat-number span {
+                font-size: 16px;
+            }
+
+            .global-stat-label {
+                font-size: 13px;
+            }
+
+            .world-map-section {
+                padding: 24px 16px;
+                margin: 32px 0;
+            }
+
+            .map-header h3 {
+                font-size: 18px;
+            }
+
+            .map-header p {
+                font-size: 14px;
+            }
+
+            .region-tabs {
+                gap: 8px;
+                margin-bottom: 24px;
+            }
+
+            .region-tab {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+
+            .region-card {
+                padding: 20px;
+            }
+
+            .region-flag {
+                width: 40px;
+                height: 28px;
+                font-size: 20px;
+            }
+
+            .region-card-title h4 {
+                font-size: 16px;
+            }
+
+            .region-card-title span {
+                font-size: 12px;
+            }
+
+            .region-card-body p {
+                font-size: 13px;
+            }
+
+            .region-tag {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+
+            .headquarters {
+                padding: 24px 16px;
+                margin: 32px 0;
+            }
+
+            .hq-info h3 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .hq-detail {
+                gap: 12px;
+            }
+
+            .hq-detail-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hq-detail-content h5 {
+                font-size: 13px;
+            }
+
+            .hq-detail-content p {
+                font-size: 13px;
+            }
+
+            .hq-map {
+                height: 200px;
+            }
+
+            .related-content {
+                padding: 48px 16px;
+            }
+
+            .related-title {
+                font-size: 26px;
+                margin-bottom: 32px;
+            }
+
+            .related-card-content {
+                padding: 20px;
+            }
+
+            .related-card-title {
+                font-size: 17px;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder"></div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="about.html">회사소개</a>
+                <span>/</span>
+                <span>글로벌 네트워크</span>
+            </div>
+            <h1 class="page-title">글로벌 네트워크</h1>
+            <p class="page-subtitle">전 세계 23개국을 연결하는 SK Networks의 글로벌 비즈니스</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Side Navigation -->
+        <aside class="side-nav">
+            <div class="side-nav-title">회사소개</div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="about.html" class="side-nav-link">기업개요</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="ceo.html" class="side-nav-link">CEO인사말</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="history.html" class="side-nav-link">연혁</a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="global.html" class="side-nav-link active">글로벌 네트워크</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <article class="content-section">
+                <h1>글로벌 네트워크</h1>
+                <p class="lead">
+                    SK Networks는 아시아, 유럽, 북미, 중동 등 전 세계 23개국에 법인과 지사를 운영하며
+                    글로벌 무역, ICT, 모빌리티 사업을 전개하고 있습니다.
+                </p>
+
+                <!-- Global Stats -->
+                <div class="global-stats">
+                    <div class="global-stat">
+                        <div class="global-stat-icon">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <div class="global-stat-number">23<span>개국</span></div>
+                        <div class="global-stat-label">글로벌 거점</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="global-stat-number">35<span>개</span></div>
+                        <div class="global-stat-label">해외 법인/지사</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="global-stat-number">800<span>+</span></div>
+                        <div class="global-stat-label">해외 임직원</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="global-stat-number">50<span>+</span></div>
+                        <div class="global-stat-label">글로벌 파트너</div>
+                    </div>
+                </div>
+
+                <!-- World Map -->
+                <div class="world-map-section">
+                    <div class="map-header">
+                        <h3>SK Networks Global Presence</h3>
+                        <p>전 세계에 걸친 SK Networks의 글로벌 네트워크</p>
+                    </div>
+                    <div class="world-map-container">
+                        <svg class="world-map-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Simplified World Map Paths -->
+                            <!-- North America -->
+                            <path class="map-region" d="M50,80 L180,60 L220,100 L200,160 L160,200 L100,180 L60,140 Z"/>
+                            <!-- South America -->
+                            <path class="map-region" d="M160,220 L200,200 L220,250 L200,320 L160,350 L140,300 L150,250 Z"/>
+                            <!-- Europe -->
+                            <path class="map-region" d="M350,70 L420,60 L450,100 L440,140 L400,150 L360,130 L340,100 Z"/>
+                            <!-- Africa -->
+                            <path class="map-region" d="M360,160 L420,150 L450,200 L440,280 L400,320 L360,290 L350,220 Z"/>
+                            <!-- Asia -->
+                            <path class="map-region" d="M480,60 L620,50 L700,80 L720,150 L680,200 L600,220 L520,200 L480,150 L460,100 Z"/>
+                            <!-- Southeast Asia -->
+                            <path class="map-region" d="M620,220 L680,210 L720,250 L700,300 L650,310 L620,280 Z"/>
+                            <!-- Australia -->
+                            <path class="map-region" d="M660,320 L740,310 L770,350 L750,380 L680,380 L650,360 Z"/>
+
+                            <!-- Location Markers -->
+                            <!-- Seoul (HQ) -->
+                            <g class="map-marker" data-location="seoul">
+                                <circle class="marker-pulse" cx="620" cy="120" r="5"/>
+                                <circle class="marker-dot" cx="620" cy="120" r="6"/>
+                                <text class="marker-label" x="630" y="115">Seoul</text>
+                            </g>
+
+                            <!-- Tokyo -->
+                            <g class="map-marker" data-location="tokyo">
+                                <circle class="marker-pulse" cx="680" cy="130" r="5"/>
+                                <circle class="marker-dot" cx="680" cy="130" r="5"/>
+                                <text class="marker-label" x="690" y="125">Tokyo</text>
+                            </g>
+
+                            <!-- Shanghai -->
+                            <g class="map-marker" data-location="shanghai">
+                                <circle class="marker-pulse" cx="600" cy="150" r="5"/>
+                                <circle class="marker-dot" cx="600" cy="150" r="5"/>
+                                <text class="marker-label" x="610" y="145">Shanghai</text>
+                            </g>
+
+                            <!-- Singapore -->
+                            <g class="map-marker" data-location="singapore">
+                                <circle class="marker-pulse" cx="620" cy="250" r="5"/>
+                                <circle class="marker-dot" cx="620" cy="250" r="5"/>
+                                <text class="marker-label" x="630" y="245">Singapore</text>
+                            </g>
+
+                            <!-- Dubai -->
+                            <g class="map-marker" data-location="dubai">
+                                <circle class="marker-pulse" cx="490" cy="180" r="5"/>
+                                <circle class="marker-dot" cx="490" cy="180" r="5"/>
+                                <text class="marker-label" x="500" y="175">Dubai</text>
+                            </g>
+
+                            <!-- Frankfurt -->
+                            <g class="map-marker" data-location="frankfurt">
+                                <circle class="marker-pulse" cx="390" cy="100" r="5"/>
+                                <circle class="marker-dot" cx="390" cy="100" r="5"/>
+                                <text class="marker-label" x="400" y="95">Frankfurt</text>
+                            </g>
+
+                            <!-- New York -->
+                            <g class="map-marker" data-location="newyork">
+                                <circle class="marker-pulse" cx="180" cy="120" r="5"/>
+                                <circle class="marker-dot" cx="180" cy="120" r="5"/>
+                                <text class="marker-label" x="190" y="115">New York</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <h2>지역별 사업 현황</h2>
+                <p>
+                    SK Networks는 각 지역의 특성에 맞는 맞춤형 사업 전략을 통해
+                    글로벌 시장에서 지속적인 성장을 이루어 나가고 있습니다.
+                </p>
+
+                <!-- Region Tabs -->
+                <div class="region-tabs">
+                    <button class="region-tab active" data-region="asia">아시아</button>
+                    <button class="region-tab" data-region="europe">유럽</button>
+                    <button class="region-tab" data-region="americas">미주</button>
+                    <button class="region-tab" data-region="middleeast">중동/아프리카</button>
+                </div>
+
+                <!-- Region Contents -->
+                <div class="region-content active" data-region="asia">
+                    <div class="region-grid">
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">CN</div>
+                                <div class="region-card-title">
+                                    <h4>중국</h4>
+                                    <span>Shanghai, Beijing, Hong Kong</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    상하이, 베이징, 홍콩 등 주요 거점에서 글로벌 무역,
+                                    ICT 마케팅, 물류 사업을 전개하고 있습니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">무역</span>
+                                    <span class="region-tag">ICT</span>
+                                    <span class="region-tag">물류</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">JP</div>
+                                <div class="region-card-title">
+                                    <h4>일본</h4>
+                                    <span>Tokyo, Osaka</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    도쿄와 오사카에서 철강, 화학 등 원자재 무역과
+                                    ICT 기기 유통 사업을 운영합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">무역</span>
+                                    <span class="region-tag">유통</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">SG</div>
+                                <div class="region-card-title">
+                                    <h4>싱가포르</h4>
+                                    <span>Singapore</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    동남아시아 지역 총괄 거점으로서 무역, 투자,
+                                    금융 서비스를 제공합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">지역총괄</span>
+                                    <span class="region-tag">무역</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">VN</div>
+                                <div class="region-card-title">
+                                    <h4>베트남</h4>
+                                    <span>Ho Chi Minh, Hanoi</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    호치민과 하노이에서 제조업 투자, 무역,
+                                    부동산 개발 사업을 진행하고 있습니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">제조</span>
+                                    <span class="region-tag">투자</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="region-content" data-region="europe">
+                    <div class="region-grid">
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">DE</div>
+                                <div class="region-card-title">
+                                    <h4>독일</h4>
+                                    <span>Frankfurt, Dusseldorf</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    유럽 본부로서 철강, 화학 무역과
+                                    자동차 부품 사업을 총괄합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">유럽본부</span>
+                                    <span class="region-tag">무역</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">UK</div>
+                                <div class="region-card-title">
+                                    <h4>영국</h4>
+                                    <span>London</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    런던에서 금융 서비스와 무역 금융,
+                                    투자 사업을 운영합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">금융</span>
+                                    <span class="region-tag">투자</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">NL</div>
+                                <div class="region-card-title">
+                                    <h4>네덜란드</h4>
+                                    <span>Rotterdam</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    유럽 물류 허브로서 창고업과
+                                    물류 서비스를 제공합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">물류</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="region-content" data-region="americas">
+                    <div class="region-grid">
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">US</div>
+                                <div class="region-card-title">
+                                    <h4>미국</h4>
+                                    <span>New York, Los Angeles</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    북미 시장에서 무역, ICT 마케팅,
+                                    투자 사업을 전개합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">무역</span>
+                                    <span class="region-tag">ICT</span>
+                                    <span class="region-tag">투자</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">MX</div>
+                                <div class="region-card-title">
+                                    <h4>멕시코</h4>
+                                    <span>Mexico City</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    중남미 시장 진출 거점으로
+                                    무역과 투자 사업을 운영합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">무역</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="region-content" data-region="middleeast">
+                    <div class="region-grid">
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">AE</div>
+                                <div class="region-card-title">
+                                    <h4>UAE</h4>
+                                    <span>Dubai</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    중동 지역 본부로서 석유, 가스,
+                                    플랜트 사업을 총괄합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">중동본부</span>
+                                    <span class="region-tag">에너지</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="region-card">
+                            <div class="region-card-header">
+                                <div class="region-flag">SA</div>
+                                <div class="region-card-title">
+                                    <h4>사우디아라비아</h4>
+                                    <span>Riyadh, Jeddah</span>
+                                </div>
+                            </div>
+                            <div class="region-card-body">
+                                <p>
+                                    리야드와 제다에서 플랜트,
+                                    건설 자재 사업을 운영합니다.
+                                </p>
+                                <div class="region-tags">
+                                    <span class="region-tag">플랜트</span>
+                                    <span class="region-tag">건설</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Headquarters -->
+                <div class="headquarters">
+                    <div class="hq-grid">
+                        <div class="hq-info">
+                            <h3>본사 위치</h3>
+                            <div class="hq-details">
+                                <div class="hq-detail">
+                                    <div class="hq-detail-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="hq-detail-content">
+                                        <h5>주소</h5>
+                                        <p>서울특별시 중구 종로 26<br>SK빌딩</p>
+                                    </div>
+                                </div>
+                                <div class="hq-detail">
+                                    <div class="hq-detail-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="hq-detail-content">
+                                        <h5>대표전화</h5>
+                                        <p>02-0000-0000</p>
+                                    </div>
+                                </div>
+                                <div class="hq-detail">
+                                    <div class="hq-detail-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="hq-detail-content">
+                                        <h5>이메일</h5>
+                                        <p>contact@sknetworks.co.kr</p>
+                                    </div>
+                                </div>
+                                <div class="hq-detail">
+                                    <div class="hq-detail-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="hq-detail-content">
+                                        <h5>영업시간</h5>
+                                        <p>평일 09:00 - 18:00<br>(주말/공휴일 휴무)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hq-map"></div>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- Related Content -->
+    <section class="related-content">
+        <div class="container">
+            <h2 class="related-title">관련 콘텐츠</h2>
+            <div class="related-cards">
+                <a href="about.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">Company</div>
+                        <h3 class="related-card-title">기업개요</h3>
+                        <p class="related-card-description">
+                            SK Networks의 비전, 핵심가치, 사업 포트폴리오를 소개합니다.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="history.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">History</div>
+                        <h3 class="related-card-title">연혁</h3>
+                        <p class="related-card-description">
+                            1953년 설립부터 현재까지, 70년 역사의
+                            주요 이정표를 살펴보세요.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="../business/global.html" class="related-card">
+                    <div class="related-card-image"></div>
+                    <div class="related-card-content">
+                        <div class="related-card-category">Business</div>
+                        <h3 class="related-card-title">글로벌 사업</h3>
+                        <p class="related-card-description">
+                            SK Networks의 글로벌 무역 및
+                            해외 투자 사업을 소개합니다.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Page Hero Animation
+        gsap.fromTo('.breadcrumb',
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-title',
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.2, ease: 'power3.out' }
+        );
+
+        gsap.fromTo('.page-subtitle',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.4, ease: 'power3.out' }
+        );
+
+        // Side nav animation
+        gsap.fromTo('.side-nav',
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.side-nav',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Global stats
+        gsap.fromTo('.global-stat',
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.global-stats',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // World map section
+        gsap.fromTo('.world-map-section',
+            { opacity: 0, scale: 0.95 },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.world-map-section',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Map markers animation
+        gsap.fromTo('.map-marker',
+            { opacity: 0, scale: 0 },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 0.5,
+                stagger: 0.1,
+                ease: 'back.out(1.7)',
+                delay: 0.5,
+                scrollTrigger: {
+                    trigger: '.world-map-section',
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Region tabs functionality
+        const regionTabs = document.querySelectorAll('.region-tab');
+        const regionContents = document.querySelectorAll('.region-content');
+
+        regionTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                regionTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const region = tab.dataset.region;
+
+                // Show/hide content
+                regionContents.forEach(content => {
+                    if (content.dataset.region === region) {
+                        content.classList.add('active');
+                        gsap.fromTo(content.querySelectorAll('.region-card'),
+                            { opacity: 0, y: 20 },
+                            { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }
+                        );
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Headquarters animation
+        gsap.fromTo('.headquarters',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.headquarters',
+                    start: 'top 85%'
+                }
+            }
+        );
+
+        // Content sections
+        const contentSections = document.querySelectorAll('.content-section h2');
+        contentSections.forEach(section => {
+            gsap.fromTo(section,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                }
+            );
+        });
+
+        // Related cards
+        gsap.fromTo('.related-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.related-cards',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+
+        // Map marker hover tooltips (basic interaction)
+        document.querySelectorAll('.map-marker').forEach(marker => {
+            marker.addEventListener('mouseenter', () => {
+                gsap.to(marker, { scale: 1.2, duration: 0.3 });
+            });
+            marker.addEventListener('mouseleave', () => {
+                gsap.to(marker, { scale: 1, duration: 0.3 });
+            });
+        });
+    </script>
+</body>
+</html>

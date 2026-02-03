@@ -1,0 +1,2060 @@
+<!DOCTYPE html><html lang="ko" class="lenis lenis-smooth"><head>
+	<meta charset="utf-8">
+	<title>SK Networks</title>
+	
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"> -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="keywords" content="SK Networks">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SK Networks">
+<meta property="og:description" content="sknetworks.co.kr">
+<meta property="og:image" content="/assets/images/main/mo_thumbnail.jpg">
+<!-- <link rel="shortcut icon" href="/assets/images/bui/favicon.ico"> -->
+<link rel="stylesheet" type="text/css" href="/assets/css/style.css">
+
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
+<script src="/assets/js/ScrollToPlugin.min.js"></script>
+<script src="/assets/js/swiper-bundle.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/sj_common.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/file.js"></script>
+<!-- -begin::Include Editor JS files. -->
+<script src="/assets/froala/js/froala_editor.pkgd.min.js"></script>
+<script src="/assets/froala/js/ko.js"></script>
+<!-- -end::Include Editor JS files. -->
+
+<!--begin::Editor-->
+<link href="/assets/froala/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css">
+<link href="/assets/froala/css/froala_style.min.css" rel="stylesheet" type="text/css">
+<link href="/assets/froala/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<!--begin::Editor-->
+
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BC2K1MKSMK"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BC2K1MKSMK');
+</script>
+<!-- -end::Google tag (gtag.js) -->
+
+
+    <link rel="icon" href="/assets/images/favicon/favicon-16x16.png">
+<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			frontCommon.Html.reset();
+		});
+	</script><script src="/assets/js/lenis.js"></script><script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const intro = document.querySelector(".section.intro")
+            const ourEsg = intro.querySelector(".our-esg")
+            const company = document.querySelector(".section.company")
+            const subsidiary = company.querySelector(".subsidiary")
+            const network = company.querySelector(".network")
+            const media = document.querySelector(".section.media")
+            let press = media.querySelector(".press-media")
+            const sns = media.querySelector(".sns-media")
+            const investment = document.querySelector(".section.investment")
+
+            intro.classList.add("active1")
+            setTimeout(() => {
+                intro.classList.add("active2")
+            }, 1500);
+
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const _width = window.innerWidth
+                    const intro = entry.target.closest(".intro")
+                    if(_width >= 1024) {
+                        if(entry.intersectionRatio > 0.5) {
+                            intro.classList.add("active3")
+                        } else {
+                            intro.classList.remove("active3")
+                        }
+                    } else {
+                        if(entry.intersectionRatio > 0.1) {
+                            intro.classList.add("active3")
+                        } else {
+                            intro.classList.remove("active3")
+                        }
+                    }
+                })
+            }, {
+                threshold: [0.1, 0.5]
+            })
+
+            const io2 = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const _width = window.innerWidth
+                    const company = entry.target
+                    if(_width >= 1024) {
+                        if(entry.intersectionRatio > 0.2) {
+                            intro.classList.add("active4")
+                            company.classList.add("active1")
+                        } else {
+                            company.classList.remove("active1")
+                            intro.classList.remove("active4")
+                        }
+                    } else {
+                        if(entry.intersectionRatio > 0.1) {
+                            intro.classList.add("active4")
+                            company.classList.add("active1")
+                        } else {
+                            company.classList.remove("active1")
+                            intro.classList.remove("active4")
+                        }
+                    }
+                })
+            }, {
+                threshold: [0.1, 0.2]
+            })
+
+            const io3 = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const _width = window.innerWidth
+                    if(_width >= 1024) {
+                        if(entry.intersectionRatio > 0.4) {
+                            company.classList.remove("active4")
+                            company.classList.add("active2")
+                        }
+                    } else {
+                        if(entry.intersectionRatio > 0.2) {
+                            company.classList.add("active2")
+                        }
+                    }
+                    if(!entry.isIntersecting) {
+                        company.classList.remove("active2")
+                    }
+                })
+            }, {
+                threshold: [0.2, 0.4]
+            })
+
+            const io6 = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if(entry.intersectionRatio > 0.1) {
+                        press.style.top = window.innerHeight - press.offsetHeight + "px"
+                        media.classList.add("active1")
+                    } else {
+                        media.classList.remove("active1")
+                    }
+                })
+            }, {
+                threshold: [0.1]
+            })
+
+            const io7 = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if(entry.intersectionRatio > 0.1) {
+                        investment.classList.add("active1")
+                    } else {
+                        investment.classList.remove("active1")
+                    }
+                })
+            }, {
+                threshold: [0.1]
+            })
+
+            io.observe(ourEsg)
+            io2.observe(company)
+            io3.observe(network)
+            io6.observe(media)
+            io7.observe(investment)
+
+            let _width = window.innerWidth
+            let pressSwiper = undefined;
+
+            function initPressSwiper() {
+                if(_width >= 1024 && pressSwiper == undefined) {
+                    pressSwiper = new Swiper(".press-swiper", {
+                        slidesPerView: "auto",
+                        freeMode: true,
+                        scrollbar: {
+                            el: ".swiper-scrollbar",
+                            draggable: true,
+                        }
+                    });
+                } else if(_width < 1024 && pressSwiper != undefined) {
+                    pressSwiper.destroy();
+                    pressSwiper = undefined;
+                }
+            }
+            initPressSwiper();
+            window.addEventListener("resize", () => {
+                _width = window.innerWidth;
+                initPressSwiper();
+                company.classList.remove("active3")
+                media.classList.remove("active1")
+                media.classList.remove("active2")
+                sns.style.marginTop = "0"
+            })
+
+            new Swiper(".section-content.esg .swiper", {
+                slidesPerView: "auto",
+                freeMode: true,
+            });
+
+            new Swiper(".section.media .sns-media .swiper", {
+                slidesPerView: "auto",
+                freeMode: true,
+            });
+        });
+    </script></head>
+
+	
+
+	
+	
+
+
+<body style="">
+
+<!-- Modal -->
+<div class="modal-display">
+	<div class="modal notice" id="modalNotice1">
+        <div class="modal-inner modal-dialog">
+            <div class="modal-area">
+                <div class="modal-wrap">
+                    <div class="modal-body">
+                        <div class="section">
+                            <div class="section-wrap">
+                                <div class="section-head">
+                                    
+                                    <em class="section-subject"><span class="section-name">SK네트웍스 배당 안내</span></em>
+                                </div>
+                                <div class="section-body">
+                                    <p class="para">
+										2025 중간배당 조회 서비스
+                                    </p>
+                                    <p class="para">
+										운영기간(정정) : ’25.9.4 ~ ’25.9.12
+									</p>
+                                </div>
+                                <div class="section-util">
+                                    <div class="btn-display design1 case1 align3">
+                                        <div class="btn-area">
+                                            <a class="btn design1 case1 type1 color1" href="https://sknetworks.dividend.im" tabindex="1"><span class="btn-text">바로가기</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="form checkbox design1 case1 type1">
+                            <div class="checkbox-list">
+                                <div class="checkbox-item">
+                                    <label for="checkbox1">
+                                        <input type="checkbox" name="temp" value="chk1" id="checkbox1" tabindex="2" style="">
+                                        <span class="option">하루 동안 보지 않기</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="btn-display design1 case1 align3">
+                            <div class="btn-area">
+                                <a href="javascript:void(0);" onclick="closePop('modalNotice1');" class="btn design3 case2 type1 color4 ar-icon-close modal-close" tabindex="3"><span class="btn-text">닫기</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<div class="modal notice" id="modalNotice2">
+        <div class="modal-inner modal-dialog">
+            <div class="modal-area">
+                <div class="modal-wrap">
+                    <div class="modal-body">
+                        <div class="section">
+                            <div class="section-wrap">
+                                <div class="section-head">
+                                    <em class="section-subject"><span class="section-name">Trading사업부 분할보고총회에<br> 갈음하는 공고</span></em>
+                                </div>
+                                <div class="section-body">
+                                    <p class="para">
+                                        에스케이네트웍스 주식회사(이하 “에스케이네트웍스”)는 2024년 8월 7일 개최된 임시주주총회에서 다음과 같이 에스케이네트웍스가 영위하는 사업 중 Trading사업부문(화학제품 수출입업 등)을 물적분할하여 글로와이드 주식회사를 설립하기로 결의하였고, 이 결의에 따라 상법 소정의 분할 및 설립절차를 완료하였습니다. 이에 에스케이네트웍스는 상법 제530조의12, 제530조의11 및 제526조 제3항에 의거 분할보고총회를 이사회 결의 및 본 공고로 갈음하기로 이사회에서 결의함에 따라, 다음과 같이 분할의 경과를 보고 및 공고합니다.
+                                    </p>
+                                    <p class="para">
+                                        세부사항은 전자공고를 통해 확인하시기 바랍니다.
+                                    </p>
+                                </div>
+                                <div class="section-util">
+                                    <div class="btn-display design1 case1 align3">
+                                        <div class="btn-area">
+                                            <a class="btn design1 case1 type1 color1" href="https://www.sknetworks.co.kr/ir/announcement/b4thrtzgvlZC8PSX" tabindex="4"><span class="btn-text">상세 내용 확인하기</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="form checkbox design1 case1 type1">
+                            <div class="checkbox-list">
+                                <div class="checkbox-item">
+                                    <label for="checkbox2">
+                                        <input type="checkbox" name="temp" value="chk1" id="checkbox2" tabindex="5" style="">
+                                        <span class="option">하루 동안 보지 않기</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="btn-display design1 case1 align3">
+                            <div class="btn-area">
+                                <a href="javascript:void(0);" onclick="closePop('modalNotice2');" class="btn design3 case2 type1 color4 ar-icon-close modal-close" tabindex="6"><span class="btn-text">닫기</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="wrap" class="main">
+	
+<div class="skip">
+    <span class="blind">skip navigation</span>
+    <ul>
+        <li><a href="#naviMenu">메뉴 바로가기</a></li>
+        <li><a href="#main">본문 바로가기</a></li>
+        <li><a href="#footer">하단 정보(링크) 바로가기</a></li>
+    </ul>
+</div>
+	<header class="transparent" id="header">
+		
+<div class="header-inner">
+    <h1 class="site-logo">
+        <a href="/" class="site-name">
+            <span class="blind">SK 네트웍스 로고</span>
+        </a>
+    </h1>
+    <div class="site-navi" id="naviMenu">
+        <ul class="depth1-list">
+            <li class="depth1-item" style="animation-delay: 0.15s;">
+                <a href="/company/summary" class="depth1">Company</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list ">
+                        <li class="depth2-item ">
+                            <a href="/company/summary" target="_self" class="depth2">기업 개요</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/company/ceo" target="_self" class="depth2">CEO인사말</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/company/history" target="_self" class="depth2">연혁</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/company/global-network" target="_self" class="depth2">글로벌 네트워크</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="depth1-item" style="animation-delay: 0.3s;">
+                <a href="/business/summary" class="depth1">Business</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list" style="flex-wrap: wrap; max-width: 74rem;">
+                        <li class="depth2-item">
+                            <a href="/business/summary" target="_self" class="depth2">사업 개요</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/global-investment" target="_self" class="depth2">글로벌 투자</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/information-communication" target="_self" class="depth2">정보통신</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/hotel-and-resort" target="_self" class="depth2">워커힐 호텔앤리조트</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/sk-intellix" target="_self" class="depth2">SK인텔릭스</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/skspeedmate" target="_self" class="depth2">SK스피드메이트</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/incross" target="_self" class="depth2">인크로스</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/glowide" target="_self" class="depth2">글로와이드</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/mintit" target="_self" class="depth2">민팃</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/en-core" target="_self" class="depth2">엔코아</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/business/phnyx-lab" target="_self" class="depth2">피닉스랩</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="depth1-item" style="animation-delay: 0.45s;">
+                <a href="/sustainability/summary" class="depth1">Sustainability</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list">
+                        <li class="depth2-item">
+                            <a href="/sustainability/summary" target="_self" class="depth2">Sustainability<br class="pc-only">개요</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/sustainability/social-value/double-botoom-line" target="_self" class="depth2">사회적 가치</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/social-value/double-botoom-line" target="_self" class="depth3">Double Bottom Line</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/social-value/result" target="_self" class="depth3">사회적 가치 성과</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/sustainability/environment/management" target="_self" class="depth2">환경</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/environment/management" target="_self" class="depth3">환경경영</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/environment/climate-change" target="_self" class="depth3">기후변화</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/sustainability/society/member-happiness" target="_self" class="depth2">사회</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/society/member-happiness" target="_self" class="depth3">구성원 행복</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/society/safety-and-health" target="_self" class="depth3">안전보건</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/society/stake-holder-happiness" target="_self" class="depth3">이해관계자 행복</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/society/information-protection-and-security" target="_self" class="depth3">정보보호 및 보안</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/sustainability/governance/structure" target="_self" class="depth2">거버넌스</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/governance/structure" target="_self" class="depth3">지배구조</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/governance/ethical-management" target="_self" class="depth3">윤리경영</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/governance/investment-management" target="_self" class="depth3">투자관리</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/sustainability/reference-room/reports-and-policies" target="_self" class="depth2">자료실</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/reference-room/reports-and-policies" target="_self" class="depth3">보고서 및 정책</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/sustainability/reference-room/awards-and-certifications" target="_self" class="depth3">인증</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="depth1-item" style="animation-delay: 0.6s;">
+                <a href="/ir/stock/stock-price-information" class="depth1">IR</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list">
+                        <li class="depth2-item">
+                            <a href="/ir/stock/stock-price-information" target="_self" class="depth2">주식정보</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/ir/stock/stock-price-information" target="_self" class="depth3">주가정보</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/ir/stock/shareholder-return" target="_self" class="depth3">주주환원</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="https://sknetworks.dividend.im " target="_blank" class="depth3">배당조회</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/ir/financial-information/key-financial-facts" target="_self" class="depth2">재무정보</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/ir/financial-information/key-financial-facts" target="_self" class="depth3">주요재무현황</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/ir/financial-information/audit-report" target="_self" class="depth3">감사보고서</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/ir/financial-information/credit-rating" target="_self" class="depth3">신용등급</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/ir/ir-schedule" target="_self" class="depth2">IR정보</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/ir/ir-schedule" target="_self" class="depth3">IR일정</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/ir/ir-data" target="_self" class="depth3">IR자료</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/ir/disclosure" target="_self" class="depth2">공시정보</a>
+                            <div class="depth3-wrap">
+                                <ul class="depth3-list">
+                                    <li class="depth3-item">
+                                        <a href="/ir/disclosure" target="_self" class="depth3">전자공시</a>
+                                    </li>
+                                    <li class="depth3-item">
+                                        <a href="/ir/announcement" target="_self" class="depth3">전자공고</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="depth1-item" style="animation-delay: 0.75s;">
+                <a href="/pr/news-room" class="depth1">PR</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list">
+                        <li class="depth2-item">
+                            <a href="/pr/news-room" target="_self" class="depth2">뉴스룸</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/pr/brand" target="_self" class="depth2">브랜드</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="depth1-item" style="animation-delay: 0.9s;">
+                <a href="/career/corporate-culture" class="depth1">Career</a>
+                <div class="depth2-wrap">
+                    <ul class="depth2-list">
+                        <li class="depth2-item">
+                            <a href="/career/corporate-culture" target="_self" class="depth2">기업문화</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/career/personnel-training" target="_self" class="depth2">인재육성</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/career/evaluation-reward" target="_self" class="depth2">평가/보상</a>
+                        </li>
+                        <li class="depth2-item">
+                            <a href="/career/job-introduction" target="_self" class="depth2">채용정보</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="site-util">
+        <div class="util contact-wrap">
+            <a href="/global/inquiry-form" class="btn text design1 case2 color1 contact">
+                <span class="btn-text">문의·제안</span>
+            </a>
+        </div>
+        <div class="util lang" id="gnb_lang">
+            <button title="언어 선택" aria-label="언어 선택" aria-haspopup="true" class="selected">
+                <span class="select-text cur-lang">KR</span>
+            </button>
+            <div class="option-area">
+                <ul class="option-list">
+                    <li class="option-item">
+                        <a href="/" class="option active">KR</a>
+                    </li>
+                    <li class="option-item">
+                        <a href="/en" class="option">EN</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="site-control">
+        <button class="btn icon case2 menu-header">
+            <span class="btn-text blind">메뉴 열기</span>
+        </button>
+    </div>
+</div>
+
+	</header>
+	<!-- main -->
+	<div class="sk-main" id="main">
+		<div class="main-inner">
+			<section class="section intro active1 active2">
+				<div class="section-wrap">
+                    <div class="background intro-video">
+                        <video preload="auto" autoplay="" loop="" muted="" playsinline="" poster="
+                        /assets/images/main/poster-main-intro1.png" src="
+                        /assets/movies/bg-main-intro1.mp4"></video>
+                    </div>
+					<div class="section-content our-business">
+						<div class="content-inner">
+							<div class="section-head">
+                                <h2 class="section-name">
+                                    우리 모두를 위한 AI, <br>SK네트웍스가 만들어갑니다.
+                                </h2>
+							</div>
+                            <div class="section-body">
+                                <p class="para">
+                                    기존의 일상에 새로운 가능성을 열어주는 AI,<br>
+                                    누구나 누릴 수 있도록 SK네트웍스가 함께합니다.
+                                </p>
+                            </div>
+							<div class="section-util">
+								<a class="btn design3 case1 type1 color3 ar-icon-arrow-right2-bg" href="/business/summary">
+									<span class="btn-text">Business</span>
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="section-content our-esg">
+						<div class="content-background">
+							<div class="figure-bundle1">
+								<span class="figure1"></span>
+								<span class="figure2"></span>
+								<span class="figure3"></span>
+							</div>
+							<div class="figure-bundle2">
+								<span class="figure4"></span>
+								<span class="figure5"></span>
+								<span class="figure6"></span>
+							</div>
+						</div>
+						<div class="content-inner">
+							<div class="section-head">
+								<h3 class="section-name">Responsibility<br>for Sustainability</h3>
+							</div>
+							<div class="section-body">
+								<p class="para">
+									AI Company로서의 비전을 현실화하고<br>
+                                    효율적인 지속가능경영을 실천하며 <br class="mo-only">다양한 이해관계자들과 함께 <br class="mo-only">
+                                    지속가능한 미래를 그려 나가겠습니다.
+								</p>
+							</div>
+							<div class="section-util">
+								<a class="btn design3 case1 type1 color3 ar-icon-arrow-right2-bg" href="/esg">
+									<span class="btn-text">Sustainability</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section company">
+				<div class="section-wrap">
+					<div class="section-content subsidiary">
+						<div class="content-background">
+							<video preload="auto" autoplay="" loop="" muted="" playsinline="" poster="/assets/images/main/poster-main-company1.png" src="/assets/movies/bg-main-company1.mp4"></video>
+						</div>
+						<div class="content-inner">
+							<div class="section-head">
+								<h3 class="split-wrap1">
+									<span class="split pc-only">SK네트웍스는</span>
+                                    <span class="split mo-only">SK네트웍스는 AI를 통해</span>
+								</h3>
+								<h3 class="split-wrap2">
+									<span class="split pc-only">AI를 통해 미래의 가치를 만들어 나가는</span>
+                                    <span class="split mo-only">미래의 가치를 만들어 나가는</span>
+								</h3>
+								<h3 class="split-wrap3">
+									<span class="split">글로벌 AI Company입니다.</span>
+								</h3>
+							</div>
+							<div class="section-body">
+								<video preload="auto" autoplay="" loop="" muted="" playsinline="" src="/assets/movies/bg-main-company-logo_20250711.mp4"></video>
+							</div>
+						</div>
+					</div>
+					<div class="section-content network">
+						<div class="content-inner">
+							<div class="section-head">
+								<div class="section-subject">
+									<h3 class="section-name">AI 중심의<br class="mo-only"> 비즈니스 모델로의 변화</h3>
+								</div>
+								<p class="section-summary">
+									AI 기반의 비즈니스 모델 혁신과 미래 유망 기술 투자로 지속가능한 성장을 이뤄 가겠습니다.
+								</p>
+							</div>
+							<div class="section-body">
+								<ul class="board-list">
+									<li class="item global-investment">
+										<div class="board-head">
+											<h3 class="board-name">글로벌 투자</h3>
+										</div>
+										<div class="board-body">
+											<p class="para">글로벌 네트워크와 포트폴리오 관리 역량을<br> 바탕으로 미래 가능성에 투자합니다.</p>
+										</div>
+									</li>
+									<li class="item infocom">
+										<div class="board-head">
+											<h3 class="board-name">정보통신</h3>
+										</div>
+										<div class="board-body">
+											<p class="para">ICT 디바이스를 통해<br>사람과 AI를 연결합니다.</p>
+										</div>
+									</li>
+									<li class="item hotel">
+										<div class="board-head">
+											<h3 class="board-name">호텔앤리조트</h3>
+										</div>
+										<div class="board-body">
+											<p class="para">Beyond Entertainment,<br>Elevating Excitement</p>
+										</div>
+									</li>
+									<li class="item rental">
+                                        <div class="board-head">
+                                            <h3 class="board-name">웰니스 가전</h3>
+                                        </div>
+                                        <div class="board-body">
+                                            <p class="para">건강하고 편리한,<br>친환경적인 일상을 시작합니다.</p>
+                                        </div>
+                                    </li>
+									<li class="item mobility">
+										<div class="board-head">
+											<h3 class="board-name">모빌리티</h3>
+										</div>
+										<div class="board-body">
+											<p class="para">AI를 통해 더 차별화된<br>Mobility Service로 혁신합니다.</p>
+										</div>
+									</li>
+									<li class="item global-trading">
+										<div class="board-head">
+											<h3 class="board-name">글로벌 트레이딩</h3>
+										</div>
+                                        <div class="board-body">
+                                            <p class="para">화학제품 위주의 무역을 전개하며<br>비즈니스 파트너에게 가치를 전달합니다.</p>
+                                        </div>
+                                    </li>
+									<li class="item ai">
+										<div class="board-head">
+											<h3 class="board-name">AI</h3>
+										</div>
+										<div class="board-body">
+											<p class="para">인공지능 기술을<br> 우리 곁으로</p>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section media">
+				<div class="section-wrap">
+					<div class="section-content press-media">
+						<div class="content-inner">
+							<div class="section-head">
+								<div class="section-subject">
+									<h3 class="section-name">Press Media</h3>
+								</div>
+								<p class="section-summary">
+									내일을 향한 SK네트웍스의 최신소식을 통해<br class="mo-only"> 어떤 미래가 기다리고 있는지 만나보세요.
+								</p>
+							</div>
+							<div class="section-body">
+								<div class="swiper press-swiper swiper-initialized swiper-horizontal swiper-pointer-events swiper-free-mode swiper-backface-hidden">
+									<ul class="swiper-wrapper" id="swiper-wrapper-4e43a9356a45f4fc" aria-live="polite" style="transform: translate3d(0px, 0px, 0px);">
+										
+											
+												<li class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 7">
+													<a href="/pr/news-room/llpFF3YBABSAD4bC" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/llpFF3YBABSAD4bC/pNa4fuSxD7sLekVw.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">“설레는 마음을 담은 달콤한 고백” 워커힐 호텔앤리조트, 밸런타인데이 시즌 한정 케이크 선보여 </p>
+															<span class="date">2026.01.26</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide swiper-slide-next" role="group" aria-label="2 / 7">
+													<a href="/pr/news-room/IIo2gNw8qrRd6Qv8" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/IIo2gNw8qrRd6Qv8/9OzSVamfdYXecoh8.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">웰니스 로봇 ‘나무엑스’, 고정형 공기청정기 대비 건강위해도 저감 효과 2.3배 높아</p>
+															<span class="date">2026.01.20</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide" role="group" aria-label="3 / 7">
+													<a href="/pr/news-room/gUfxwmUCoAkLDPz9" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/gUfxwmUCoAkLDPz9/1VOuOkulqT4sKye3.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">엔코아, ‘2026 이머징 AI X 톱 100 기업, AI 데이터 인프라스트럭처 부문’ 2년 연속 선정</p>
+															<span class="date">2026.01.14</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide" role="group" aria-label="4 / 7">
+													<a href="/pr/news-room/PZtWm0bvyHbROuvQ" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/PZtWm0bvyHbROuvQ/SkYO0VhnE1v0bhKs.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">SK매직, 제주 여행권 주는 ‘새해엔, 떠나볼 행운’ 구독 이벤트 진행</p>
+															<span class="date">2026.01.14</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide" role="group" aria-label="5 / 7">
+													<a href="/pr/news-room/33RCE7Fxk3AgsQTj" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/33RCE7Fxk3AgsQTj/j9J13wssMbrsp2rY.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">“받는 이에게 전하는 최상의 가치” 워커힐 호텔앤리조트, 설 명절맞이 ‘2026 기프트 셀렉션’ 출시</p>
+															<span class="date">2026.01.12</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide" role="group" aria-label="6 / 7">
+													<a href="/pr/news-room/mp9eRjNgBvcIwoxL" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/mp9eRjNgBvcIwoxL/dbs0UgctcyDcVUns.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">CES혁신상 받은 ‘나무엑스’, 구글 ‘제미나이’ 연동…초지능형 AI 웰니스 플랫폼 완성</p>
+															<span class="date">2026.01.08</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="swiper-slide" role="group" aria-label="7 / 7">
+													<a href="/pr/news-room/PegzW3zyMnqSPGgr" class="link">
+														<div class="swiper-head">
+															<div class="img-wrap">
+																
+																	
+																		<img src="/upload/public/press/PegzW3zyMnqSPGgr/16jkSeU4ukgb2Zxk.jpg" alt="">
+																	
+																	
+																
+															</div>
+														</div>
+														<div class="swiper-body">
+															<span class="swiper-caption">Press</span>
+															<p class="para">"아이의 성장은 즐겁게, 부모의 휴식은 완벽하게!” 워커힐 호텔앤리조트, 겨울 방학 맞이 ‘윈터 키즈 캠프’ 운영</p>
+															<span class="date">2026.01.05</span>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+										
+											
+										
+											
+										
+									</ul>
+									<div class="swiper-scrollbar swiper-scrollbar-horizontal"><div class="swiper-scrollbar-drag" style="transform: translate3d(0px, 0px, 0px); width: 644.751px;"></div></div>
+								<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+							</div>
+							<div class="section-util">
+								<a class="btn design3 case1 type1 color1 ar-icon-arrow-right2-bg report" href="/pr/news-room?tab=1">
+									<span class="btn-text">보도자료 전체보기</span>
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="section-content sns-media">
+						<div class="content-inner">
+							<div class="section-head">
+								<h3 class="section-name">SNS Media</h3>
+							</div>
+							<div class="section-body">
+								<div class="sns-newest">
+									
+										
+											<a href="https://blog.sknetworks.co.kr/27155" target="_blank" class="link">
+												<div class="post-head">
+													<div class="img-wrap">
+														<img src="https://blog.sknetworks.co.kr/wp-content/uploads/2025/11/1121_유튜브_이벤트_블로그-300x167.png" alt="">
+													</div>
+												</div>
+												<div class="post-body">
+													<span class="post-cate">소셜</span>
+													<h4 class="post-name">[EVENT] 영상 보고 선물 받아가세요! 🥳🎁🎉</h4>
+													<p class="para">본 이벤트는 SK네트웍스 유튜브에서 참여가 가능합니다. (영상 보러 가기 클릭) 📍 영상을 보시고 댓글로 ‘나무엑스의 기능 중 가장 기대되는 것’을 적어주세요. 추첨을 통해 선물을 드립니다. 🎁 경품 : 스타벅스 카페 아메리카노T(10명) 📌 참여 방법 1. SK네트웍스 유튜브 구독하고 알람 설정까지! 2. 영상에 댓글을 남겨주세요. 📅 이벤트 기간 11월 20일(목) ~ 11월 26일(수) 📢 당첨자 발표 […] The post [EVENT] 영상 보고 선물 받아가세요! 🥳🎁🎉 appeared first on ㅅㅋN.</p>
+												</div>
+											</a>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+								</div>
+								<div class="sns-swiper swiper swiper-initialized swiper-horizontal swiper-pointer-events swiper-free-mode swiper-backface-hidden">
+									<ul class="post-list swiper-wrapper" id="swiper-wrapper-bbc2325c358bb71d" aria-live="polite" style="transform: translate3d(0px, 0px, 0px);">
+										
+											
+										
+											
+												<li class="item swiper-slide swiper-slide-active" role="group" aria-label="1 / 3">
+													<a href="https://blog.sknetworks.co.kr/27150" target="_blank" class="link">
+														<div class="post-head">
+															<div class="img-wrap">
+																<img src="https://blog.sknetworks.co.kr/wp-content/uploads/2025/11/1121_스크N-300x167.png" alt="">
+															</div>
+														</div>
+														<div class="post-body">
+															<span class="post-cate">유튜브</span>
+															<h4 class="post-name">[특집] 드디어 웰니스 로봇 런칭! 🤖✨ 이렇게까지 만들었다고요? 😮</h4>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="item swiper-slide swiper-slide-next" role="group" aria-label="2 / 3">
+													<a href="https://blog.sknetworks.co.kr/27108" target="_blank" class="link">
+														<div class="post-head">
+															<div class="img-wrap">
+																<img src="https://blog.sknetworks.co.kr/wp-content/uploads/2025/11/1121_thum-300x167.jpg" alt="">
+															</div>
+														</div>
+														<div class="post-body">
+															<span class="post-cate">AI 매거진</span>
+															<h4 class="post-name">텍스트힙과 만난 AI, 독서에 날개를 달다! 📖🤓</h4>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+												<li class="item swiper-slide" role="group" aria-label="3 / 3">
+													<a href="https://blog.sknetworks.co.kr/27016" target="_blank" class="link">
+														<div class="post-head">
+															<div class="img-wrap">
+																<img src="https://blog.sknetworks.co.kr/wp-content/uploads/2025/11/1114_세미나_thum-300x167.jpg" alt="">
+															</div>
+														</div>
+														<div class="post-body">
+															<span class="post-cate">비즈니스</span>
+															<h4 class="post-name">데이터가 바꾸는 AI의 미래 ✨ 엔코아 2025 DATA x AI 세미나 개최</h4>
+														</div>
+													</a>
+												</li>
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</ul>
+								<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+							</div>
+							<div class="section-util">
+								<a class="btn design3 case1 type1 color1 ar-icon-arrow-right2-bg" href="/pr/news-room?tab=2">
+									<span class="btn-text">소셜미디어 전체보기</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section investment">
+				<div class="section-wrap">
+					<div class="content-inner">
+						<div class="section-head">
+							<div class="section-subject">
+								<h3 class="section-name">Investment</h3>
+							</div>
+						</div>
+						<div class="section-body">
+							<div class="board-list">
+								<div class="board-item sk-stock">
+									<iframe src="https://ir.gsifn.io/sknetworks/ir2_main_pc.html?koreng=1" title="SK네트웍스 주가" class="pc-only">
+                                    </iframe>
+                                    <iframe src="https://ir.gsifn.io/sknetworks/ir2_main_m.html?koreng=1" title="SK네트웍스 주가" class="mo-only"></iframe>
+								</div>
+								<div class="board-item stock-info">
+									<a href="/ir/stock/stock-price-information" class="link">
+										<div class="board-head">
+											<h4 class="board-name">주식정보</h4>
+										</div>
+									</a>
+								</div>
+								<div class="board-item fina-info">
+									<a href="/ir/financial-information/key-financial-facts" class="link">
+										<div class="board-head">
+											<h4 class="board-name">재무정보</h4>
+										</div>
+									</a>
+								</div>
+								<div class="board-item ir">
+									<div class="board-head">
+										<img src="/assets/images/logo/logo-w-k.svg" class="sk-logo" alt="SK 네트웍스 로고">
+									</div>
+									<div class="board-body">
+										<h4 class="board-name">IR자료실</h4>
+										<div class="board-util">
+											<a href="/ir/ir-data" class="ir-link">
+												<span class="text">경영 실적 발표</span>
+											</a>
+											<a href="/ir/financial-information/audit-report" class="ir-link">
+												<span class="text">감사보고서</span>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+	<!-- page-foot -->
+	<footer id="footer">
+		
+<div class="footer-inner">
+    <div class="footer-head">
+        <a href="/" class="footer-subject"><span class="footer-name blind">SK networks</span></a>
+    </div>
+    <div class="footer-body">
+        <div class="section policy">
+            <div class="section-wrap">
+                <div class="section-head blind">운영 정책</div>
+                <div class="section-body">
+                    <ul class="navi-list">
+                        <li class="navi-item"><a href="/global/privacy-policy" class="navi-text privacy">개인정보처리방침</a></li>
+                        <li class="navi-item"><a href="/global/site-map" class="navi-text">사이트맵</a></li>
+                        <li class="navi-item"><a href="https://ethics.sk.co.kr/" target="_blank" title="새창 열기" class="navi-text">제보하기</a></li>
+                    </ul>
+                    <ul class="info-list">
+                        <!-- <li class="info-item ncsi"><span class="info-text blind">NCSI</span></li> -->
+                        <li class="info-item isms" title="[인증범위] 온라인 서비스 운영 (대리점 휴대폰 주문 및 악세사리 판매, ICT 마케팅)
+[유효기간] 2024.12.15 ~ 2027.12.14">
+                            <span class="info-text blind" title="정보보호 관리체계(ISMS) 인증 팝업창">정보보호 관리체계 ISMS 인증 마크</span>
+                        </li>
+                        <li class="info-item wa" title="웹접근성 인증">
+                            <span class="info-text blind">웹접근성 인증 마크</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="section info">
+            <div class="section-wrap">
+                <div class="section-head blind">기업정보   </div>
+                <div class="section-body">
+                    <ul class="data-list">
+                        <li class="data-item"><span class="data-text">경기도 수원시 장안구 경수대로 976번길 19(송죽동)</span></li>
+                        <li class="data-item"><span class="data-text">Tel : 070-7800-2114</span></li>
+                        <li class="data-item"><span class="data-text">Copyright ⓒ SK Networks Co. Ltd. All Rights Reserved</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="section family-site">
+            <button title="패밀리 사이트" aria-label="패밀리 사이트" aria-haspopup="true" class="btn-family">
+                <span class="btn-text">패밀리 사이트</span>
+            </button>
+            <div class="site-area">
+                <ul class="site-list">
+                    <li class="site-item">
+                        <a href="https://www.walkerhill.com/" target="_blank" title="새창 열기" class="site">워커힐 호텔앤리조트</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.walkerhill.com/grandwalkerhillseoul/" target="_blank" title="새창 열기" class="site">그랜드 워커힐 서울</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.walkerhill.com/vistawalkerhillseoul/" target="_blank" title="새창 열기" class="site">비스타 워커힐 서울</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.walkerhill.com/about/CustomerService" target="_blank" title="새창 열기" class="site">워커힐 대외사업부</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.sknservice.com/index.do" target="_blank" title="새창 열기" class="site">SK네트웍스 서비스</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.skintellix.com" target="_blank" title="새창 열기" class="site">SK인텔릭스</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.speedmate.com/Company" target="_blank" title="새창 열기" class="site">SK스피드메이트</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.incross.com/" target="_blank" title="새창 열기" class="site">인크로스</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.mintit.co.kr/" target="_blank" title="새창 열기" class="site">민팃</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.en-core.com/" target="_blank" title="새창 열기" class="site">엔코아</a>
+                    </li>
+                    <li class="site-item">
+                        <a href="https://www.glowide.kr/" target="_blank" title="새창 열기" class="site">글로와이드</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="btn-to-top">
+    <button type="button" id="topBtn" class="top-btn">
+        <span class="btn-text">Top</span>
+    </button>
+</div>
+	</footer>
+	<!-- //page-foot -->
+</div>
+<script>
+	$(document).ready(function() {
+        checkAndToggleModal('modalNotice1', '2025-08-21 09:00:00', '2025-09-12 18:00:00');
+        // checkAndToggleModal('modalNotice1', '2025-04-08 09:00:00', '2100-04-10 24:00:00');
+        // checkAndToggleModal('modalNotice2', '2024-12-02 16:00:00', '2026-12-10 24:00:00');
+	});
+
+	function checkAndToggleModal(id, startDateTime, endDateTime) {
+
+		if(checkTodayHidePopup("hidePopup_"+id)) return;
+
+		// 모달 오픈 시간
+		var now = new Date();
+		let startDate = new Date(startDateTime);
+        let endDate = new Date(endDateTime);
+
+		if (now >= startDate && now <= endDate) {
+			openPop(id);
+			$('.modal-display').addClass('show');
+		}
+	}
+
+	function checkTodayHidePopup(id) {
+		var nowTime = new Date().getTime();
+		const hideUntil = localStorage.getItem(id);
+		if (nowTime < hideUntil) {
+			return true;
+		} else {
+			// 자정이 지나면 로컬 스토리지에서 항목을 제거
+			localStorage.removeItem(id);
+		}
+
+		return false;
+	}
+
+	function openPop(id) {
+		document.getElementById(id)?.classList.add('show');
+	}
+
+    // function closePop(id) {
+    //     // console.log('닫기 누름');
+	//
+    //     // 해당 팝업의 체크박스 선택
+    //     const checkbox = document.getElementById(id);
+	//
+    //     if (checkbox && checkbox.checked) {
+    //         // 팝업을 하루 동안 숨기도록 설정
+    //         setHidePopup(id);
+    //     }
+	//
+    //     // 특정 팝업만 닫기
+    //     document.getElementById(id).classList.remove('show');
+	//
+    //     // 모든 팝업이 닫혔는지 확인
+    //     const openModals = document.querySelectorAll('.modal.show'); // 아직 열려 있는 팝업들
+    //     if (openModals.length === 0) {
+    //         // 모든 팝업이 닫혔을 때만 실행
+    //         $('.modal-display').removeClass('show');
+    //     }
+    // }
+
+	function closePop(id) {
+		// id 값이 존재하는지 먼저 확인
+		if (!id || typeof id !== "string") {
+			console.error("closePop 함수에 전달된 id 값이 잘못되었습니다!", id);
+			return;
+		}
+
+		// console.log("닫기 버튼 클릭됨, ID:", id); // 디버깅 로그 출력
+
+		// 해당 id를 가진 모달이 실제 존재하는지 확인
+		const modal = document.getElementById(id);
+		if (!modal) {
+			console.error(`ID가 ''인 모달을 찾을 수 없습니다.`);
+			return;
+		}
+
+		// 모달 내부의 체크박스를 찾기
+		const checkbox = modal.querySelector(`input[type="checkbox"]`);
+		if (checkbox && checkbox.checked) {
+			// "하루 동안 보지 않기" 기능 적용
+			setHidePopup(id);
+		}
+
+		// 팝업 닫기
+		modal.classList.remove('show');
+
+		// 모든 팝업이 닫혔는지 확인 후, 배경도 닫기
+		const openModals = document.querySelectorAll('.modal.show');
+		if (openModals.length === 0) {
+			document.querySelector('.modal-display').classList.remove('show');
+		}
+	}
+
+	// "오늘 하루 보지 않기" 기능을 위한 함수
+	function setHidePopup(id) {
+		// 현재 날짜와 시간을 가져오기
+		const now = new Date();
+
+		// 자정 시간 계산
+		const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+		const timeUntilMidnight = midnight.getTime() - now.getTime();
+
+		// 로컬 스토리지에 숨김 상태를 저장 (현재 시간 + 남은 시간)
+		localStorage.setItem('hidePopup_' + id, now.getTime() + timeUntilMidnight);
+	}
+
+	function shouldHidePopup() {
+		const hideUntil = localStorage.getItem('hidePopup_' + id);
+
+		if (hideUntil) {
+			const now = new Date().getTime();
+
+			// 저장된 시간이 현재 시간보다 크면 팝업을 숨겨야 함
+			if (now < hideUntil) {
+				return true;
+			} else {
+				// 자정이 지나면 로컬 스토리지에서 항목을 제거
+				localStorage.removeItem('hidePopup_' + id);
+			}
+		}
+
+		return false;
+	}
+
+</script>
+
+
+
+</body></html>

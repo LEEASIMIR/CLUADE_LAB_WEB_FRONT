@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK Networks 정보통신사업 - ICT 마케팅과 모바일 유통망으로 디지털 라이프스타일을 선도합니다.">
+    <title>정보통신사업 - SK Networks</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/bundle.css?v=1">
+    <style>
+        body { background-color: var(--primary-dark); color: var(--white); }
+        .global-header { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .global-header.scrolled { background: rgba(26, 26, 26, 0.95); }
+        .logo { color: var(--white); }
+        .nav-link { color: var(--white); }
+        .nav-link:hover, .nav-link.active { color: var(--sk-red); }
+        .allmenu-trigger { color: var(--white); border-color: rgba(255, 255, 255, 0.3); }
+        :root { --brand-color: #0EA5E9; --brand-color-dark: #0284C7; }
+
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #0C2A3F 50%, #0A0A0A 100%); z-index: 0; }
+        .hero-pattern { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 30% 40%, rgba(14, 165, 233, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(2, 132, 199, 0.1) 0%, transparent 50%); z-index: 1; }
+        .hero-content { text-align: center; z-index: 2; max-width: 1200px; padding: 0 40px; }
+        .hero-badge { display: inline-block; background: linear-gradient(135deg, #0EA5E9, #0284C7); color: var(--white); padding: 8px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 24px; opacity: 0; transform: translateY(30px); }
+        .hero-title { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.1; margin-bottom: 24px; opacity: 0; transform: translateY(50px); }
+        .hero-title .highlight { color: #0EA5E9; }
+        .hero-description { font-size: clamp(18px, 2vw, 24px); font-weight: 400; color: var(--gray-400); max-width: 700px; margin: 0 auto 48px; line-height: 1.6; opacity: 0; transform: translateY(30px); }
+        .hero-stats { display: flex; justify-content: center; gap: 60px; margin-top: 60px; opacity: 0; transform: translateY(30px); }
+        .hero-stat { text-align: center; }
+        .hero-stat-number { font-size: 48px; font-weight: 700; color: #0EA5E9; }
+        .hero-stat-label { font-size: 16px; color: var(--gray-400); margin-top: 8px; }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0; }
+        .scroll-indicator::before { content: ''; display: block; width: 2px; height: 60px; background: linear-gradient(to bottom, #0EA5E9, transparent); margin: 0 auto 12px; animation: scroll-down 2s infinite; }
+        @keyframes scroll-down { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(10px); } }
+
+        .section { padding: 160px 80px; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-label { font-size: 14px; font-weight: 600; color: #0EA5E9; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px; }
+        .section-title { font-size: 48px; font-weight: 700; margin-bottom: 24px; line-height: 1.2; }
+        .section-subtitle { font-size: 18px; color: var(--gray-400); max-width: 600px; margin: 0 auto; }
+        .services { background-color: #0A0A0A; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 48px 36px; text-align: center; transition: all 0.4s ease; }
+        .service-card:hover { border-color: #0EA5E9; transform: translateY(-8px); box-shadow: 0 20px 60px rgba(14, 165, 233, 0.2); }
+        .service-icon { width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #0EA5E9, #0284C7); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--white); }
+        .service-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+        .service-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; }
+        .features { background-color: var(--primary-dark); }
+        .feature-row { display: flex; align-items: center; gap: 80px; max-width: 1200px; margin: 0 auto 120px; }
+        .feature-row:last-child { margin-bottom: 0; }
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+        .feature-content { flex: 1; }
+        .feature-number { font-size: 72px; font-weight: 700; color: rgba(14, 165, 233, 0.2); margin-bottom: -20px; }
+        .feature-title { font-size: 36px; font-weight: 700; margin-bottom: 20px; }
+        .feature-desc { font-size: 17px; color: var(--gray-400); line-height: 1.8; margin-bottom: 24px; }
+        .feature-list { list-style: none; padding: 0; }
+        .feature-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--gray-300); margin-bottom: 12px; }
+        .feature-list li::before { content: ''; width: 8px; height: 8px; background: #0EA5E9; border-radius: 50%; }
+        .feature-image { flex: 1; height: 400px; background: linear-gradient(135deg, rgba(14,165,233,0.1) 0%, rgba(2,132,199,0.1) 100%); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 80px; color: rgba(255, 255, 255, 0.1); }
+        .cta { background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%); text-align: center; padding: 120px 80px; }
+        .cta h2 { font-size: 48px; font-weight: 700; margin-bottom: 24px; }
+        .cta p { font-size: 20px; margin-bottom: 48px; opacity: 0.9; }
+        .cta-button { display: inline-block; padding: 20px 60px; background-color: var(--white); color: #0EA5E9; text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 50px; transition: all 0.3s ease; }
+        .cta-button:hover { background-color: var(--primary-dark); color: var(--white); transform: scale(1.05); }
+        .global-footer { background-color: #0A0A0A; }
+        @media (max-width: 1024px) { .section { padding: 100px 40px; } .services-grid { grid-template-columns: repeat(2, 1fr); } .feature-row, .feature-row:nth-child(even) { flex-direction: column; } .feature-image { width: 100%; height: 300px; } .hero-stats { gap: 40px; } }
+        @media (max-width: 768px) { .section { padding: 80px 24px; } .hero-title { font-size: 42px; } .section-title { font-size: 36px; } .services-grid { grid-template-columns: 1fr; } .hero-stats { flex-direction: column; gap: 24px; } .hero-stat-number { font-size: 36px; } .cta { padding: 80px 24px; } .cta h2 { font-size: 32px; } }
+        @media (max-width: 375px) {
+            .section { padding: 60px 16px; }
+            .hero-content { padding: 0 16px; }
+            .hero-badge { padding: 6px 18px; font-size: 12px; }
+            .hero-title { font-size: 36px; }
+            .hero-description { font-size: 16px; }
+            .hero-stats { gap: 20px; margin-top: 40px; }
+            .hero-stat-number { font-size: 32px; }
+            .hero-stat-label { font-size: 14px; }
+            .section-header { margin-bottom: 48px; }
+            .section-label { font-size: 12px; letter-spacing: 2px; }
+            .section-title { font-size: 32px; }
+            .section-subtitle { font-size: 15px; }
+            .services-grid { gap: 16px; }
+            .service-card { padding: 32px 24px; }
+            .service-icon { width: 64px; height: 64px; font-size: 26px; }
+            .service-card h3 { font-size: 20px; }
+            .service-card p { font-size: 14px; }
+            .feature-row { gap: 40px; margin-bottom: 60px; }
+            .feature-number { font-size: 48px; margin-bottom: -12px; }
+            .feature-title { font-size: 26px; }
+            .feature-desc { font-size: 15px; }
+            .feature-list li { font-size: 14px; }
+            .feature-image { height: 220px; font-size: 60px; }
+            .cta { padding: 60px 16px; }
+            .cta h2 { font-size: 28px; }
+            .cta p { font-size: 16px; margin-bottom: 32px; }
+            .cta-button { padding: 16px 40px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Component Include) -->
+    <div id="header-placeholder" data-dark="true"></div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">SK Networks Business</div>
+            <h1 class="hero-title"><span class="highlight">정보통신</span>사업</h1>
+            <p class="hero-description">ICT 마케팅과 모바일 유통망으로<br>디지털 라이프스타일을 선도합니다</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-number">2,000+</div><div class="hero-stat-label">전국 유통망</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">No.1</div><div class="hero-stat-label">이동통신 유통</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">30년+</div><div class="hero-stat-label">업계 경험</div></div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="section services">
+        <div class="section-header">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">ICT 마케팅 솔루션</h2>
+            <p class="section-subtitle">이동통신부터 디지털 마케팅까지 토탈 ICT 서비스</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-mobile-alt"></i></div><h3>모바일 유통</h3><p>전국 2,000여 개 매장 네트워크를 통한 이동통신 유통 서비스</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-store"></i></div><h3>리테일 솔루션</h3><p>온/오프라인 통합 리테일 마케팅 솔루션을 제공합니다</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-bullhorn"></i></div><h3>디지털 마케팅</h3><p>데이터 기반 타겟 마케팅으로 고객 접점을 확대합니다</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-laptop"></i></div><h3>디바이스 유통</h3><p>스마트폰, 태블릿, 웨어러블 디바이스 유통</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-sim-card"></i></div><h3>통신 서비스</h3><p>5G/LTE 요금제, 부가서비스 판매 및 상담</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-users"></i></div><h3>고객 서비스</h3><p>전문 상담원을 통한 고품질 고객 서비스 제공</p></div>
+        </div>
+    </section>
+
+    <section class="section features">
+        <div class="section-header">
+            <div class="section-label">Our Strength</div>
+            <h2 class="section-title">ICT 사업의 강점</h2>
+        </div>
+        <div class="feature-row">
+            <div class="feature-content">
+                <div class="feature-number">01</div>
+                <h3 class="feature-title">전국 유통 네트워크</h3>
+                <p class="feature-desc">전국 2,000여 개 매장 네트워크를 통해 고객과 가장 가까운 곳에서 서비스를 제공합니다.</p>
+                <ul class="feature-list"><li>직영점 및 대리점 운영</li><li>표준화된 서비스 품질</li><li>원스톱 고객 서비스</li></ul>
+            </div>
+            <div class="feature-image"><i class="fas fa-map-marked-alt"></i></div>
+        </div>
+        <div class="feature-row">
+            <div class="feature-content">
+                <div class="feature-number">02</div>
+                <h3 class="feature-title">SK 에코시스템 시너지</h3>
+                <p class="feature-desc">SK텔레콤, SK브로드밴드 등 SK ICT 계열사와의 협력으로 토탈 솔루션을 제공합니다.</p>
+                <ul class="feature-list"><li>통합 상품 패키지</li><li>멤버십 연계 혜택</li><li>Cross-selling 시너지</li></ul>
+            </div>
+            <div class="feature-image"><i class="fas fa-sitemap"></i></div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>디지털 라이프의 파트너</h2>
+        <p>SK Networks ICT와 함께 스마트한 일상을 시작하세요</p>
+        <a href="../contact/index.html" class="cta-button">문의하기</a>
+    </section>
+
+    <!-- Footer (Component Include) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AllMenu (Component Include) -->
+    <div id="allmenu-placeholder"></div>
+    <script src="../assets/js/bundle.js?v=1" defer></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        window.addEventListener('load', () => {
+            gsap.timeline({ delay: 0.3 })
+                .to('.hero-badge', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+                .to('.hero-title', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.hero-description', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.hero-stats', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+                .to('.scroll-indicator', { opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+        });
+        gsap.utils.toArray('.section-header').forEach(h => gsap.fromTo(h, { opacity: 0, y: 40 }, { scrollTrigger: { trigger: h, start: 'top 85%' }, opacity: 1, y: 0, duration: 1, ease: 'power3.out' }));
+        gsap.fromTo('.service-card', { y: 60, opacity: 0 }, { scrollTrigger: { trigger: '.services-grid', start: 'top 85%' }, y: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out' });
+    </script>
+</body>
+</html>
